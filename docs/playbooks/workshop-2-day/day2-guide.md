@@ -59,7 +59,7 @@ After the foundation issues, run the loop for each slice that you merged. Start 
 
 1. Ask the **NHS Delivery Lead** to use `alpha-readiness-issues` in **slice mode** for slice N
 2. It reads the slice issue, its stories and the diff of its merged pull request, and writes issues scoped to that slice in `docs/alpha-readiness-issues/slice-N/`
-3. Review, confirm, and work through the issues in order. Assign each issue before work on it starts. Close S12 last
+3. Review, confirm, and work through the issues in order. The agent assigns each issue to you before it starts work on it, or you assign Copilot. Close S12 last
 
 | # | Issue | Role Agent + Skill | Alpha Evidence |
 |---|---|---|---|

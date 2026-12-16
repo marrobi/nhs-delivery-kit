@@ -58,7 +58,7 @@ You do the git work. The user does not type git commands or paste commit SHAs. F
 
 ### Build a Slice
 
-Build the slices in the order in `user_stories/backlog.md`. Each slice has a GitHub issue. Before you start, check that the issue is assigned to a named person or to Copilot. If it is not assigned, ask the user to assign it, and wait. Read the issue, then each story file that it lists. Build only stories with the status `Ready`. If a story is `Not ready`, stop and tell the user which open question blocks it.
+Build the slices in the order in `user_stories/backlog.md`. Each slice has a GitHub issue. Before you start, assign the issue to the current user with `gh issue edit <number> --add-assignee @me`, unless it is already assigned to that user or to Copilot. Read the issue, then each story file that it lists. Build only stories with the status `Ready`. If a story is `Not ready`, stop and tell the user which open question blocks it.
 
 1. Create a branch for the slice: `git checkout -b slice-N-short-name`.
 2. For each story, read the **Build context** section first. It gives the ADRs, the API contract, the data model, the pages, the files to change, the external dependencies and the validation commands. Do not change a decision in the build context. If the build context is wrong or missing, stop and ask.

@@ -13,7 +13,7 @@ The skill reads the actual tech stack, architecture, organisational standards an
 1. Ask it to use `alpha-readiness-issues` in foundation mode, or in slice mode for slice N.
 1. Review the files in this directory. In multi-week mode, review the proposed sprint for each issue.
 1. Confirm the list. The agent then creates the issues on GitHub. It does not assign them.
-1. Assign each issue before work on it starts: to a named person, or to Copilot with the role agent and skill that the issue gives. Work on one issue at a time for each assignee.
+1. Before work on an issue starts, the agent that does the work assigns it to you (`gh issue edit <number> --add-assignee @me`). To use the Copilot coding agent instead, assign Copilot with the role agent and skill that the issue gives. Work on one issue at a time for each assignee.
 1. Close `S12` last, when the slice is complete.
 
 ## Schedule

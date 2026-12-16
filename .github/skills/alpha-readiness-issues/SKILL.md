@@ -128,7 +128,7 @@ Use `gh issue create --title "..." --body-file <file> --label "..."` for each is
 
 Add a link to each new slice issue in the slice's build issue, so the slice issue shows its readiness work. Add the list of the other slice issues to S12, so that it shows what must close first.
 
-**Assign before work starts.** Tell the user to assign each issue, to a named person or to Copilot with the listed role agent, before anyone starts work on it. An unassigned issue is not started. Work on one issue at a time for each assignee.
+**Assign before work starts.** The agent that starts work on an issue assigns it to the current user first, with `gh issue edit <number> --add-assignee @me`. To give an issue to the Copilot coding agent instead, the user assigns Copilot with the listed role agent on GitHub. An unassigned issue is not started. Work on one issue at a time for each assignee.
 
 ### Issue F02 — Alerting & Azure SRE Agent (optional)
 
@@ -163,7 +163,7 @@ If issue F02 is skipped completely, issue F04 creates the operations section, an
 
 ## Rules
 
-- **Do not assign issues** — create issues without `--assignee`; the user assigns each issue before work on it starts
+- **Do not assign issues** — create issues without `--assignee`; the agent that starts work on an issue assigns it to the current user (`--add-assignee @me`), or the user assigns Copilot
 - **Read the tech stack, don't guess** — every tool/command/framework reference must come from `tech-stack.instructions.md` or the actual codebase
 - **Read organisational standards** — read `.github/instructions/org-standards.instructions.md` for organisational policies. Generate issues that reference org standards for acceptance criteria (e.g. coverage thresholds, secret scanning, deployment strategy). Standards defined in org-standards take precedence over values that may be defined anywhere else in the repository.
 - **Read the role and skill files** — each issue's acceptance criteria should align with the assigned role and skill
