@@ -20,7 +20,7 @@ All resource names use `var.app_name` and `var.environment`, so that more than o
 
 ### Local and hosted environments
 
-The rule is in "State and variables" in `.github/instructions/terraform-azure-nhs.instructions.md`: a local deploy uses `dev-<initials>` and its own state key, and never a pipeline environment. To do a local deploy:
+The rule is in the "State" and "Variables" sections of `.github/instructions/terraform-azure-nhs.instructions.md`: a local deploy uses `dev-<initials>` and its own state key, and never a pipeline environment. To do a local deploy:
 
 - Keep `app_name` short. A Key Vault name has a maximum of 24 characters, and `kv-{app_name}-dev-mr` must fit.
 - Destroy a local environment when the work ends: `terraform destroy -var="environment=dev-<initials>"`.

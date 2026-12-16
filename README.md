@@ -41,6 +41,7 @@ The Terraform creates role assignments for managed identities. `Contributor` can
 |---|---|---|
 | Each engineer who deploys from a local machine | `Contributor`, and `Role Based Access Control Administrator` with a condition that limits the roles it can assign. `Owner` also works, but it gives more access than necessary | The resource group for the service, or the subscription if the Terraform creates the resource group |
 | The CI/CD identity (GitHub OIDC federated credential) | The same roles as the engineers | The same scope |
+| Each engineer and the CI/CD identity | `Storage Blob Data Contributor`, because Terraform reads and writes the state with Entra ID (`use_azuread_auth = true`) | The Terraform state storage account or container |
 | The person who reads policy and audit logs | `Reader` and `Security Reader` | The subscription |
 | Optional: the person who creates the Azure SRE Agent | `Owner`, or `User Access Administrator` and `Contributor` | The resource group for the agent |
 

@@ -13,7 +13,7 @@ Use this playbook when a team builds an alpha in a 2-day workshop. The team does
 ## Prerequisites
 
 - A GitHub account with a Copilot seat.
-- An Azure subscription with Contributor access to UK South.
+- An Azure subscription in UK South with the roles in [Azure permissions](../../../README.md#azure-permissions).
 - Access to [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat/) with the Researcher agent, for discovery.
 
 Use this template to make a new repository for your team. Open it in GitHub Codespaces or in VS Code with the Dev Container. The Dev Container has all other tools.
