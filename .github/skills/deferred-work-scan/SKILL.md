@@ -7,11 +7,11 @@ description: 'Use when you need to list the shortcuts that the team took on purp
 
 This skill finds the shortcuts in the service that the team took on purpose, so that each one has an owner and a trigger to revisit it. It does not keep a separate debt list. Each shortcut goes in the RAID log with the [`raid-and-traceability`](../raid-and-traceability/SKILL.md) skill.
 
-The scan is read-only for code. It does not change code, tests or infrastructure. It changes only `discovery/raid-log.md`.
+The scan is read-only for code. It does not change code, tests or infrastructure. It changes only `discovery/raid-log.md`. It lists each gap for the skill that owns the record of that gap.
 
 ## Scope
 
-Scan `app/`, `frontend/src/`, `mocks/`, `tests/`, `infra/` and `.github/workflows/`. For one slice, scan only the files that the slice changed (`git diff origin/main...HEAD --name-only`).
+Scan `app/`, `frontend/src/`, `mocks/`, `tests/`, `infra/` and `.github/workflows/`. For one slice, scan only the files that the merged slice pull request changed (`gh pr view <number> --json files`).
 
 ## What to look for
 
@@ -29,9 +29,9 @@ Scan `app/`, `frontend/src/`, `mocks/`, `tests/`, `infra/` and `.github/workflow
 1. For each shortcut, write what it is, where it is (file and line), why the team took it (from the code, the ADR, the issue or the commit), and the **trigger** to revisit it. A trigger is an event or a date, for example "before the first real patient data", "when access to the integration environment is granted", "before beta" or a date.
 1. Put each shortcut in one of these groups:
    - **Deferred work.** The shortcut does not affect clinical safety, security, data protection or accessibility. Record it as a risk in the RAID log.
-   - **Gap.** The shortcut affects clinical safety, security, data protection or accessibility. It is not deferred work. Report it as an open finding to its owner record: the hazard log, the threat model, the DPIA, the accessibility audit or a GitHub issue for the fix. Do not write that the gap is accepted, low risk or safe to defer. Only the named owner of that record can accept a risk.
-   - **Marker to remove.** A `TODO` or `FIXME` comment in merged code breaks the organisational standards. Propose a GitHub issue for the work, and the removal of the comment.
-1. Give the list to the user in the chat, in these groups. Ask the user to confirm the deferred work, and the owner and the trigger for each item. Ask all the questions together.
+   - **Gap.** The shortcut affects clinical safety, security, data protection or accessibility. It is not deferred work. List it as an open finding for its owner record: the hazard log (`dcb0129-hazard-log`), the threat model (`threat-model`), the DPIA (`nhs-dpia`), the accessibility audit (`accessibility-audit`), or a GitHub issue for the fix. Do not write that the gap is accepted, low risk or safe to defer.
+1. For each `TODO` or `FIXME` comment, also propose a GitHub issue for the work and the removal of the comment. These comments in merged code break the organisational standards. The comment still goes in one of the groups above.
+1. Give the list to the user in the chat, in these groups. Ask the user to confirm the deferred work, and the owner and the trigger for each item.
 1. Add each confirmed item to `discovery/raid-log.md` with the `raid-and-traceability` skill:
    - Type: a risk (`R-NNN`). Use an issue (`I-NNN`) only when the shortcut already causes a problem.
    - Description: the shortcut, in one sentence.
@@ -45,5 +45,4 @@ Scan `app/`, `frontend/src/`, `mocks/`, `tests/`, `infra/` and `.github/workflow
 
 - Make sure that each RAID item from the scan has an owner (or "Owner needed") and a trigger.
 - Make sure that no gap in clinical safety, security, data protection or accessibility is recorded only as deferred work. Each gap has an open finding in its owner record.
-- Make sure that no text says that a risk is accepted, unless a named person accepted it.
 - Make sure that the scan changed no code, tests or infrastructure.

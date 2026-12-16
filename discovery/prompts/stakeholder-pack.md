@@ -7,7 +7,7 @@
 1. Say which pack type you need: discovery playback, show and tell, or milestone.
 1. Paste the inputs that are listed for that pack type. You can also attach the files.
 1. Save the pack to `docs/packs/YYYY-MM-DD-<type>.md` and the team notes to `docs/packs/YYYY-MM-DD-<type>-notes.md` in the repository. If you do not have access to the repository, give the files to a team member who has access.
-1. Run the reader test (see "Reader test" at the end of this file) in a new chat that has no history. Paste only the pack and the reader test. Then make the changes in the pack.
+1. Run the reader test (see "Reader test" at the end of this file) in a new chat that has no history. Paste only the pack, the audience and the reader test. Then make the changes in the pack.
 1. To make slides, ask Copilot in PowerPoint to make a deck from the pack. Do not use the team notes for the slides.
 
 GitHub Copilot users run the `stakeholder-pack` skill instead. The skill uses this method. To make slides, they use the `marp-slides` skill on the pack.
@@ -289,5 +289,5 @@ Ask the reader to:
 Rules for the reader test:
 
 - The reader test is not user research. It does not show what users or stakeholders think.
-- The reader test is not a review or an approval. The pack stays `Draft` until a named person reviews it.
+- The reader test is not a review or an approval.
 - Use the findings only to change the draft. Do not record the findings in the pack, the team notes or a log.
