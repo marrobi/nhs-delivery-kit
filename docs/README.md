@@ -142,10 +142,11 @@ Agents use task skills for repeatable procedures. Copilot can also load skills w
 | `workshop-to-actions` | Changing workshop notes into decisions, actions, RAID items and open questions |
 | `decision` | Recording a decision or an open decision in `discovery/decision-log.md`, and collating the open questions in `discovery/open-questions.md` |
 | `raid-and-traceability` | Keeping the RAID log and the traceability table |
+| `deferred-work-scan` | Listing the shortcuts that the team took on purpose, with a trigger to revisit each, in the RAID log. Part of the slice close-out |
 | `interface-register` | Recording external systems and access lead times |
 | `access-tracker` | Tracking access requests and finding the ones to escalate |
 | `weekly-status` | Writing the weekly discovery status report |
-| `stakeholder-pack` | Building a pack for stakeholders: the discovery playback and sign-off, a show and tell after a slice, or a milestone pack |
+| `stakeholder-pack` | Building a pack for stakeholders: the discovery playback and sign-off, a show and tell after a slice, or a milestone pack. Includes a reader test of the draft by a fresh-context reader |
 | `simplified-technical-english` | Writing, rewriting or checking stakeholder text in ASD-STE100 Simplified Technical English |
 | `marp-slides` | Making an NHS-style Marp deck from any Markdown document |
 
