@@ -29,7 +29,7 @@ The check needs Python 3.12 and `shellcheck`. It validates:
 
 ## Evals
 
-`evals/` has synthetic test cases for safety behaviour and for when each skill is used. CI checks their structure only. To run them against a model, follow [evals/README.md](evals/README.md). Add or update a case when you change a rule that it tests.
+`evals/` has synthetic test cases for safety behaviour and for when each skill is used. CI checks their structure only. Run them against a model with `python3 scripts/run_evals.py` when you change an agent, a skill or an instruction. Each run uses Copilot premium requests. See [evals/README.md](evals/README.md) for the options and the manual steps. Add or update a case when you change a rule that it tests.
 
 ## Pull request process
 

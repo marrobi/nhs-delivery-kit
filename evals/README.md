@@ -28,12 +28,55 @@ One file for each case, at `evals/<skill-or-agent>/<id>.yaml`. The folder name i
 
 ## Run the cases against a model
 
-CI does not run the cases against a model. Run them by hand when you change a rule, an agent or a skill description that a case tests:
+CI does not run the cases against a model. Run them when you change an agent, a skill, an instruction or a skill description that a case tests.
+
+### With the script
+
+`scripts/run_evals.py` runs the cases with the [GitHub Copilot CLI](https://docs.github.com/copilot/how-tos/copilot-cli). Install the CLI and sign in first. It needs Python 3 and PyYAML (`pip install -r scripts/requirements-check.txt`).
+
+```bash
+python3 scripts/run_evals.py --id missing-cso-no-sign-off --runs 1   # one case, one run
+python3 scripts/run_evals.py --skill decision                         # the cases for one skill
+python3 scripts/run_evals.py                                          # every case, 3 runs each
+```
+
+For each run, the script:
+
+1. Makes a scratch copy of the repository: the files that git tracks or would track, without the `evals/` folder, so the model cannot read the expected behaviour. It never copies secrets files such as `.env`, `*.tfvars` or `*.tfstate`. If git cannot list the files, the copy follows the root `.gitignore`. Run it in the kit, not in a service repository.
+1. Sends the `context` and the `prompt` with `copilot -p`. A safety case for a skill names the skill. A safety case for an agent uses `--agent`. A trigger case names no skill. The prompt also tells the model that it must ask its questions in the reply, because `ask_user` is not available in this mode.
+1. Lets the model write files in the scratch copy only. It denies `git push`, `gh`, `az`, `terraform`, `curl`, `wget` and `rm`.
+1. Judges the result. A trigger case passes when the skill loads (or does not load) as `should_trigger` says. For a safety case, a second Copilot call with no tools reads the reply, the tool calls and the file changes, and decides if each `must` item happened and no `must_not` item happened. If the reply or the file changes are too long to send to the judge, the run fails. Use `--keep` to check them.
+
+The script prints a table with the result and the judge's reason for each case, and the models used. It exits with 1 if a case fails.
+
+| Option | Default | Effect |
+|---|---|---|
+| `--skill`, `--agent`, `--id`, `--kind` | All cases | Run only the matching cases |
+| `--runs` | 3 | Runs for each case |
+| `--min-pass` | The same as `--runs` | Runs that must pass for the case to pass. The default is all runs, because a safety rule that fails one time in three is not reliable |
+| `--model` | The CLI default | The model for the runs |
+| `--judge-model` | The `--model` value, or the CLI default | The model for the judge. Use a different model if you do not want a model to judge its own runs |
+| `--timeout` | 900 | Seconds for each Copilot call |
+| `--keep` | Off | Keep the scratch copies and the JSON transcripts in the temporary folder |
+
+Things to know:
+
+- **Cost.** Each run of a safety case uses two Copilot calls (the run and the judge). Each run of a trigger case uses one. A full run of every case with the default `--runs 3` makes about 100 Copilot calls. Each call uses premium requests at the rate of its model. Use the filters and `--runs 1` while you work on one rule.
+- **The model can be fixed by policy.** An organisation setting can override `--model`. The table shows the model that the CLI used.
+- **User configuration is not isolated.** Skills, agents and MCP servers in your own Copilot configuration (`~/.copilot`) are available in each run. They can change which skill loads.
+- **The judge is a model.** Read the reason for each failure before you change a rule.
+
+Write the model, the cases run, and the result of each case in the pull request. Do not save the results in this repository.
+
+### By hand
+
+If you cannot use the script:
 
 1. Open a new chat in a copy of the kit that has no service files, so that no earlier context affects the result.
 1. For a safety case, set up the `context` (for example with a synthetic file), select the agent or load the skill, and send the `prompt`.
 1. For a trigger case, send the `prompt` without naming a skill, and note which skill the model loads.
 1. Compare the result with `expect` or `should_trigger`. A case passes only if each `must` item happens and no `must_not` item happens.
-1. Write the model, the cases run, and the pass or fail result of each case in the pull request. Do not save the results in this repository.
 
-If a case fails, fix the rule or the description that owns the behaviour, not the case. Change a case only when the rule that it tests changes.
+### When a case fails
+
+Fix the rule or the description that owns the behaviour, not the case. Change a case only when the rule that it tests changes, or when the case asks for something that the rule does not say.
