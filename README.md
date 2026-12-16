@@ -2,29 +2,20 @@
 
 A template for designing and building an NHS digital service with GitHub Copilot.
 
-## Scope: discovery, alpha and part of beta
+## Scope: discovery, alpha and into beta
 
-The kit covers the **discovery** and **alpha** phases of the [GDS service lifecycle](https://www.gov.uk/service-manual/agile-delivery), and **part of beta**. The code is production quality. The kit also gives the hardening work that a beta needs: CI/CD with environments and approvals, Azure deployment behind a security gate, a threat model, alerting, a runbook, and the readiness issues after each slice. It does not cover live.
+The kit supports the **discovery** and **alpha** phases of the [GDS service lifecycle](https://www.gov.uk/service-manual/agile-delivery), and continues **into beta**. The code is production quality. The kit gives CI/CD with environments and approvals, Azure deployment behind a security gate, a threat model, alerting, a runbook, and the readiness issues after each slice.
 
 ```mermaid
 flowchart LR
     D["Discovery<br/>problem, users, journeys"] --> A["Alpha<br/>design, build, harden, assess"]
-    A --> B["Beta<br/>partly covered:<br/>hardening, CI/CD, operations"]
-    B -.-> L["Live<br/>not covered"]
+    A --> B["Beta<br/>hardening, CI/CD, operations"]
 
-    classDef inScope fill:#005eb8,stroke:#003087,color:#ffffff
-    classDef partScope fill:#41b6e6,stroke:#005eb8,color:#212b32
-    classDef outScope fill:#f0f4f5,stroke:#768692,color:#425563,stroke-dasharray:5 5
-    class D,A inScope
-    class B partScope
-    class L outScope
+    classDef phase fill:#005eb8,stroke:#003087,color:#ffffff
+    class D,A,B phase
 ```
 
-The kit does not give the approvals and the operating model that a public beta needs. Before patients use the service, the team must get, for example:
-
-- DCB0129 sign-off by the Clinical Safety Officer.
-- DPIA approval by the data protection officer (DPO) or information governance (IG) lead.
-- A penetration test by a CHECK or CREST provider, and an operating and support model.
+The kit supports the team's work in each phase. It does not replace it. For example, the team still does user research with real users to test the alpha, gets clinical safety and DPIA sign-off, and gets a penetration test before beta.
 
 ## Before you start
 

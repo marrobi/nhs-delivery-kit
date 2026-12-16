@@ -1,10 +1,10 @@
 # NHS Delivery Kit for GitHub Copilot
 
-This kit helps a team to run discovery, then design and build an NHS digital service with GitHub Copilot. It covers discovery, alpha and part of beta. It does not cover live. It gives role agents, task skills, instructions and discovery prompt files. It contains **no application code**.
+This kit helps a team to run discovery, then design and build an NHS digital service with GitHub Copilot. It supports discovery, alpha and into beta. It gives role agents, task skills, instructions and discovery prompt files. It contains **no application code**.
 
 ## Scope
 
-See [Scope](../README.md#scope-discovery-alpha-and-part-of-beta) in the root README for what the kit covers and what a public beta still needs.
+See [Scope](../README.md#scope-discovery-alpha-and-into-beta) in the root README for what the kit covers.
 
 ## What is in this repository
 
