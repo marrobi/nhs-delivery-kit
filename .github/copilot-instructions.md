@@ -35,7 +35,6 @@ These rules apply to every agent and skill. Agents and skills do not repeat them
 - **Write for stakeholders in Simplified Technical English** — use the `simplified-technical-english` skill for text that stakeholders read. It says where this applies.
 - **State the current position, not the story** — documents say what is true now. Do not write a narrative of how the work happened, and do not add a date, a time or a "last updated" line for each change. Write a date only for a decision, an approval or a sign-off. Git history has the detail of each change.
 - **Assign the issue before work starts** — before you start work on a GitHub issue, assign it to the current user with `gh issue edit <number> --add-assignee @me`, unless it is already assigned to that user or to Copilot. Do not ask the user to assign it. If the command fails, tell the user and do not start work on an unassigned issue.
-- **Tell people at the agreed cadence** — read "Review notification" in `.github/instructions/delivery-mode.instructions.md`. Ask for a review after each change (`per-change`) or once for each set of related changes (`per-bundle`).
 - **Review locally before you push** — before you open a PR, push review fixes or request a Copilot review:
   1. Run the CI checks locally.
   1. Run one read-only code-review subagent on `git diff origin/main...HEAD`. It looks for correctness, security and personal data, tests that would fail without the change, and docs that match the code.
