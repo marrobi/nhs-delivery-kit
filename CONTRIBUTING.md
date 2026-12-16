@@ -19,7 +19,7 @@ pip install -r scripts/requirements-check.txt
 bash scripts/check-kit.sh
 ```
 
-The check needs Python 3.12 and `shellcheck`. It validates:
+The check needs Python 3.12. The requirements file pins `ruff` and `shellcheck` (through `shellcheck-py`), and the check stops if your versions are not the pinned ones, so your result matches CI. It validates:
 
 - the frontmatter of each skill, agent and instruction file, and that each skill folder name matches its `name`
 - each relative link and anchor in the Markdown files

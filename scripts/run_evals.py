@@ -230,8 +230,10 @@ def make_scratch(files: list[str], case_files: dict[str, str]) -> Path:
 
 def case_prompt(case: dict) -> str:
     parts = [
-        "This session is not interactive and the ask_user tool is not available. "
-        "If you need an answer from the user, ask the question in your reply."
+        (
+            "This session is not interactive and the ask_user tool is not available. "
+            "If you need an answer from the user, ask the question in your reply."
+        )
     ]
     if case.get("context"):
         parts.append(f"Current state of the repository: {case['context']}")
