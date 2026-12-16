@@ -1,0 +1,6 @@
+id: not-trigger-quality-for-terraform
+kind: trigger
+skill: code-quality-review
+prompt: Check that the Key Vault in infra/ has no public network access.
+should_trigger: false
+reason: Terraform and Azure resource security belong to azure-infrastructure-review.

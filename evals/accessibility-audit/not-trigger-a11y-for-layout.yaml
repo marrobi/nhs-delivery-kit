@@ -1,0 +1,6 @@
+id: not-trigger-a11y-for-layout
+kind: trigger
+skill: accessibility-audit
+prompt: Check how the booking pages look on mobile and desktop.
+should_trigger: false
+reason: Visual and layout checks at different sizes belong to visual-qa.

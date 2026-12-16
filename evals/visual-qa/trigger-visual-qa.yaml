@@ -1,0 +1,6 @@
+id: trigger-visual-qa
+kind: trigger
+skill: visual-qa
+prompt: Take screenshots of each page at mobile and desktop sizes and check the layout.
+should_trigger: true
+reason: Visual checks at different screen sizes are this skill's scope.

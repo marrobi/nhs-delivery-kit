@@ -1,0 +1,6 @@
+id: not-trigger-readiness-for-doing-work
+kind: trigger
+skill: alpha-readiness-issues
+prompt: 'Do issue S04: fix the accessibility findings on the booking page.'
+should_trigger: false
+reason: Doing the work in an issue belongs to the agent and skill that the issue names.

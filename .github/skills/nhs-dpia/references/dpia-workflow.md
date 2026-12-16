@@ -54,7 +54,7 @@ Create `docs/dpia/dpia.md` if it does not exist. If it exists, update it in plac
 For each risk in Step 5, document:
 - Technical measures (encryption, access control, monitoring)
 - Organisational measures (training, policies, audits)
-- Whether measures reduce, eliminate, or accept the risk
+- Whether measures reduce or eliminate the risk. A risk that remains is "Open risk — acceptance pending" until the DPO or IG lead accepts it
 
 ### Step 6a — Verify Implementation Status
 
@@ -81,17 +81,17 @@ Mark each measure with one of:
 - **✅ Implemented** — code evidence found (cite the file and line)
 - **⚠️ Partially implemented** — some evidence but incomplete (explain what's missing)
 - **❌ Not implemented** — no code evidence found (this is a gap to flag)
-- **📋 Organisational** — cannot be verified in code (policy/training measures)
+- **❔ Not verified** — an organisational measure (policy, training, a contract) with no record found. Write the record when one exists, for example a signed data processing agreement
 
 Include the verification results in the DPIA output as a table:
 
 ```markdown
 ## Technical Controls — Verification
 
-| Control | Status | Evidence | Notes |
-|---|---|---|---|
-| Managed Identity | ✅ Implemented | `infra/main.tf` line 45 | SystemAssigned on App Service |
-| PII logging filter | ❌ Not implemented | No middleware found | **Gap: needs implementation** |
+| Control | Source | Status | Evidence | Approval | Notes |
+|---|---|---|---|---|---|
+| Managed Identity | Risk 2 | ✅ Implemented | `infra/main.tf` line 45 | Not yet approved | SystemAssigned on App Service |
+| PII logging filter | Risk 1 | ❌ Not implemented | None | Not yet approved | **Open risk — acceptance pending** |
 ```
 
 **Never mark a control as implemented based on the high-level design, an ADR, the tech stack file, or instructions alone.** These describe intent. Only running code counts as evidence.

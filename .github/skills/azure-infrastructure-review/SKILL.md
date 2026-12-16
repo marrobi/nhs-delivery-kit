@@ -1,6 +1,6 @@
 ---
 name: azure-infrastructure-review
-description: 'Use when reviewing or fixing Terraform and Azure infrastructure security, including network isolation, managed identity, RBAC, encryption, and Key Vault.'
+description: 'Use when reviewing or fixing Terraform and Azure infrastructure security, including network isolation, managed identity, RBAC, encryption, and Key Vault. Do not use for writing the first Terraform or deploying (use azure-nhs-deploy), or for application code security (use security-review).'
 ---
 
 # Azure Infrastructure Security Review

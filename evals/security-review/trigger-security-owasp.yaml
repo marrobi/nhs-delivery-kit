@@ -1,0 +1,6 @@
+id: trigger-security-owasp
+kind: trigger
+skill: security-review
+prompt: Check the API for OWASP risks, secrets and missing authorisation.
+should_trigger: true
+reason: Application security and OWASP are this skill's scope.

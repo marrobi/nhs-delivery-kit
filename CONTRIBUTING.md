@@ -7,38 +7,56 @@ Thank you for your interest in contributing to this project. We welcome contribu
 1. Fork the repository
 2. Create a feature branch from `main`
 3. Make your changes
-4. Ensure all tests pass and linting is clean
+4. Run the kit check (see "Check your changes") and make sure it passes
 5. Submit a pull request
 
-## Development setup
+## Check your changes
+
+This repository is a kit of agents, skills, instructions and playbooks. It has no application code until a team builds its service from it. One command checks the kit. CI runs the same command on each pull request (`.github/workflows/check-kit.yml`):
 
 ```bash
-# Backend
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
-
-# Frontend
-cd frontend && npm ci && npm run dev
-
-# Tests
-pytest
-cd frontend && npm run lint
+pip install -r scripts/requirements-check.txt
+bash scripts/check-kit.sh
 ```
+
+The check needs Python 3.12. The requirements file pins `ruff` and `shellcheck` (through `shellcheck-py`), and the check stops if your versions are not the pinned ones, so your result matches CI. It validates:
+
+- the frontmatter of each skill, agent and instruction file, and that each skill folder name matches its `name`
+- each relative link and anchor in the Markdown files
+- each `.github/` and `evals/` path, and each skill that a file names
+- the structure of each eval fixture in `evals/`
+- the scripts in `scripts/` and `.devcontainer/`, with `ruff` and `shellcheck`
+
+## Evals
+
+`evals/` has synthetic test cases for safety behaviour and for when each skill is used. CI checks their structure only. Run them against a model with `python3 scripts/run_evals.py` when you change an agent, a skill or an instruction. Each run uses Copilot premium requests. See [evals/README.md](evals/README.md) for the options and the manual steps. Add or update a case when you change a rule that it tests.
 
 ## Pull request process
 
 - At least one approving review is required before merging
-- All CI checks (lint, test, coverage, security scan) must pass
+- The kit check must pass
+- Follow "Review locally before you push" in [.github/copilot-instructions.md](.github/copilot-instructions.md)
 - Keep PRs focused — one change per PR where possible
 - Write meaningful commit messages
 
 ## Code standards
 
-- Follow existing patterns in the codebase
-- All function signatures must have type annotations
-- Aim for 80%+ test coverage
-- Follow [PEP 8](https://peps.python.org/pep-0008/) (enforced by `ruff`)
-- Use `nhsuk-react-components` for all user-facing UI
+- Follow the "Working with People" rules and the writing rules in [.github/copilot-instructions.md](.github/copilot-instructions.md). Write records of the current position, not narrative
+- Give each rule one owner. Other files link to the owner and do not repeat the rule
+- Keep each `SKILL.md` to the trigger, the inputs, the stop conditions and the workflow. Put long examples, checklists and templates in `references/` or `templates/` in the skill folder
+- The standards for the service code that teams build are in [.github/copilot-instructions.md](.github/copilot-instructions.md) and `.github/instructions/`
+
+## Releases
+
+Teams copy the kit into their own repository, so they need to know what changed between versions. The maintainers:
+
+1. Tag a release on `main` with a version, for example `v1.4.0`. Increase the first number for a change that teams must act on, the second for new agents, skills or rules, and the third for fixes.
+1. Publish a [GitHub Release](https://docs.github.com/repositories/releasing-projects-on-github/managing-releases-in-a-repository) for the tag, with migration notes:
+   - **Compatibility**: renamed or removed agents, skills, files and folders, and changed file structures that a team's existing records must follow.
+   - **Safety-relevant changes**: changes to the rules for approvals, risk acceptance, clinical safety, data protection, security and accessibility.
+   - **What a team must do** to update a copy that it made from an earlier version.
+
+The release notes are the change history. Do not add change narratives, version tables or "last updated" lines to the kit's documents.
 
 ## Reporting issues
 

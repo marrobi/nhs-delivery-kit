@@ -1,6 +1,6 @@
 ---
 name: accessibility-audit
-description: 'Use when auditing NHS service accessibility against WCAG 2.2 AA, running axe-core checks, testing keyboard navigation, or preparing an accessibility statement.'
+description: 'Use when auditing NHS service accessibility against WCAG 2.2 AA, running axe-core checks, testing keyboard navigation, or preparing an accessibility statement. Do not use for layout and visual checks at different screen sizes (use visual-qa).'
 ---
 
 # Accessibility Audit
@@ -155,7 +155,7 @@ Use this additional summary table in the report:
 
 ## Rules
 
-- Fix critical and serious violations immediately — don't just report them
+- In review and fix mode, fix critical and serious violations first. In read-only mode, report them and ask before you fix (see the modes in `review-agent-pattern.instructions.md`)
 - Every page navigation in E2E tests should include an axe-core scan
 - NHS Design System components are pre-tested for accessibility — prefer them over custom components
 - Never suppress axe-core rules without documenting the reason

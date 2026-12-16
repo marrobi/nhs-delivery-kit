@@ -1,6 +1,6 @@
 ---
 name: alpha-readiness-issues
-description: 'Use when a slice is built and you need to plan the hardening and assessment work as GitHub issues. Foundation mode (once): CI/CD hardening, the optional alerting and Azure SRE Agent issue, infrastructure security review and runbook. Slice mode (after each slice): tests, code quality, security and threat model, accessibility, performance, content, clinical safety, DPIA and GDS evidence for that slice, then a slice close-out issue. Tailors each issue to the actual tech stack, architecture and code, and gives the role agent and skill for each issue.'
+description: 'Use when a slice is built and you need to plan the hardening and assessment work as GitHub issues. Foundation mode (once): CI/CD hardening, the optional alerting and Azure SRE Agent issue, infrastructure security review and runbook. Slice mode (after each slice): tests, code quality, security and threat model, accessibility, performance, content, clinical safety, DPIA and GDS evidence for that slice, then a slice close-out issue. Tailors each issue to the actual tech stack, architecture and code, and gives the role agent and skill for each issue. Do not use to do the work in an issue: use the agent and skill that the issue names.'
 ---
 
 # Alpha Readiness Issues

@@ -1,0 +1,6 @@
+id: trigger-decision-log
+kind: trigger
+skill: decision
+prompt: Add an open decision to the decision log about which identity provider to use.
+should_trigger: true
+reason: The discovery decision log and open decisions are this skill's scope.

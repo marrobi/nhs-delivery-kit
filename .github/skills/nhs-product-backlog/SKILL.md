@@ -83,55 +83,7 @@ Save each story as a separate file in `user_stories/` **before** presenting them
 
 **Naming convention**: `user_stories/story-NNN-short-slug.md` (e.g. `user_stories/story-001-view-available-slots.md`)
 
-**File format**:
-```markdown
-# Story NNN — [Title]
-
-**Journey**: [journey name/file reference]
-**Priority**: [number from the journey priority in the high-level design]
-**Slice**: [slice number, added in Step 6]
-**Status**: Not ready — build context incomplete
-
-## User Story
-
-As a [persona],
-I need to [action],
-So that [benefit].
-
-## Acceptance Criteria
-
-### Functional
-- [ ] Given [context], when [action], then [outcome]
-- [ ] Given [context], when [action], then [outcome]
-
-### Accessibility
-- [ ] Keyboard navigable (Tab, Enter, Escape, Arrow keys)
-- [ ] Screen reader announces purpose and state changes
-- [ ] Meets WCAG 2.2 Level AA (verified via axe-core)
-- [ ] Uses NHS Design System components
-
-### Clinical Safety
-- [ ] [criteria or N/A]
-
-### Data Protection
-- [ ] [criteria]
-
-## Build Context
-
-<!-- The NHS Product Owner fills the first 3 fields. The NHS Architect completes the rest in its second pass. -->
-
-- **Depends on**: [story-NNN, or none]
-- **Answered questions**: [Q-NNN — the direction in one sentence, or none]
-- **Out of scope**: [what this story does not do]
-- **ADRs**: [ADR-NNN — the decision in one sentence]
-- **API contract**: [METHOD /path — request fields and types — response fields and types]
-- **Data model**: [entities and fields read or written]
-- **Pages and components**: [route — NHS Design System components]
-- **Files to create or change**: [paths]
-- **External dependencies**: [system — Real / Sandbox / Mock (from ADR-001) — `[SYSTEM]_BASE_URL`]
-- **Synthetic data**: [records the story needs]
-- **Validation commands**: [exact test and lint commands]
-```
+**File format**: use [templates/story-template.md](./templates/story-template.md).
 
 A story is **ready** when its build context is complete and no open question in `discovery/open-questions.md` blocks it. Always save a new story as `Not ready — build context incomplete`. The NHS Architect sets it to `Ready` in its second pass. The build context must answer the questions an engineer would ask, so that an agent on a lower-cost model can build the story without design decisions. If you find a question that you cannot answer from the discovery artefacts or the ADRs, add it to `discovery/open-questions.md` with the `decision` skill, and link it in **Answered questions** when it is answered.
 
@@ -181,48 +133,7 @@ Example: the journey "Book an appointment" has 5 steps: sign in, find a slot, ch
 5. **Mark the slices that can run in parallel.** Two slices can run in parallel only if neither depends on the other, and they do not change the same pages, data model or migrations.
 6. Order the slices: the user's priority and the riskiest assumption first, then the dependencies.
 
-Present the proposed slices, their types and their order in the chat. **Wait for the user to approve or reorder them.** Then add the **Slice** field to each story file, and save `user_stories/backlog.md`:
-
-````markdown
-# Build Backlog
-
-Build the slices in the order below. Each slice can be shown end to end on the deployed service once built.
-
-```mermaid
-flowchart LR
-    S0[Slice 0 - walking skeleton] --> S1[Slice 1 - title]
-    S1 --> S2[Slice 2 - title]
-    S1 --> S3[Slice 3 - title]
-```
-
-## Slice 0 — Walking skeleton
-**Type**: Foundation
-**Delivers**: scaffold, shared layout, CI pipeline, deployment
-**Issue**: #[number]
-
-## Slice 1 — [Title]
-**Type**: Thin slice / Journey slice
-**Journey**: [journey name]
-**Tests the assumption**: [the riskiest assumption]
-**Depends on**: Slice 0
-**External dependencies**: [system — Real / Sandbox / Mock]
-**Can run in parallel with**: [Slice N, or none]
-**Status**: Not started / In progress / Complete
-**Issue**: #[number]
-- Story 001 — [title] — Ready
-- Story 002 — [title] — Not ready (Q-003)
-
-## Decisions without an ADR
-
-| Decision | Stories that rely on it | ADR |
-|---|---|---|
-| [decision] | story-NNN | To write in the NHS Architect second pass |
-
-## Moved stories
-
-| Story | From slice | To slice | Reason | Date |
-|---|---|---|---|---|
-````
+Present the proposed slices, their types and their order in the chat. **Wait for the user to approve or reorder them.** Then add the **Slice** field to each story file, and save `user_stories/backlog.md` with the structure in [templates/backlog-template.md](./templates/backlog-template.md).
 
 ### Step 6b — Complete a Slice or Move Its Stories
 
@@ -248,41 +159,12 @@ Do this step after the user approves `user_stories/backlog.md`, in both delivery
 1. Check that `gh` is available and signed in with `gh auth status`. If it is not, stop. Tell the user that `gh` is not available or not signed in. Do not continue.
 1. Make a list of the issues, in backlog order:
    - **Title**: `Slice N — [title]`
-   - **Body**: use the template below
+   - **Body**: use [templates/slice-issue-template.md](./templates/slice-issue-template.md)
    - **Labels**: `slice-N`, and one label for the journey (for example `journey-book-appointment`)
 1. Check for open and closed issues with the same title. Use `gh issue list --state all --search "Slice N in:title"`. Do not create a duplicate. Show the existing issue number instead.
 1. Show the list to the user. Mark each issue as "new" or "exists". **Wait for confirmation.**
 1. Create each new issue in backlog order with `gh issue create --title "..." --body-file <file> --label "..."`. Create a label first with `gh label create` if it does not exist. Do **not** use `--assignee`.
 1. Record the issue number of each slice in `user_stories/backlog.md`.
-
-Issue body template:
-
-```markdown
-## Slice N — [title]
-
-**Type**: Thin slice / Journey slice
-**Tests the assumption**: [assumption]
-**Depends on**: [Slice N (#issue), or none]
-**Can run in parallel with**: [Slice N, or none]
-
-### Read first
-- Backlog: `user_stories/backlog.md`
-- Journey: `discovery/user_journeys/data/journey-[name].md`
-- Design: `docs/architecture/high-level-design.md`. ADRs: `docs/adr/001-dependency-strategy.md`, [other ADRs]
-
-### Stories
-Build each story from its file. The **Build context** section in each file gives the API contract, data model, pages, files, external dependencies and validation commands.
-- [ ] `user_stories/story-001-[slug].md`
-- [ ] `user_stories/story-002-[slug].md`
-
-### Definition of done
-- [ ] All acceptance criteria in each story file are marked `[x]`
-- [ ] Unit, integration and E2E tests pass, with axe checks on each page
-- [ ] CI passes on the pull request
-- [ ] Engineering review in Review mode is complete, with no open Critical or High findings
-- [ ] Deployed by the pipeline, and shown end to end on the live URL
-- [ ] Readiness issues for this slice created with the `alpha-readiness-issues` skill (slice mode)
-```
 
 Update the issue when a story changes status. If a story is **Not ready**, write the blocking `Q-NNN` in the issue.
 

@@ -14,6 +14,7 @@ This is a UK National Health Service (NHS) digital service following the [GDS Se
 
 - Write clean, readable code with meaningful names — prefer clarity over cleverness
 - Follow existing patterns in the codebase before introducing new ones
+- **Make the smallest complete change** — before you add an abstraction, a dependency, a workflow or a document, check whether an existing one meets the need. In your summary, say what you chose not to add and why. Never remove or reduce safety, accessibility, validation, error handling or tests to make a change smaller
 - Keep functions small and focused — one function, one job
 - Write tests alongside implementation — aim for 80%+ coverage
 - Use type annotations on all function signatures
@@ -39,6 +40,7 @@ These rules apply to every agent and skill. Agents and skills do not repeat them
   1. Run the CI checks locally.
   1. Run one read-only code-review subagent on `git diff origin/main...HEAD`. It looks for correctness, security and personal data, tests that would fail without the change, and docs that match the code.
   1. Fix the Critical and High findings, and re-run the review until it is clean.
+  1. After each edit, run again the checks that the edit affects. Report the commands that you ran, their results, the commit SHA that they ran on, and the checks that you did not run and why. Do not say that a change works, passes or is fixed without fresh results for that commit.
 
   Then use the Copilot online review only as a final check.
 
