@@ -99,7 +99,7 @@ Include a "Pages Tested" table:
 ## Rules
 
 - **Start the app locally yourself** before testing — never ask the user to start it
-- **Fix issues, don't just report them**
+- **Use the mode that the request asks for** — in review and fix mode, fix the issues; in read-only mode, report them and ask before you fix (see `review-agent-pattern.instructions.md`)
 - Test at **both viewports** (desktop and mobile) — mobile is not optional for NHS services
 - **Discover all routes from the codebase** — never use a hardcoded page list
 - **No silent skips** — if a page can't be reached, that's a bug to fix

@@ -22,7 +22,7 @@ EVALS_DIR = ROOT / "evals"
 # The Agent Skills specification limits the description to 1024 characters.
 MAX_DESCRIPTION_LENGTH = 1024
 SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-SKIPPED_DIRS = {".git", "node_modules"}
+SKIPPED_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 
 FENCE = re.compile(r"^\s*(```|~~~)")
 INLINE_CODE = re.compile(r"`[^`]*`")

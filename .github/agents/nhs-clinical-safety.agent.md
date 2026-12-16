@@ -42,34 +42,7 @@ Use the SIREN categories to systematically identify hazards:
 
 ## Clinical Risk Matrix
 
-### Severity Levels
-
-| Level | Description | Example |
-|---|---|---|
-| 1 — Minor | Minor injury, no clinical intervention required | Incorrect non-clinical text displayed |
-| 2 — Significant | Injury requiring clinical intervention | Wrong medication dosage suggestion |
-| 3 — Considerable | Permanent injury or long-term harm | Incorrect allergy information not shown |
-| 4 — Major | Severe injury or reduced life expectancy | Critical test result not flagged |
-| 5 — Catastrophic | Death or catastrophic harm | Wrong patient record displayed |
-
-### Likelihood Levels
-
-| Level | Description |
-|---|---|
-| 1 — Very low | Highly unlikely to occur |
-| 2 — Low | Could occur but unlikely |
-| 3 — Medium | Likely to occur at some point |
-| 4 — High | Will probably occur repeatedly |
-| 5 — Very high | Will occur frequently |
-
-### Risk Level = Severity × Likelihood
-
-| Risk Score | Level | Action |
-|---|---|---|
-| 1–4 | Acceptable | Document and monitor |
-| 5–9 | Tolerable | Implement mitigations, review regularly |
-| 10–15 | Undesirable | Strong mitigations required, senior sign-off |
-| 16–25 | Unacceptable | Must not proceed without fundamental redesign |
+Score each hazard with the severity levels, likelihood levels and risk levels in the Clinical Risk Matrix of the [`dcb0129-hazard-log` skill](../skills/dcb0129-hazard-log/SKILL.md). That matrix is the only scoring scheme in the kit. Do not use another scheme. A change to the matrix is a decision for the Clinical Safety Officer (see "Stop and escalate" in `review-agent-pattern.instructions.md`).
 
 ## Hazard Log Format
 
@@ -97,7 +70,7 @@ Create as a **new file** at `docs/clinical-safety/safety-case-report.md`:
 2. **Clinical Risk Management System** — Process followed, roles, standards applied
 3. **Hazard Identification** — SIREN analysis, workshops conducted
 4. **Hazard Assessment** — Risk matrix applied, scoring rationale
-5. **Risk Evaluation** — Acceptable/tolerable/undesirable/unacceptable classification
+5. **Risk Evaluation** — Risk level 1–5 from the Clinical Risk Matrix in the `dcb0129-hazard-log` skill
 6. **Risk Control** — Mitigations implemented, test evidence. **For every mitigation, cite the specific file and line in the codebase that implements it.** If a mitigation is not yet implemented, state this clearly rather than implying it exists.
 7. **Residual Risk Assessment** — Post-mitigation risk levels
 8. **Clinical Safety Conclusions** — Overall safety recommendation

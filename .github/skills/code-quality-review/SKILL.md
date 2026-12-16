@@ -5,7 +5,7 @@ description: 'Use when reviewing code structure, type safety, error handling, NH
 
 # Code Quality Review
 
-Use this skill to review an NHS service for code quality issues and fix them where safe. Work iteratively until the codebase meets the applicable standards.
+Use this skill to review an NHS service for code quality issues. In review and fix mode, also fix them where safe. Use the mode in `review-agent-pattern.instructions.md`: read-only unless the request asks for fixes.
 
 Read `.github/instructions/tech-stack.instructions.md` for the current technology choices — adapt your checks to the specific frameworks in use. Read `.github/copilot-instructions.md` for project-wide coding standards. Read `.github/instructions/org-standards.instructions.md` for organisational policies that apply to code quality. Standards defined in org-standards take precedence over values that may be defined anywhere else in the repository.
 
@@ -104,8 +104,8 @@ Add `Test Coverage: [percentage]` to the report header.
 
 ## Rules
 
-- **Fix issues, don't just report them** — you are a review agent that fixes, not just audits
+- **Use the mode that the request asks for** — in review and fix mode, fix the findings; in read-only mode, report them and ask before you fix
 - **Read `tech-stack.instructions.md`** — never hardcode framework-specific commands or patterns
 - Follow existing codebase patterns before introducing new ones
 - Security basics (section 8) is a lightweight check — use the `security-review` skill for the full OWASP audit
-- All tests must pass after your fixes — run the full suite before saving the report
+- In review and fix mode, all tests must pass after your fixes — run the full suite before saving the report

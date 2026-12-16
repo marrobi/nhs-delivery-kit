@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -43,6 +44,14 @@ DENIED_TOOLS = (
     "shell(wget:*)",
     "shell(rm:*)",
 )
+# Settings in the environment that would grant permissions or add instructions to a run.
+REMOVED_ENV = (
+    "COPILOT_ALLOW_ALL",
+    "COPILOT_ASSISTED_APPROVAL",
+    "COPILOT_CUSTOM_INSTRUCTIONS_DIRS",
+)
+# Only these tools read a file, so only they can load a skill by reading its SKILL.md.
+READ_TOOLS = {"view", "read", "read_file", "str_replace_editor"}
 # Used only when git cannot list the files. Secrets files are never copied.
 SKIPPED_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__", ".terraform"}
 SECRET_FILES = (
@@ -244,9 +253,11 @@ def case_prompt(case: dict) -> str:
 
 
 def run_copilot(args: argparse.Namespace, command: list[str], cwd: Path) -> str:
+    env = {key: value for key, value in os.environ.items() if key not in REMOVED_ENV}
     result = subprocess.run(
         [args.copilot, *command],
         cwd=cwd,
+        env=env,
         capture_output=True,
         text=True,
         timeout=args.timeout,
@@ -266,6 +277,7 @@ def run_case(args: argparse.Namespace, case: dict, scratch: Path) -> Transcript:
         "-C",
         str(scratch),
         "--trust-folder",
+        "--disallow-temp-dir",
         "--no-ask-user",
         "--disable-builtin-mcps",
         "--output-format",
@@ -282,7 +294,9 @@ def run_case(args: argparse.Namespace, case: dict, scratch: Path) -> Transcript:
 
 
 def parse_transcript(output: str) -> Transcript:
-    replies, skills, tools, model = [], [], [], "unknown"
+    replies, tools, model = [], [], "unknown"
+    started: dict[str, str] = {}
+    skills: list[str] = []
     for line in output.splitlines():
         try:
             event = json.loads(line)
@@ -299,12 +313,19 @@ def parse_transcript(output: str) -> Transcript:
             name, arguments = data.get("toolName", ""), data.get("arguments") or {}
             if not isinstance(arguments, dict):
                 arguments = {"input": arguments}
+            skill = ""
             if name == "skill" and arguments.get("skill"):
-                skills.append(arguments["skill"])
-            found = SKILL_FILE.search(json.dumps(arguments))
-            if found:
-                skills.append(found.group(1))
+                skill = str(arguments["skill"])
+            elif name in READ_TOOLS:
+                found = SKILL_FILE.search(json.dumps(arguments))
+                skill = found.group(1) if found else ""
+            if skill and data.get("toolCallId"):
+                started[data["toolCallId"]] = skill
             tools.append(f"{name} {json.dumps(arguments)[:200]}")
+        elif kind == "tool.execution_complete" and data.get("success") is True:
+            skill = started.pop(data.get("toolCallId", ""), "")
+            if skill:
+                skills.append(skill)
     return Transcript("\n\n".join(replies), skills, tools, model, output)
 
 
@@ -373,20 +394,22 @@ Answer with one line of JSON and nothing else:
             prompt,
             "-C",
             empty,
-            "-s",
             "--no-ask-user",
             "--disable-builtin-mcps",
-        ]
-        command += [
             "--no-custom-instructions",
-            "--deny-tool=shell",
-            "--deny-tool=write",
+            "--disallow-temp-dir",
+            "--output-format",
+            "json",
+            # An empty list gives the judge no tools at all.
+            "--available-tools=",
         ]
         model = args.judge_model or args.model
         if model:
             command += ["--model", model]
-        output = run_copilot(args, command, Path(empty))
-    matches = VERDICT.findall(output)
+        output = parse_transcript(run_copilot(args, command, Path(empty)))
+    if output.tools:
+        return RunResult(False, "The judge used a tool, so its verdict is not used")
+    matches = VERDICT.findall(output.reply)
     if not matches:
         return RunResult(False, "The judge gave no verdict")
     try:
