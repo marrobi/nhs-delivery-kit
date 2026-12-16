@@ -30,9 +30,17 @@ These rules apply to every agent and skill. Agents and skills do not repeat them
 
 - **Say what you will create** — before a step, tell the user the files and folders that you will create or change. When you finish, list what you created and changed.
 - **Ask questions in one place** — ask the questions that block the current step all together, in one set. Add each other open question to `discovery/open-questions.md` with the `decision` skill. Do not keep questions in other documents.
-- **People decide; agents record** — record a decision, a review or an agreement (`Reviewed`, `Agreed`, `Accepted`) only when a named person gives it. An agent can record it when that person tells it to in the chat: write the name, the role and the date, and add "Recorded by agent on the instruction of [name]" to the change history. Ask for the name. Do not assume that the person is the user.
+- **People decide; agents record** — record a decision, a review or an agreement (`Reviewed`, `Agreed`, `Accepted`) only when a named person gives it. An agent can record it when that person tells it to in the chat: write the name, the role and the date next to the decision, and add "Recorded by agent on the instruction of [name]". Ask for the name. Do not assume that the person is the user.
 - **Never claim a check that no person made** — do not write that a person, the team, users or clinicians checked, tested, validated, reviewed or agreed something unless a record names that person and the date. Label generated content "Draft, AI-generated, not yet checked" until a named person reviews it. Write "Not yet checked with [users, the team or the named role]" when no check is recorded.
 - **Write for stakeholders in Simplified Technical English** — use the `simplified-technical-english` skill for text that stakeholders read. It says where this applies.
+- **State the current position, not the story** — documents say what is true now. Do not write a narrative of how the work happened, and do not add a date, a time or a "last updated" line for each change. Write a date only for a decision, an approval or a sign-off. Git history has the detail of each change.
+- **Assign the issue before work starts** — before you start work on a GitHub issue, assign it to the current user with `gh issue edit <number> --add-assignee @me`, unless it is already assigned to that user or to Copilot. Do not ask the user to assign it. If the command fails, tell the user and do not start work on an unassigned issue.
+- **Review locally before you push** — before you open a PR, push review fixes or request a Copilot review:
+  1. Run the CI checks locally.
+  1. Run one read-only code-review subagent on `git diff origin/main...HEAD`. It looks for correctness, security and personal data, tests that would fail without the change, and docs that match the code.
+  1. Fix the Critical and High findings, and re-run the review until it is clean.
+
+  Then use the Copilot online review only as a final check.
 
 ## NHS-Specific Rules
 

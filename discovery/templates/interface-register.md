@@ -4,7 +4,6 @@
 
 **Service**: [service name]
 **Owner**: [named person or role]
-**Last updated**: [YYYY-MM-DD]
 
 The interface register lists each external system that the service connects to. Its main purpose is to show **lead times** early, because waiting for access is often the biggest delay.
 

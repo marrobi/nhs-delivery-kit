@@ -58,7 +58,7 @@ You do the git work. The user does not type git commands or paste commit SHAs. F
 
 ### Build a Slice
 
-Build the slices in the order in `user_stories/backlog.md`. Each slice has a GitHub issue. Read the issue, then each story file that it lists. Build only stories with the status `Ready`. If a story is `Not ready`, stop and tell the user which open question blocks it.
+Build the slices in the order in `user_stories/backlog.md`. Each slice has a GitHub issue. Before you start, assign the issue (see "Assign the issue before work starts" in `.github/copilot-instructions.md`). Read the issue, then each story file that it lists. Build only stories with the status `Ready`. If a story is `Not ready`, stop and tell the user which open question blocks it.
 
 1. Create a branch for the slice: `git checkout -b slice-N-short-name`.
 2. For each story, read the **Build context** section first. It gives the ADRs, the API contract, the data model, the pages, the files to change, the external dependencies and the validation commands. Do not change a decision in the build context. If the build context is wrong or missing, stop and ask.
@@ -79,7 +79,7 @@ For each story in the slice:
 
 Then finish the slice:
 
-1. Validate the CI pipeline locally with `act`. Push the branch and open a pull request with `gh pr create`. Link the slice issue with `Part of #N`, not `Closes`, because the issue's definition of done includes the deployment and the readiness issues.
+1. Validate the CI pipeline locally with `act`. Do "Review locally before you push" in `.github/copilot-instructions.md`. Push the branch and open a pull request with `gh pr create`. Link the slice issue with `Part of #N`, not `Closes`, because the issue's definition of done includes the deployment and the readiness issues.
 2. Make sure that CI passes.
 3. Stop. Report the pull request number and the validation results for the engineering review (see below).
 4. If the slice changes Terraform, do not apply it until the security gate in the `azure-nhs-deploy` skill passes.

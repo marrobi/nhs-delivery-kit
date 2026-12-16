@@ -4,7 +4,6 @@
 
 **Service**: [service name]
 **Owner**: [named person or role]
-**Last updated**: [YYYY-MM-DD]
 
 The open questions log collects the questions that discovery and design find in one place. Its purpose is to get a direction for each question before the build, so that the agents that build the service do not guess.
 

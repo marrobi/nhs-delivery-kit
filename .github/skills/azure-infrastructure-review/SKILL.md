@@ -60,12 +60,22 @@ Verify each item against **actual Terraform code** — not comments, variable na
 - [ ] `uksouth` hardcoded (NHS data sovereignty)
 - [ ] Naming: `rg-${var.app_name}-${var.environment}`, etc.
 - [ ] All resources tagged (`project`, `environment`)
-- [ ] `var.environment` default `"dev"` — CI/CD sets explicitly per target
+- [ ] `var.environment` has no default — CI/CD sets `dev`, `staging` or `prod`; local deploys use `dev-<initials>` with a separate state key
 - [ ] `terraform validate` + `terraform plan` clean
 
 ### 7. Monitoring
 - [ ] `azurerm_application_insights` created, named `ai-${var.app_name}-${var.environment}`
 - [ ] App Service `app_settings` include AI connection string
+- [ ] Diagnostic settings send audit logs (Key Vault, data stores, App Service) to the Log Analytics workspace, with a retention of 12 months or more
+
+### 8. Azure Policy and Defender for Cloud
+- [ ] The "Policy and Defender alignment" section in the report lists each policy assignment and Defender for Cloud recommendation that applies to the resource types in `infra/`
+- [ ] The Terraform obeys each `Deny` and `DeployIfNotExists` policy. No resource needs a policy exemption that a named person has not approved
+- [ ] Each unhealthy Defender for Cloud recommendation for the service's resources is fixed, or has a GitHub issue with an owner
+
+### 9. Audit Logs (deployed environments only)
+- [ ] Step 7 of the `azure-nhs-deploy` skill (review the audit logs) is done for the latest deployment
+- [ ] Each finding from it is fixed, or has a GitHub issue with its severity and owner
 
 ## Audit Workflow
 
@@ -75,7 +85,7 @@ Read all `.tf` files, `.tfvars`, deployment scripts, and CI/CD workflows before 
 
 **Severity examples**:
 - **Critical**: Public data endpoints, shared access keys, hardcoded secrets, no managed identity
-- **High**: Missing Private Endpoints, broad RBAC, no Key Vault, no TLS enforcement
+- **High**: Missing Private Endpoints, broad RBAC, no Key Vault, no TLS enforcement, a `Deny` policy that the Terraform does not obey, an open Defender for Cloud alert, unexplained failed sign-ins
 - **Medium**: Missing NSGs, missing tags, provider not pinned, naming violations
 - **Low**: Missing Application Insights, minor Terraform style
 

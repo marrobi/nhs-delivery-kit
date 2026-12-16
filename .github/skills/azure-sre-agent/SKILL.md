@@ -33,6 +33,18 @@ Azure SRE Agent changes quickly. Before writing code, look these up in the [Micr
 
 If web or MCP access is unavailable, say so and stop — do not guess an API version, role ID or route.
 
+## Check availability
+
+UK South is a supported region, but each subscription must be registered before it can create an agent. To check:
+
+1. Go to [sre.azure.com](https://sre.azure.com/) and sign in with the team's account.
+1. Select **Create agent**, then select the subscription for the service.
+1. Look at the **Region** list. If it shows UK South, the subscription is registered. If it is empty, the subscription is not registered.
+
+If the subscription is not registered, [submit a registration request](https://github.com/microsoft/sre-agent/issues/new?labels=registration&title=Subscription+registration+request). Do this early, because it can take time. Until then, use the alerting only variant.
+
+Availability is one input. Adoption is a team decision: record it in the ADR with the DPIA and clinical safety impacts.
+
 ## Non-negotiable guardrails
 
 Write these into an ADR and enforce them with Terraform `validation` blocks and tests:

@@ -4,7 +4,6 @@
 
 **Service**: [service name]
 **Owner**: [named person or role]
-**Last updated**: [YYYY-MM-DD]
 
 This log records the decisions that people made and the decisions that are still open.
 

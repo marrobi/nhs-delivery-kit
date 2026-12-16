@@ -1,28 +1,10 @@
 # NHS Delivery Kit for GitHub Copilot
 
-This kit helps a team to run discovery, then design and build an NHS alpha-phase digital service with GitHub Copilot. It ends at the alpha assessment. It does not cover beta or live yet. It gives role agents, task skills, instructions and discovery prompt files. It contains **no application code**.
+This kit helps a team to run discovery, then design and build an NHS digital service with GitHub Copilot. It supports discovery, alpha and into beta. It gives role agents, task skills, instructions and discovery prompt files. It contains **no application code**.
 
-## Scope: discovery and alpha
+## Scope
 
-The kit covers the **discovery** and **alpha** phases of the [GDS service lifecycle](https://www.gov.uk/service-manual/agile-delivery). It ends at the alpha assessment. It does not cover beta or live yet.
-
-```mermaid
-flowchart LR
-    D["Discovery<br/>problem, users, journeys"] --> A["Alpha<br/>design, build, harden, assess"]
-    A -.-> B["Beta<br/>not covered yet"]
-    B -.-> L["Live<br/>not covered yet"]
-
-    classDef inScope fill:#005eb8,stroke:#003087,color:#ffffff
-    classDef outScope fill:#f0f4f5,stroke:#768692,color:#425563,stroke-dasharray:5 5
-    class D,A inScope
-    class B,L outScope
-```
-
-The alpha that you build is for learning and for the alpha assessment. It is not ready for patients. Before a beta, the service needs, for example:
-
-- DCB0129 sign-off by the Clinical Safety Officer.
-- DPIA approval by the data protection officer (DPO) or information governance (IG) lead.
-- A penetration test, and an operating and support model.
+See [Scope](../README.md#scope-discovery-alpha-and-into-beta) in the root README for what the kit covers.
 
 ## What is in this repository
 
@@ -30,7 +12,7 @@ The alpha that you build is for learning and for the alpha assessment. It is not
 .github/
   agents/             11 role-based custom Copilot agents (1 hidden worker)
   instructions/       14 auto-applied instruction files
-  skills/             40 task skills (SKILL.md folders)
+  skills/             41 task skills (SKILL.md folders)
   workflows/          GitHub Actions
 discovery/
   inputs/             Existing work that the team brings in: documents, designs and code
@@ -61,7 +43,7 @@ The phases are the same in both modes: discovery, design, build, harden and asse
 
 Run the `start-project` skill to set the mode. The skill writes [`delivery-mode.instructions.md`](../.github/instructions/delivery-mode.instructions.md). Agents and skills read that file. They do not assume a schedule.
 
-**Prerequisites**: a GitHub account with a Copilot seat, an Azure subscription with Contributor access to UK South, and access to [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat/) with the Researcher agent (for discovery). The Dev Container has all other tools.
+**Prerequisites**: see [Before you start](../README.md#before-you-start) in the root README. In short: a GitHub account with a Copilot seat, an Azure subscription or resource group in UK South with the roles in [Azure permissions](../README.md#azure-permissions), and, for discovery, [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat/) with the Researcher agent. The Dev Container has all other tools.
 
 ## Phases
 
@@ -98,7 +80,7 @@ Review [`.github/instructions/org-standards.instructions.md`](../.github/instruc
 | Agent | Purpose |
 |---|---|
 | **NHS Discovery Analyst** | Scenario and problem definition, M365 Researcher persona handoff, and user journeys |
-| **NHS Architect** | Architecture options and comparisons, the dependency strategy (what is real and what is mocked), diagrams exported to PNG, proposed ADRs, and the build context in each story. Leads multi-model Decide mode during architecture work |
+| **NHS Architect** | Architecture options and comparisons, the dependency strategy (what is real and what is mocked), diagrams exported to PNG, draft ADRs, and the build context in each story. Leads multi-model Decide mode during architecture work |
 | **NHS Product Owner** | User stories, acceptance criteria, end-to-end journey coverage, recommended slices with their dependencies, and one GitHub issue for each slice |
 | **NHS Service Builder** | Scaffolds, builds, tests, and deploys the service using the selected stack, including alerting and the Azure SRE Agent. The only agent that implements stories. Leads Decide mode for hard design questions during the build |
 | **NHS Delivery Lead** | Project set-up, discovery plan, delivery records, the alpha readiness loop (foundation and slice issues) and delivery sequencing |
@@ -139,6 +121,7 @@ Agents use task skills for repeatable procedures. Copilot can also load skills w
 | `code-quality-review` | Reviewing code quality and maintainability |
 | `engineering-review` | Multi-model Decide mode for hard design questions, and Review mode for built slices |
 | `security-review` | Reviewing application security |
+| `threat-model` | Creating the STRIDE threat model from the high-level design, and updating it for each slice or design change |
 | `azure-infrastructure-review` | Reviewing Terraform and Azure infrastructure. The security gate before each `terraform apply` |
 | `accessibility-audit` | Auditing WCAG 2.2 AA accessibility |
 | `performance-testing` | Writing load tests and measuring web performance |

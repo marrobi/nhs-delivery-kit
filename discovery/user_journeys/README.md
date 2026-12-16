@@ -99,7 +99,7 @@ Each journey file should follow this structure:
 [Other journeys that intersect with this one]
 
 ## Open Questions
-[Question, owner, date]
+[Q- identifiers from discovery/open-questions.md only]
 ```
 
 ## Viewing Journey Diagrams

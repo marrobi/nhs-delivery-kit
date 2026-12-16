@@ -107,9 +107,7 @@ flowchart TD
 
 ## Open Questions
 
-| Question | Owner | Date |
-|---|---|---|
-| [Question] | [Owner or "Owner needed"] | [Date or "Date needed"] |
+[Only the `Q-` identifiers of the questions in `discovery/open-questions.md`, one line each with a short title. Do not write the question text, the owner or the date here]
 
 ## Notes
 

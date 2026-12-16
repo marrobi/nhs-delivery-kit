@@ -74,7 +74,6 @@ This plan covers [N] weeks: [start date] to [end date]. At the end, all parties 
 
 **Service**: [service name]
 **Owner**: [delivery lead role or name]
-**Last updated**: [YYYY-MM-DD]
 
 ## How we work
 
@@ -100,7 +99,7 @@ This plan covers [N] weeks: [start date] to [end date]. At the end, all parties 
 | NHS Discovery Analyst | Write the problem statement, personas and journeys. Prepare workshops. Record workshop results. Find gaps |
 | NHS Delivery Lead | Keep the plan, the RAID log, the decision log and the access tracker current. Write the weekly status. Build the discovery playback pack with the `stakeholder-pack` skill |
 | NHS Product Owner | Propose the first slice. Write the first stories after the sign-off |
-| NHS Architect | Give options for a decision. Challenge costly, risky or disputed designs. Write proposed ADRs |
+| NHS Architect | Give options for a decision. Challenge costly, risky or disputed designs. Write draft ADRs |
 | NHS Clinical Safety | Find possible hazards. Start the hazard log |
 | NHS DPIA Advisor | Record data flows. Start the DPIA |
 

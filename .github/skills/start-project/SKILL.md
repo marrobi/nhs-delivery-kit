@@ -48,6 +48,7 @@ If the user does not know an answer, use the default from the file. Write "Owner
    - `multi-week`: [docs/playbooks/multi-week/README.md](../../../docs/playbooks/multi-week/README.md).
 1. If the team has existing work, tell the user to put it in `discovery/inputs/` (see [discovery/inputs/README.md](../../../discovery/inputs/README.md)), then to ask the NHS Discovery Analyst to map it to the discovery documents. Do this before `problem-statement`.
 1. Tell the user to sign in to GitHub with `gh auth login` and to check it with `gh auth status`. Later steps create branches, pull requests and issues.
+1. Tell the user to check "Before you start" in the root `README.md`: the Azure permissions, the Azure Policy and Defender for Cloud settings, and the optional Azure SRE Agent registration. Access can take days or weeks, so ask for it now.
 1. Tell the user the first skill to run:
    - In both modes: `problem-statement`.
    - In `multi-week` mode, also: `discovery-plan`.

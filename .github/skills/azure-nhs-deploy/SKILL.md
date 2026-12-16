@@ -18,21 +18,56 @@ This skill provides step-by-step guidance for deploying an NHS service to Azure 
 
 All resource names use `var.app_name` and `var.environment`, so that more than one alpha can share a subscription. Examples: `rg-{app_name}-{env}`, `app-{app_name}-{env}`, `kv-{app_name}-{env}`. The resources come from the architecture (see "Cover the Full Architecture").
 
+### Local and hosted environments
+
+The rule is in the "State" and "Variables" sections of `.github/instructions/terraform-azure-nhs.instructions.md`: a local deploy uses `dev-<initials>` and its own state key, and never a pipeline environment. To do a local deploy:
+
+- Keep `app_name` short. A Key Vault name has a maximum of 24 characters, and `kv-{app_name}-dev-mr` must fit.
+- Destroy a local environment when the work ends: `terraform destroy -var="environment=dev-<initials>"`.
+
+## Permissions
+
+"Azure permissions" in the root `README.md` gives the roles and the scope for each identity.
+
+Before step 1, check the roles of the signed-in identity:
+
+```bash
+az role assignment list --assignee "$(az ad signed-in-user show --query id -o tsv)" --all -o table
+```
+
+If a role is missing, stop and tell the user which role and scope to request. Do not change the design to avoid a role assignment.
+
 ## Deployment Steps
+
+### 0. Read the Azure Policy and Defender for Cloud settings
+
+Before you write Terraform, read the rules that the subscription already enforces. Use the Azure MCP server, or the Azure CLI:
+
+```bash
+az policy assignment list --scope "/subscriptions/<subscription-id>" -o table
+az policy state summarize --subscription "<subscription-id>"
+az security pricing list -o table
+az security assessment list --query "[?status.code=='Unhealthy'].{name:displayName, resource:resourceDetails.id}" -o table
+```
+
+1. List each policy assignment with a `Deny` or `DeployIfNotExists` effect that applies to the resource types in the Components table. Examples: allowed locations, required tags, public network access disabled, diagnostic settings, TLS version, local authentication disabled.
+1. List the Defender for Cloud plans that are on, and the recommendations for the resource types that the service uses.
+1. Write the Terraform so that it obeys each policy and meets each recommendation. If a policy blocks the agreed architecture, stop and tell the NHS Architect. Do not ask for a policy exemption yourself.
+1. Put the list in `docs/infra-security-review.md`, in the "Policy and Defender alignment" section, so that the `azure-infrastructure-review` skill can check it.
 
 ### 1. Scaffold Terraform
 
 Create `infra/` with `main.tf`, `variables.tf`, `outputs.tf`. Define:
 - `variable "app_name"` — required, the service name
-- `variable "environment"` — default `"dev"`
+- `variable "environment"` — required, with no default (see "Local and hosted environments")
 - All `azurerm` resources using `"${var.app_name}-${var.environment}"` naming
 
 ### 2. Initialise and Plan
 
 ```bash
 cd infra
-terraform init
-terraform plan -var="app_name=my-service" -out=tfplan
+terraform init -backend-config="key=my-service/dev-mr.tfstate"
+terraform plan -var="app_name=my-service" -var="environment=dev-mr" -out=tfplan
 ```
 
 ### 3. Check the security gate and review the plan before applying
@@ -81,8 +116,27 @@ Use the build, package, deploy and startup commands in the implementation skill 
 ### 6. Verify
 
 ```bash
-curl "https://app-${APP_NAME}-dev.azurewebsites.net/api/health"
+curl "https://app-${APP_NAME}-${ENVIRONMENT}.azurewebsites.net/api/health"
 ```
+
+### 7. Review the audit logs and resolve the findings
+
+After each deployment, and at least once in each slice, read the logs for the service. Use the Azure MCP server, the Azure portal or the Azure CLI:
+
+| Log | What to look for |
+|---|---|
+| Activity Log for the resource group | Failed operations, policy denials, role assignment changes that the Terraform did not make |
+| Microsoft Entra sign-in logs | Failed sign-ins and blocked sign-ins for the managed identities, the CI/CD identity and the users of the service |
+| Defender for Cloud alerts and recommendations | New alerts, and unhealthy recommendations for the service's resources |
+| Application Insights and App Service logs | Failed requests, HTTP 401, 403 and 5xx responses, failed dependency calls, exceptions |
+| Key Vault and data store diagnostic logs | Access denied events |
+
+```bash
+az monitor activity-log list --resource-group "rg-${APP_NAME}-${ENVIRONMENT}" --status Failed --offset 7d -o table
+az security alert list --query "[?contains(resourceIdentifiers[0].azureResourceId, 'rg-${APP_NAME}-${ENVIRONMENT}')]" -o table
+```
+
+For each finding, fix the cause, or raise a GitHub issue with the finding, its severity and the owner. A Critical or High finding blocks the next deployment, as the security gate does. Do not copy personal data, tokens or NHS numbers from a log into an issue.
 
 ## Security Gate
 

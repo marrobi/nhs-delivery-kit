@@ -4,7 +4,6 @@
 
 **Service**: [service name]
 **Owner**: [named person or role]
-**Last updated**: [YYYY-MM-DD]
 
 This log records risks, assumptions, issues and dependencies (RAID). Each item has an owner and a date, so that nothing waits without a reason.
 
@@ -31,6 +30,7 @@ This log records risks, assumptions, issues and dependencies (RAID). Each item h
 - An issue is a risk that has happened. Give its effect now.
 - If an owner or a date is not known, write "Owner needed" or "Date needed".
 - Do not delete an item. Change its status to `Closed` and give the reason.
+- Write each item once. An assumption from `discovery/scenarios/scenario.md` keeps its `A-` identifier and its text in the scenario. To track it here, add a row with the same identifier, write "See scenario" in "Description", and fill in the owner, the date and the next step.
 
 ## Risks
 

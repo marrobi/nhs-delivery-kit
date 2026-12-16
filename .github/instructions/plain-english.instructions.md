@@ -38,6 +38,10 @@ The `simplified-technical-english` skill tells you where to use these rules, and
 1. Use tables to compare options.
 1. Put the most important information first.
 
+## Records, not narrative
+
+Follow "State the current position, not the story" in `.github/copilot-instructions.md`. Do not keep a change log in a document. A "Reviews" or "Decisions" table can record reviews and decisions by named people.
+
 ## Use this, not that
 
 | Use | Do not use |

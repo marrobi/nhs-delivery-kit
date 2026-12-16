@@ -12,7 +12,7 @@ This skill generates Architectural Decision Records (ADRs) for NHS digital servi
 - Documenting a technology choice (framework, hosting, database, auth strategy)
 - Recording a design decision that affects the system architecture
 - Preparing evidence for a GDS Alpha assessment
-- Reviewing or updating an existing ADR after a decision changes
+- Writing a new ADR that supersedes an existing ADR after a decision changes
 
 ## ADR Format
 
@@ -37,11 +37,11 @@ docs/adr/
 ```markdown
 # ADR-NNN: [Decision Title]
 
-**Status**: Proposed | Accepted | Deprecated | Superseded by ADR-NNN
+**Status**: Draft | Proposed | Accepted | Deprecated | Superseded by ADR-NNN
 
-**Date**: YYYY-MM-DD
+**Decision date**: [YYYY-MM-DD, the date a named person accepted the decision. Leave empty while the status is Draft or Proposed]
 
-**Deciders**: [Named people and their roles. Leave empty while the status is Proposed]
+**Deciders**: [Named people and their roles. Leave empty while the status is Draft or Proposed]
 
 ## Summary
 
@@ -49,12 +49,11 @@ docs/adr/
 
 ## Context
 
-[What is the issue that we're seeing that is motivating this decision or change?
-Include NHS-specific constraints that influenced the decision.]
+[The problem that needs a decision, and the forces on it. Include NHS-specific constraints that influenced the decision. Do not tell the story of how the team got here]
 
 ## Decision
 
-[What is the change that we're proposing and/or doing?]
+[The decision in 1 to 5 sentences. Say what we chose, not how to build it. Put the implementation detail (resource settings, code structure, commands) in the high-level design, the code or the runbook, and link to it]
 
 ## Consequences
 
@@ -135,14 +134,14 @@ Every NHS Alpha should document at minimum the dependency strategy (ADR-001, see
 
 This directory contains the Architectural Decision Records (ADRs) for this service.
 
-| ADR | Title | Status | Date |
+| ADR | Title | Status | Decision date |
 |---|---|---|---|
-| [001](001-dependency-strategy.md) | Dependency strategy for the alpha | Proposed | YYYY-MM-DD |
-| [002](002-backend-framework.md) | Backend Framework — [backend] | Proposed | YYYY-MM-DD |
-| [003](003-frontend-framework.md) | Frontend Framework — [frontend] | Proposed | YYYY-MM-DD |
-| [004](004-hosting-platform.md) | Hosting — Azure App Service UK South | Proposed | YYYY-MM-DD |
-| [005](005-infrastructure-as-code.md) | Infrastructure as Code — Terraform | Proposed | YYYY-MM-DD |
-| [006](006-service-identity.md) | Service Identity — Managed Identity | Proposed | YYYY-MM-DD |
+| [001](001-dependency-strategy.md) | Dependency strategy for the alpha | Draft | — |
+| [002](002-backend-framework.md) | Backend Framework — [backend] | Draft | — |
+| [003](003-frontend-framework.md) | Frontend Framework — [frontend] | Draft | — |
+| [004](004-hosting-platform.md) | Hosting — Azure App Service UK South | Draft | — |
+| [005](005-infrastructure-as-code.md) | Infrastructure as Code — Terraform | Draft | — |
+| [006](006-service-identity.md) | Service Identity — Managed Identity | Draft | — |
 
 The overall design is in the [high-level design](../architecture/high-level-design.md).
 
@@ -152,10 +151,25 @@ An Architectural Decision Record captures a significant design decision along wi
 its context and consequences. See [GDS Service Standard point 11](https://www.gov.uk/service-manual/service-standard/point-11-choose-the-right-tools-and-technology).
 ```
 
+## Status Lifecycle
+
+| Status | Meaning | Who sets it | Can you edit the ADR? |
+|---|---|---|---|
+| `Draft` | An agent or a person is still writing it. Options and facts can change | The agent, when it creates the ADR | Yes |
+| `Proposed` | The team confirms that the ADR is complete and ready for a decision | The agent, only when a named person tells it to | No. Change the status only |
+| `Accepted` | A named person made the decision | The agent, only when the named person tells it to. Write the name in "Deciders" and the date in "Decision date" | No. Change the status only |
+| `Deprecated` or `Superseded by ADR-NNN` | The decision no longer applies | The agent, when a named person accepts the new ADR | No. Change the status only |
+
+1. Create each new ADR with the status `Draft`. Never create an ADR as `Proposed` or `Accepted`.
+1. Keep the ADR `Draft` until the team confirms it. You can change a `Draft` ADR as the options and the facts change.
+1. After an ADR is `Proposed` or `Accepted`, do not edit its content. If the decision or its reasons change, write a new `Draft` ADR that supersedes it. When a named person accepts the new ADR, change the old status line to `Superseded by ADR-NNN`. A typo fix or a broken link fix is the only other permitted change.
+
 ## Rules
 
 - Number ADRs sequentially with three digits — never reuse a number
 - Record one decision in each ADR — never put the whole architecture in one ADR
+- Keep each ADR on the decision: the context, the options, the choice and the consequences. Do not put the full technical implementation in an ADR
+- Do not add a change log, a narrative or a date for each edit. The ADR has one date: the decision date. Git history has the rest
 - Set status to "Accepted" only when a named person accepts it. Write their name in "Deciders"
 - Add each ADR to the "Decisions" table in `docs/architecture/high-level-design.md`
 - When a decision changes, create a new ADR that supersedes the old one — never delete ADRs

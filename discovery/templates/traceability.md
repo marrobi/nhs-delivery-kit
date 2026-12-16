@@ -4,7 +4,6 @@
 
 **Service**: [service name]
 **Owner**: [named person or role]
-**Last updated**: [YYYY-MM-DD]
 
 This table links each use case to its requirements, user stories, test approach, possible hazards and data protection points.
 

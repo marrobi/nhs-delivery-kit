@@ -30,7 +30,7 @@ The skill follows the method in the prompt file. Both entry points make output i
 | `discovery/workshops/YYYY-MM-DD-<topic>.md` | Workshop packs and notes summaries | `workshop-prep` and `workshop-to-actions` skills, or their prompt files |
 | `discovery/decision-log.md` | Decisions and open decisions | `decision` skill or `discovery/prompts/decision.md` |
 | `discovery/discovery-notes.md` | Constraints, riskiest assumptions, scope and the steer. Agents draft, people review and agree | NHS Discovery Analyst from `discovery/templates/discovery-notes.md`, updates from the `workshop-to-actions` skill |
-| `discovery/open-questions.md` | Open questions, what each blocks, and the direction given | `decision` skill in collate mode, or the collate mode in `discovery/prompts/decision.md` |
+| `discovery/open-questions.md` | The only list of open questions: each question, what it blocks, and the direction given | `decision` skill in collate mode, or the collate mode in `discovery/prompts/decision.md` |
 | `discovery/raid-log.md` | Risks, assumptions, issues, dependencies | `raid-and-traceability` skill |
 | `discovery/traceability.md` | Use case to requirement to story to test | `raid-and-traceability` skill |
 | `discovery/interface-register.md` | External systems and access lead times | `interface-register` skill |
@@ -40,6 +40,33 @@ The skill follows the method in the prompt file. Both entry points make output i
 | `<source-dir>/slides/<source-name>-deck.md` | A Marp deck made from one discovery document | `marp-slides` skill |
 | `discovery/prompts/<skill-name>.md` | Prompt files for Microsoft 365 Copilot | Maintainers of this template |
 | `discovery/templates/` | Blank templates for the logs and registers | Maintainers of this template |
+
+## One item, one place
+
+Write each item once, in the file that owns it. Other files link to it by its identifier. Do not copy its text.
+
+| Item | Owner file | Other files |
+|---|---|---|
+| Open question (`Q-`) | `discovery/open-questions.md` | The scenario, the journeys, the high-level design and the stories list the `Q-` identifier only |
+| Assumption from the problem statement (`A-`) | `discovery/scenarios/scenario.md`, "Assumptions" | The RAID log tracks it by `A-` identifier with "See scenario". The discovery notes link to it from a `RA-` row |
+| Assumption found later (`A-`) | `discovery/raid-log.md` | The discovery notes link to it from a `RA-` row |
+| Out of scope for the service | `discovery/scenarios/scenario.md`, "Out of Scope" | The discovery notes list only the items out of scope for the alpha |
+| Decision (`DEC-`) | `discovery/decision-log.md` | An ADR records a large decision and links to the `DEC-` row |
+| Threat (`TH-`) | `docs/architecture/threat-model.md` | The DPIA, the hazard log and the security review link to it |
+
+If you find the same item in two files, keep the item in the owner file. In the other file, replace the text with the identifier.
+
+## Change track when discovery changes
+
+A new finding can change the problem, a riskiest assumption, the scope or the priority journey after the design or the build has started. Do these steps:
+
+1. Record the finding and the proposed change in `discovery/decision-log.md` as an open decision, with the `decision` skill.
+1. Update the owner files: the scenario, the journeys or the RAID log. Mark each changed row in `discovery/discovery-notes.md` as `Draft`, and set the "Steer" status to `Draft`.
+1. Stop work on the slices that the change affects. Do not stop the slices that the change does not affect.
+1. Ask the product owner to agree the changed steer. Record the decision, with the name and the date.
+1. Ask the NHS Architect to write new `Draft` ADRs that supersede the ADRs that the change affects. Update the high-level design, and the threat model with the `threat-model` skill.
+1. Ask the NHS Product Owner to update `user_stories/backlog.md`. Close or relabel the GitHub issues for slices that are no longer needed, and give the `DEC-` identifier as the reason.
+1. Tell the stakeholders at the next show and tell, or at once if the change affects patient safety or personal data.
 
 ## Identifiers
 
@@ -60,6 +87,7 @@ Use a stable identifier for each item. Do not use an identifier again.
 | Open question | `Q-001` |
 | Action | `ACT-001` |
 | Possible hazard | `HAZ-001` |
+| Threat | `TH-001` |
 
 ## Rules for all discovery documents
 

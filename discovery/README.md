@@ -140,6 +140,10 @@ These skills help you to run discovery workshops and to keep the records up to d
 
 To make slides with Microsoft 365 Copilot only, open PowerPoint. Ask Copilot in PowerPoint to make a deck from the source document, for example the status report or the stakeholder pack. You do not need Marp.
 
+### If discovery changes the direction
+
+A finding can change the problem, a riskiest assumption, the scope or the priority journey after the design or the build has started. Follow "Change track when discovery changes" in `.github/instructions/discovery-docs.instructions.md`. Record the change as a decision, mark the changed discovery notes `Draft`, and get the steer agreed again before the work continues.
+
 ### 8. Merge your discovery branch
 
 Commit and merge your discovery branch before the design phase, so that the artefacts are on `main`.
