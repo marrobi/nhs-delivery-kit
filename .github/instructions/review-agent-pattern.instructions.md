@@ -12,10 +12,10 @@ Shared workflow, severity levels, and report template for all review/audit agent
 
 | Mode | Use when | What the agent does |
 |---|---|---|
-| **Read-only** | The request asks only to review, audit, assess or check, or the agent cannot edit files (for example the NHS Engineer) | Runs the checks and reports the findings. It edits no files |
+| **Read-only** | The request asks only to review, audit, assess or check, or the agent cannot edit files (for example the NHS Engineer) | Runs the checks and reports the findings. It changes no code, infrastructure or configuration. It writes only its own report or the compliance document that the request asks for, if it can edit files |
 | **Review and fix** | The request or the issue asks for fixes, for example an alpha readiness issue | Fixes the findings that are inside the scope, then reports the result |
 
-If the request does not say which mode to use, use read-only mode and ask before you edit.
+If the request does not say which mode to use, use read-only mode and ask before you make a fix. A request to write or update a compliance document (for example the hazard log or the DPIA) is read-only mode unless it also asks for fixes.
 
 ## Review Workflow
 

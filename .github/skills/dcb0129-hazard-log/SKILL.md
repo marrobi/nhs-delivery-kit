@@ -44,7 +44,7 @@ If the files do not exist, create them. If they exist, **update them in place** 
 - Hazard log: `docs/clinical-safety/hazard-log.md`
 - Clinical Safety Case Report: `docs/clinical-safety/safety-case-report.md`
 
-Use the structure described above as guidance. Do **not** edit this skill file — it is a reference, not a template to fill in.
+Use the structure in [templates/hazard-log-template.md](./templates/hazard-log-template.md) for the hazard log. Do **not** edit this skill file or the template — it is a reference, not a template to fill in.
 
 ### Update for a slice
 

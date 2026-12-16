@@ -48,7 +48,7 @@ EVAL_OPTIONAL = {"context", "skill", "agent"}
 
 
 def read_frontmatter(path: Path, errors: list[str]) -> dict[str, object] | None:
-    text = path.read_text(encoding="utf-8")
+    text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
     if not text.startswith("---\n"):
         errors.append(f"{rel(path)}: no YAML frontmatter")
         return None
@@ -266,6 +266,9 @@ def check_eval(
     if unknown:
         errors.append(f"{where}: unknown keys {sorted(unknown)}")
 
+    if not isinstance(case.get("id"), str):
+        errors.append(f"{where}: id must be text")
+        return
     if case.get("id") != case_file.stem:
         errors.append(f"{where}: id '{case.get('id')}' does not match the file name")
     if case.get("id") in seen:
@@ -315,6 +318,9 @@ def check_eval_target(
         return
     key = targets[0]
     name = case[key]
+    if not isinstance(name, str):
+        errors.append(f"{where}: {key} must be text")
+        return
     known = skill_names if key == "skill" else agent_names
     if name not in known:
         errors.append(f"{where}: {key} '{name}' does not exist")

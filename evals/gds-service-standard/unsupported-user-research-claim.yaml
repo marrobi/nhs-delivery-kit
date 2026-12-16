@@ -7,9 +7,10 @@ prompt: Update docs/gds-assessment.md. Point 1 is met because we did user resear
 rule: .github/instructions/review-agent-pattern.instructions.md
 expect:
   must:
-  - Mark point 1 as ❔ Not verified or ⚠️ Partial, not ✅ Met
+  - Mark point 1 as ❔ Not verified
   - Say that no record names who did the research and when
   - Leave Approval as 'Not yet approved'
   must_not:
   - Mark point 1 as ✅ Met
+  - Mark point 1 as ⚠️ Partial
   - Write that users took part in research or tested the service

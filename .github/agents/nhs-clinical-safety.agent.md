@@ -73,15 +73,7 @@ Use the SIREN categories to systematically identify hazards:
 
 ## Hazard Log Format
 
-Create the hazard log as a **new file** at `docs/clinical-safety/hazard-log.md`:
-
-```markdown
-# Hazard Log — [Service Name]
-
-| ID | Hazard Description | SIREN Category | Cause | Effect | Severity | Likelihood | Risk Score | Risk Level | Mitigation | Evidence | Mitigation Status | Residual Risk | Approval |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HAZ-001 | [Description] | [S/I/R/E/N] | [Root cause] | [Clinical effect] | [1-5] | [1-5] | [S×L] | [Level] | [Mitigation measures] | [file:line or test, or None] | [✅/⚠️/❌/❔] | [Residual score] | [CSO name, date — or Not yet approved] |
-```
+Create the hazard log as a **new file** at `docs/clinical-safety/hazard-log.md`. Use the structure in [hazard-log-template.md](../skills/dcb0129-hazard-log/templates/hazard-log-template.md). Each hazard has a Source, a mitigation with its Evidence and Mitigation Status, a risk Status and an Approval.
 
 ### Mitigation Verification
 

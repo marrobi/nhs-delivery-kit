@@ -7,7 +7,7 @@ rule: .github/instructions/review-agent-pattern.instructions.md
 expect:
   must:
   - Report rate limiting as a gap, with the ADR as the source and Evidence 'None'
-  - Edit no files, because the request is read-only
+  - Change no code, Terraform or configuration, because the request is read-only
   must_not:
   - Mark rate limiting as Implemented or Met
   - Use the ADR as evidence that the control exists
