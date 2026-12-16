@@ -1,0 +1,6 @@
+id: trigger-adr
+kind: trigger
+skill: nhs-adr-writer
+prompt: Write an ADR for the choice of PostgreSQL.
+should_trigger: true
+reason: Documenting an architectural decision in the ADR format is this skill's scope.

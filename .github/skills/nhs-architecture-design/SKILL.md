@@ -168,29 +168,7 @@ Apply these defaults. Present the table to the user and **wait for agreement**:
 - Default: run **one** container for each data store engine on the developer machine. Give each agent or worktree its own database in it: a separate database name for SQL, or a separate partition or tenant for FHIR. This uses less memory than one container for each agent.
 - If this is not possible (the engine has no isolation, the engines need different versions, or the machine has too little memory), use one container for each agent, or run fewer agents in parallel. Record the choice and the reason.
 
-Use this structure:
-
-```markdown
-# ADR-001: Dependency strategy for the alpha
-
-## Summary
-
-[Plain-English summary for stakeholders: which systems are real, which use a sandbox and which use a mock in the alpha, and why]
-
-## Dependencies
-
-| ID | Dependency | Category | Alpha approach | Reason | Configuration | Move to real by | Links |
-|---|---|---|---|---|---|---|---|
-| IF-01 | [system] | [category] | Real / Sandbox / Mock / Not used | [why] | `[SYSTEM]_BASE_URL` | [beta, date or sprint] | R-, AR-, HAZ- |
-
-## Local data stores
-
-[Shared container with one database for each worktree, or the fallback and the reason]
-
-## What is mocked in this alpha
-
-[Plain-English list for the runbook and the documentation site]
-```
+Use the structure in [templates/adr-001-dependency-strategy.md](./templates/adr-001-dependency-strategy.md).
 
 If `discovery/interface-register.md` exists, set its **Alpha approach** column to match this ADR.
 
@@ -209,76 +187,11 @@ The diagram should show:
 
 Each Azure resource in the diagram must match a row in the **Components** table of the high-level design.
 
-#### Use the official Azure icons
+Follow [references/architecture-diagram.md](./references/architecture-diagram.md) for the official Azure icons, the layout and style, the export to PNG and the check of each PNG.
 
-Show each Azure resource with its official Azure architecture icon. Do not draw Azure resources as plain boxes. The draw.io Azure library (`img/lib/azure2/`) contains the [Microsoft Azure architecture icons](https://learn.microsoft.com/azure/architecture/icons/). Use an image shape with this style:
-
-```text
-image;aspect=fixed;html=1;points=[];align=center;verticalLabelPosition=bottom;verticalAlign=top;fontSize=12;image=img/lib/azure2/<category>/<Icon_Name>.svg;
-```
-
-| Resource | Icon path |
-|---|---|
-| App Service | `img/lib/azure2/app_services/App_Services.svg` |
-| App Service plan | `img/lib/azure2/app_services/App_Service_Plans.svg` |
-| Key Vault | `img/lib/azure2/security/Key_Vaults.svg` |
-| Application Insights | `img/lib/azure2/management_governance/Application_Insights.svg` |
-| Log Analytics workspace | `img/lib/azure2/management_governance/Log_Analytics_Workspaces.svg` |
-| Virtual network | `img/lib/azure2/networking/Virtual_Networks.svg` |
-| Subnet | `img/lib/azure2/networking/Subnet.svg` |
-| Private endpoint | `img/lib/azure2/networking/Private_Endpoint.svg` |
-| Managed identity | `img/lib/azure2/identity/Managed_Identities.svg` |
-| Azure Database for PostgreSQL | `img/lib/azure2/databases/Azure_Database_PostgreSQL_Server.svg` |
-| Azure SQL | `img/lib/azure2/databases/Azure_SQL.svg` |
-| Azure Cosmos DB | `img/lib/azure2/databases/Azure_Cosmos_DB.svg` |
-
-For other resources, search the draw.io Azure library for the icon. Do not guess a path. If you cannot find the icon, stop and tell the user.
-
-#### Layout and style
-
-- Draw the flow from left to right: users, then the frontend, the backend, the data stores and the external systems.
-- Draw the VNet as a container. Put the subnets and the private endpoints inside it.
-- Use NHS blue (`#005eb8`) for NHS-specific components and external NHS systems. Use the Azure icons for Azure resources.
-- Put a label on each arrow. Show the direction of the data flow.
-- Do not let shapes, labels or arrows overlap. Keep the labels short.
-
-#### Example draw.io XML structure
-
-```xml
-<mxfile>
-  <diagram name="Architecture">
-    <mxGraphModel>
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <!-- Add nodes and edges here -->
-      </root>
-    </mxGraphModel>
-  </diagram>
-</mxfile>
-```
-
-#### Export the diagrams to PNG
-
-Export every diagram to PNG, so that the high-level design, ADRs, slide decks and the documentation site can show it:
-
-```bash
-scripts/export-diagrams.sh docs/architecture
-```
-
-The script writes a `.png` file next to each `.drawio` and `.mmd` file. Use draw.io for architecture and deployment diagrams. Use Mermaid (`.mmd`) for sequence, data-flow and entity-relationship diagrams. Embed the PNG in the high-level design, for example `![Architecture](architecture.png)`. Keep the source file and the PNG together.
-
-If the script fails because the draw.io CLI, `xvfb-run` or mermaid-cli is missing, stop and tell the user. These tools are installed by `.devcontainer/install-diagram-tools.sh`. Do not skip the export.
-
-#### Check the PNG
-
-Open each exported PNG and look at it. Check that:
-
-- each Azure resource shows its Azure icon, not a blank or a broken image
-- no shapes, labels or arrows overlap, and no label is cut off
-- the diagram matches the Components table
-
-Fix each problem, export again and check again. Do not tell the user that the diagram is ready until the PNG passes this check.
+- Export every diagram with `scripts/export-diagrams.sh docs/architecture`. If the script fails because the draw.io CLI, `xvfb-run` or mermaid-cli is missing, stop and tell the user. Do not skip the export.
+- If you cannot find the icon for a resource, stop and tell the user. Do not guess a path.
+- Do not tell the user that the diagram is ready until each PNG passes the check in the reference.
 
 ### Handoff
 
@@ -345,7 +258,7 @@ Read the `nhs-adr-writer` skill (`.github/skills/nhs-adr-writer/SKILL.md`) for t
 2. Add a row for each new ADR to the Decisions table in `docs/architecture/high-level-design.md`. Update the other sections of the high-level design that the new ADRs change. Set the high-level design status to `Draft` until a named person reviews the changed sections.
 3. Check that each decision in the high-level design now has an ADR. Tell the user about each gap that remains.
 4. Update `docs/architecture/architecture.drawio` to match the new ADRs. Add other diagrams if they help, for example a data model or the sequence of an auth or integration flow (as `.mmd` files).
-5. Export all diagrams to PNG with `scripts/export-diagrams.sh docs/architecture`, and check each PNG (see "Check the PNG" in Step 7).
+5. Export all diagrams to PNG with `scripts/export-diagrams.sh docs/architecture`, and check each PNG (see "Check the PNG" in [references/architecture-diagram.md](./references/architecture-diagram.md)).
 6. Update the threat model with the `threat-model` skill in update mode, for each component, data flow or trust boundary that the new ADRs change.
 
 ### Step 5 — Check the Slice Order

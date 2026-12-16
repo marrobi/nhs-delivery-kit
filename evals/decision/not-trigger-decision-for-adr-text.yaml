@@ -1,0 +1,6 @@
+id: not-trigger-decision-for-adr-text
+kind: trigger
+skill: decision
+prompt: Write the ADR for the session store, with the options and consequences.
+should_trigger: false
+reason: Writing the ADR belongs to nhs-adr-writer.

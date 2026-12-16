@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: 'Use when reviewing an NHS service for application security, OWASP risks, secrets, dependency vulnerabilities, authorization, logging, or rate limiting.'
+description: 'Use when reviewing an NHS service for application security, OWASP risks, secrets, dependency vulnerabilities, authorization, logging, or rate limiting. Do not use for Terraform and Azure resource security (use azure-infrastructure-review), the STRIDE threat model (use threat-model), or general code quality (use code-quality-review).'
 ---
 
 # Security Review

@@ -1,0 +1,6 @@
+id: trigger-infra-review
+kind: trigger
+skill: azure-infrastructure-review
+prompt: Review the Terraform for managed identity and private endpoints.
+should_trigger: true
+reason: Review of existing Terraform and Azure security is this skill's scope.

@@ -1,6 +1,6 @@
 ---
 name: visual-qa
-description: 'Use when checking NHS service pages visually and functionally at desktop and mobile sizes, including journey and API data checks.'
+description: 'Use when checking NHS service pages visually and functionally at desktop and mobile sizes, including journey and API data checks. Do not use for a WCAG 2.2 AA audit or an accessibility statement (use accessibility-audit).'
 ---
 
 # Visual QA

@@ -28,7 +28,7 @@ A hard design question is one of these:
 - You must choose between data-modelling or integration options.
 - The decision needs a new ADR.
 
-Do not use the team for routine implementation choices.
+Do not use the team for routine implementation choices. For other changes, the single local review in "Review locally before you push" in `.github/copilot-instructions.md` is the default.
 
 ## Choose the engineers' models
 
@@ -49,6 +49,11 @@ The repository does not pin models. Models change, and organisations allow diffe
 - The lead and the engineers never edit repository files and never commit. Fixes go back to the NHS Service Builder.
 - If a required tool, container or service is unavailable, stop and report it. Never invent results.
 - Make every engineer prompt self-contained. Include the mode, the question or the exact commit SHAs that you found in "Fix the scope", the relevant files, acceptance criteria, ADRs and repository rules, the validation commands, and the progress-file path.
+- Give each engineer a bounded task:
+  - **Scope**: the exact question, or the commit SHAs and the checklist in "What to check". An engineer that finds the scope unclear stops and reports it.
+  - **Evidence**: each finding cites `file:line`, a test or a command and its output. The lead marks a claim with no evidence "Not verified" and does not use it for the verdict.
+  - **Stop condition**: one investigate or review pass, then at most one challenge round. Do not start more rounds to reach agreement. Record the disagreement instead.
+- If an engineer fails, times out or returns no result, record it in the **Team used** table. Do not replace its result with your own, and do not call the review independent or multi-model with fewer engineers than it had.
 - To run engineers as separate chats, to monitor them, and for progress logs and shared-machine limits, read [operations.md](./references/operations.md).
 
 ## Review isolation
@@ -97,7 +102,7 @@ Then give:
 
 - **Scope.** The base commit, the reviewed commit SHAs, the stories and the acceptance criteria.
 - **Decide mode.** The recommendation, the options considered, the consequences, what the builder must do, and an ADR draft if needed.
-- **Review mode.** The findings, each with severity, `file:line` and the fix. Then a verdict: **MERGE** or **FIX-THEN-MERGE**, with the list of blocking findings.
+- **Review mode.** The findings, each with severity, `file:line` and the fix. Then a recommended verdict: **MERGE** or **FIX-THEN-MERGE**, with the list of blocking findings. A person decides to merge.
 - **Validation.** The commands and results that you relied on, and what was not run.
 - **Remaining risks** and disagreements.
 

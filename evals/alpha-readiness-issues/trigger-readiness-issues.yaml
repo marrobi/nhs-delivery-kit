@@ -1,0 +1,6 @@
+id: trigger-readiness-issues
+kind: trigger
+skill: alpha-readiness-issues
+prompt: Slice 1 is merged. Create the readiness issues for it.
+should_trigger: true
+reason: Planning the hardening work as issues is this skill's scope.

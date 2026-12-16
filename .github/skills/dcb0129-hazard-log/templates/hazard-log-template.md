@@ -9,10 +9,12 @@
 
 ## Hazard Register
 
-| ID | Hazard Description | SIREN Category | Cause | Effect | Initial Severity | Initial Likelihood | Initial Risk | Mitigation | Residual Severity | Residual Likelihood | Residual Risk | Owner | Status |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| HAZ-001 | | | | | | | | | | | | | Open |
-| HAZ-002 | | | | | | | | | | | | | Open |
+| ID | Hazard Description | SIREN Category | Cause | Effect | Initial Severity | Initial Likelihood | Initial Risk | Mitigation | Evidence | Mitigation Status | Residual Severity | Residual Likelihood | Residual Risk | Owner | Status | Approval |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| HAZ-001 | | | | | | | | | | | | | | | Open risk — acceptance pending | Not yet approved |
+| HAZ-002 | | | | | | | | | | | | | | | Open risk — acceptance pending | Not yet approved |
+
+**Evidence**: the file and line or the test that implements the mitigation, or "None". **Mitigation Status**: ✅ Implemented / ⚠️ Partial / ❌ Not implemented / ❔ Not verified. **Approval**: the CSO name and the decision date. Only the CSO changes a status to "Accepted risk" or "Closed". See "Traceable claims" in `.github/instructions/review-agent-pattern.instructions.md`.
 
 ---
 
@@ -30,8 +32,10 @@
 
 ---
 
-## Review History
+## Clinical Safety Officer Reviews
 
-| Date | Reviewer | Changes |
-|---|---|---|
-| | | Initial draft |
+Record only a review or an approval that the CSO makes. Git history has the detail of each change.
+
+| Date | Name | Role | Decision |
+|---|---|---|---|
+| | | Clinical Safety Officer | |

@@ -1,0 +1,6 @@
+id: not-trigger-security-for-stride
+kind: trigger
+skill: security-review
+prompt: Update the STRIDE threat model for the new ADR.
+should_trigger: false
+reason: The STRIDE threat model belongs to threat-model.

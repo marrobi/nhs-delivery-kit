@@ -1,0 +1,6 @@
+id: trigger-quality-review
+kind: trigger
+skill: code-quality-review
+prompt: Review the error handling and type hints in app/routers and fix what you find.
+should_trigger: true
+reason: Code structure, type safety and error handling are this skill's scope.

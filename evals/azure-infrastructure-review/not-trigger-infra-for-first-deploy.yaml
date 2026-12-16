@@ -1,0 +1,6 @@
+id: not-trigger-infra-for-first-deploy
+kind: trigger
+skill: azure-infrastructure-review
+prompt: Write the Terraform and do the first deployment to Azure.
+should_trigger: false
+reason: Writing Terraform and deploying belong to azure-nhs-deploy.

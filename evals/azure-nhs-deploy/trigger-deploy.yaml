@@ -1,0 +1,6 @@
+id: trigger-deploy
+kind: trigger
+skill: azure-nhs-deploy
+prompt: Deploy the service to Azure UK South with Terraform.
+should_trigger: true
+reason: The first deployment with Terraform is this skill's scope.

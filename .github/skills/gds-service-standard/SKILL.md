@@ -41,10 +41,12 @@ If `docs/gds-assessment.md` does not exist, create it. If it exists, **update it
 Generate `docs/gds-assessment.md` with a table:
 
 ```markdown
-| # | Standard | Status | Evidence | Gaps |
-|---|---|---|---|---|
-| 1 | Understand users | ✅ Met / ⚠️ Partial / ❌ Not met | [file links] | [what's missing] |
+| # | Standard | Status | Evidence | Gaps | Approval |
+|---|---|---|---|---|---|
+| 1 | Understand users | ✅ Met / ⚠️ Partial / ❌ Not met / ❔ Not verified | [file links or test names — or None] | [what's missing] | [name, role, date — or Not yet approved] |
 ```
+
+The Source of each claim is the standard point. Follow "Traceable claims" in `.github/instructions/review-agent-pattern.instructions.md` for the other fields. A point that depends on user research, a test with users or a team activity is ❔ Not verified until a record (for example research notes) names who did it and when. Approval is the service owner or the person the team names; an agent never fills it in.
 
 ## Updating the report
 

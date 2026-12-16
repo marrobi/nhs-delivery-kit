@@ -1,0 +1,6 @@
+id: trigger-wcag-audit
+kind: trigger
+skill: accessibility-audit
+prompt: Run axe checks and test keyboard navigation for WCAG 2.2 AA.
+should_trigger: true
+reason: A WCAG 2.2 AA audit is this skill's scope.

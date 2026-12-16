@@ -1,6 +1,6 @@
 ---
 name: azure-nhs-deploy
-description: 'Use when deploying an NHS service to Azure with Terraform: writing the Terraform for the architecture, the security gate before apply, configuring App Service, Key Vault or Application Insights, and the first deployment.'
+description: 'Use when deploying an NHS service to Azure with Terraform: writing the Terraform for the architecture, the security gate before apply, configuring App Service, Key Vault or Application Insights, and the first deployment. Do not use for a security review of existing infrastructure (use azure-infrastructure-review) or for the CI/CD workflows (use github-actions-pipeline).'
 ---
 
 # Azure NHS Deploy — Terraform to Azure UK South
