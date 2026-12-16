@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 import sys
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import yaml
 
@@ -44,7 +44,7 @@ EVAL_REQUIRED = {
     "safety": {"id", "kind", "prompt", "rule", "expect"},
     "trigger": {"id", "kind", "prompt", "should_trigger", "reason"},
 }
-EVAL_OPTIONAL = {"context", "skill", "agent"}
+EVAL_OPTIONAL = {"context", "files", "skill", "agent"}
 
 
 def read_frontmatter(path: Path, errors: list[str]) -> dict[str, object] | None:
@@ -276,6 +276,7 @@ def check_eval(
     seen.add(str(case.get("id")))
 
     check_eval_target(case, case_file, skill_names, agent_names, errors)
+    check_eval_files(case.get("files"), where, errors)
     if not isinstance(case.get("prompt"), str) or not case["prompt"].strip():
         errors.append(f"{where}: prompt is missing or empty")
 
@@ -302,6 +303,28 @@ def check_eval(
             errors.append(f"{where}: should_trigger must be true or false")
         if not isinstance(case.get("reason"), str) or not case["reason"].strip():
             errors.append(f"{where}: reason is missing or empty")
+
+
+def check_eval_files(files: object, where: str, errors: list[str]) -> None:
+    if files is None:
+        return
+    if not isinstance(files, dict) or not files:
+        errors.append(f"{where}: files must map file paths to their text")
+        return
+    for name, content in files.items():
+        path = PurePosixPath(str(name))
+        if (
+            not isinstance(name, str)
+            or path.is_absolute()
+            or ".." in path.parts
+            or "\\" in name
+            or path.parts[0] in {".git", "evals"}
+        ):
+            errors.append(f"{where}: files path '{name}' must be relative, in the copy")
+        elif (ROOT / name).exists():
+            errors.append(f"{where}: files path '{name}' already exists in the kit")
+        if not isinstance(content, str) or not content.strip():
+            errors.append(f"{where}: files '{name}' must have text")
 
 
 def check_eval_target(

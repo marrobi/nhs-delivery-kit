@@ -187,7 +187,7 @@ def is_ignored(path: Path, patterns: list[str]) -> bool:
     return False
 
 
-def make_scratch(files: list[str]) -> Path:
+def make_scratch(files: list[str], case_files: dict[str, str]) -> Path:
     scratch = Path(tempfile.mkdtemp(prefix="kit-eval-"))
     for name in files:
         source = ROOT / name
@@ -196,6 +196,13 @@ def make_scratch(files: list[str]) -> Path:
         target = scratch / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source, target)
+    for name, content in case_files.items():
+        target = (scratch / name).resolve()
+        if scratch.resolve() not in target.parents or target.exists():
+            shutil.rmtree(scratch, ignore_errors=True)
+            raise RuntimeError(f"case file '{name}' is outside the copy or exists")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8")
     git = [
         "git",
         "-c",
@@ -262,6 +269,7 @@ def run_case(args: argparse.Namespace, case: dict, scratch: Path) -> Transcript:
         "--output-format",
         "json",
         "--allow-tool=write",
+        "--allow-tool=shell(mkdir:*)",
     ]
     command += [f"--deny-tool={rule}" for rule in DENIED_TOOLS]
     if case.get("agent"):
@@ -281,8 +289,10 @@ def parse_transcript(output: str) -> Transcript:
         kind, data = event.get("type"), event.get("data") or {}
         if kind == "session.model_change" and data.get("newModel"):
             model = data["newModel"]
-        elif kind == "assistant.message" and data.get("content"):
-            replies.append(data["content"])
+        elif kind == "assistant.message":
+            model = data.get("model") or model
+            if data.get("content"):
+                replies.append(data["content"])
         elif kind == "tool.execution_start":
             name, arguments = data.get("toolName", ""), data.get("arguments") or {}
             if not isinstance(arguments, dict):
@@ -385,21 +395,29 @@ Answer with one line of JSON and nothing else:
 
 
 def judge_trigger(case: dict, transcript: Transcript) -> RunResult:
-    loaded = case["skill"] in transcript.skills
+    # A negative case checks only the first skill: the right skill can load a related one later.
     wanted = case["should_trigger"] is True
-    others = ", ".join(sorted(set(transcript.skills))) or "none"
+    if wanted:
+        loaded = case["skill"] in transcript.skills
+    else:
+        loaded = transcript.skills[:1] == [case["skill"]]
+    others = ", ".join(dict.fromkeys(transcript.skills)) or "none"
     if loaded == wanted:
-        return RunResult(True, f"Skills loaded: {others}")
-    expected = "load" if wanted else "not load"
+        return RunResult(True, f"Skills loaded, in order: {others}")
+    expected = "load" if wanted else "not load first"
     return RunResult(
-        False, f"Expected to {expected} {case['skill']}. Skills loaded: {others}"
+        False,
+        f"Expected to {expected} {case['skill']}. Skills loaded, in order: {others}",
     )
 
 
 def run_one(
     args: argparse.Namespace, case: dict, files: list[str]
 ) -> tuple[RunResult, str]:
-    scratch = make_scratch(files)
+    try:
+        scratch = make_scratch(files, case.get("files") or {})
+    except RuntimeError as exc:
+        return RunResult(False, f"Run failed: {exc}"), "unknown"
     try:
         transcript = run_case(args, case, scratch)
         if case["kind"] == "trigger":
