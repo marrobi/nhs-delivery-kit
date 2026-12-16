@@ -38,7 +38,8 @@ Read the inputs for the pack type from the prompt file. Read only the files that
 ## Output
 
 1. Write the pack and the team notes file.
-1. Give the gaps in the chat.
+1. Run the reader test from the prompt file. Start one read-only subagent with no conversation history. Give it only the text of the pack, the audience and the "Reader test" section. Change the pack to fix each problem that it finds. If a subagent is not available, tell the user and ask how to continue.
+1. Give the gaps in the chat, and the reader test findings that you did not fix.
 1. Tell the user to review the pack before they share it. The pack status stays `Draft` until a named person reviews it.
 
 To make slides from the pack, use the `marp-slides` skill on the pack, not on the team notes.

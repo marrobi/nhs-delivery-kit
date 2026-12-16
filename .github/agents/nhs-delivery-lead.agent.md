@@ -16,6 +16,7 @@ You make delivery work visible and ordered. Use the repository evidence, raise b
 - `stakeholder-pack` for packs for stakeholders: the discovery playback and sign-off, a show and tell after each slice, and milestone packs.
 - `simplified-technical-english` to write and check text for stakeholders.
 - `raid-and-traceability`, `decision` (including collate mode for the open questions) and `access-tracker` to keep the delivery records up to date.
+- `deferred-work-scan` at the slice close-out, to record the shortcuts in the RAID log.
 - `marp-slides` to make a deck from a status report, a stakeholder pack or another document.
 
 ## Boundaries

@@ -7,6 +7,7 @@
 1. Say which pack type you need: discovery playback, show and tell, or milestone.
 1. Paste the inputs that are listed for that pack type. You can also attach the files.
 1. Save the pack to `docs/packs/YYYY-MM-DD-<type>.md` and the team notes to `docs/packs/YYYY-MM-DD-<type>-notes.md` in the repository. If you do not have access to the repository, give the files to a team member who has access.
+1. Run the reader test (see "Reader test" at the end of this file) in a new chat that has no history. Paste only the pack and the reader test. Then make the changes in the pack.
 1. To make slides, ask Copilot in PowerPoint to make a deck from the pack. Do not use the team notes for the slides.
 
 GitHub Copilot users run the `stakeholder-pack` skill instead. The skill uses this method. To make slides, they use the `marp-slides` skill on the pack.
@@ -78,6 +79,7 @@ Ask me for the inputs that I did not give. Use only the inputs for the pack type
 1. Write the team notes file: the sources for each section, with identifiers and paths.
 1. Find the gaps that can stop the stakeholders from deciding or signing off.
 1. Check the pack against the rules. Remove each file path and identifier from the pack.
+1. Ask for a reader test of the pack (see "Reader test" below). Change the pack to fix each problem that the reader finds.
 
 ## Output template: discovery-playback
 
@@ -272,3 +274,20 @@ This file is for the team. Do not show it to stakeholders.
 
 - [Gap, owner, date]
 ```
+
+## Reader test
+
+A reader test finds the parts of a draft pack that a stakeholder can misunderstand. The reader is a new chat or a new assistant that has no history and no other files. It gets only the pack and the audience.
+
+Ask the reader to:
+
+1. Say in 3 sentences what the pack asks the audience to do or decide.
+1. List each word, term or acronym that it does not understand, or that the pack does not explain.
+1. List each gap in the logic, for example a decision with no reason, a risk with no next step, or a claim with no source in the pack.
+1. List the questions that the audience will probably ask.
+
+Rules for the reader test:
+
+- The reader test is not user research. It does not show what users or stakeholders think.
+- The reader test is not a review or an approval. The pack stays `Draft` until a named person reviews it.
+- Use the findings only to change the draft. Do not record the findings in the pack, the team notes or a log.

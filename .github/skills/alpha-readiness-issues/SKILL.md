@@ -69,7 +69,7 @@ Scope each issue to slice N: its stories, its pages and endpoints, its external 
 | S09 | GDS Assessment Evidence — add the slice's evidence | NHS Quality Engineer | `gds-service-standard` |
 | S10 | Infrastructure Security Review — only when the slice changes infrastructure, identity, networking or deployed dependencies, including external mocks. S10 is part of the security gate in the `azure-nhs-deploy` skill for the slice's Terraform | NHS Quality Engineer | `azure-infrastructure-review` |
 | S11 | Runbook & Deployment Docs Update — only when the slice changes deployment, configuration, dependencies, monitoring, recovery or support procedures | NHS Service Builder | `azure-nhs-deploy` |
-| S12 | Slice Close-out — always the last issue for the slice. See "Slice close-out issue" below | NHS Delivery Lead | `alpha-readiness-issues`, `stakeholder-pack` (show and tell) |
+| S12 | Slice Close-out — always the last issue for the slice. See "Slice close-out issue" below | NHS Delivery Lead | `alpha-readiness-issues`, `deferred-work-scan`, `stakeholder-pack` (show and tell) |
 
 ### Slice close-out issue
 
@@ -77,6 +77,7 @@ S12 closes the slice. It depends on all other issues for the slice. Its acceptan
 
 - [ ] Each S-issue for the slice is closed, with a link to its pull request or a short reason for "nothing to add".
 - [ ] Each Critical and High finding from the slice is fixed. Each other finding has its own GitHub issue with an owner.
+- [ ] The `deferred-work-scan` skill has run on the slice's changes. Each shortcut that the team confirms is in the RAID log with an owner and a trigger to revisit it. Each gap in clinical safety, security, data protection or accessibility is an open finding in its owner record, not deferred work.
 - [ ] The audit log review in step 7 of the `azure-nhs-deploy` skill is done for the slice's deployment.
 - [ ] The high-level design, the threat model and the traceability table match the code. Each new decision has a `Draft` ADR or a named person has accepted it.
 - [ ] The backlog (`user_stories/backlog.md`) shows the slice as complete, and moves each story that the slice did not finish (Step 6b of the `nhs-product-backlog` skill).
