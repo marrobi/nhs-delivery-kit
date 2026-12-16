@@ -18,21 +18,58 @@ This skill provides step-by-step guidance for deploying an NHS service to Azure 
 
 All resource names use `var.app_name` and `var.environment`, so that more than one alpha can share a subscription. Examples: `rg-{app_name}-{env}`, `app-{app_name}-{env}`, `kv-{app_name}-{env}`. The resources come from the architecture (see "Cover the Full Architecture").
 
+### Local and hosted environments
+
+The CI/CD pipeline owns the shared environments (`dev`, then `staging` and `prod`). Do not apply Terraform from a local machine to a pipeline environment, because the two deploys then conflict on the same names and the same state.
+
+- For a local deploy, set `environment` to `dev-<initials>`, for example `dev-mr`. Each engineer has a separate environment.
+- Use a separate state key for each local environment, for example `<app_name>/dev-mr.tfstate`.
+- Keep `app_name` short. A Key Vault name has a maximum of 24 characters, and `kv-{app_name}-dev-mr` must fit.
+- Destroy a local environment when the work ends: `terraform destroy -var="environment=dev-<initials>"`.
+
+## Permissions
+
+Read "Azure permissions" in the root `README.md`. The Terraform creates role assignments, so `Contributor` is not sufficient. The identity that runs `terraform apply` also needs `Role Based Access Control Administrator` (with a condition that limits the roles it can assign), `User Access Administrator` or `Owner`, at the resource group or the subscription scope. The CI/CD identity needs the same roles at the same scope.
+
+Before step 1, check the roles of the signed-in identity:
+
+```bash
+az role assignment list --assignee "$(az ad signed-in-user show --query id -o tsv)" --all -o table
+```
+
+If a role is missing, stop and tell the user which role and scope to request. Do not change the design to avoid a role assignment.
+
 ## Deployment Steps
+
+### 0. Read the Azure Policy and Defender for Cloud settings
+
+Before you write Terraform, read the rules that the subscription already enforces. Use the Azure MCP server, or the Azure CLI:
+
+```bash
+az policy assignment list --scope "/subscriptions/<subscription-id>" -o table
+az policy state summarize --subscription "<subscription-id>"
+az security pricing list -o table
+az security assessment list --query "[?status.code=='Unhealthy'].{name:displayName, resource:resourceDetails.id}" -o table
+```
+
+1. List each policy assignment with a `Deny` or `DeployIfNotExists` effect that applies to the resource types in the Components table. Examples: allowed locations, required tags, public network access disabled, diagnostic settings, TLS version, local authentication disabled.
+1. List the Defender for Cloud plans that are on, and the recommendations for the resource types that the service uses.
+1. Write the Terraform so that it obeys each policy and meets each recommendation. If a policy blocks the agreed architecture, stop and tell the NHS Architect. Do not ask for a policy exemption yourself.
+1. Put the list in `docs/infra-security-review.md`, in the "Policy and Defender alignment" section, so that the `azure-infrastructure-review` skill can check it.
 
 ### 1. Scaffold Terraform
 
 Create `infra/` with `main.tf`, `variables.tf`, `outputs.tf`. Define:
 - `variable "app_name"` — required, the service name
-- `variable "environment"` — default `"dev"`
+- `variable "environment"` — required. The pipeline sets `dev`, `staging` or `prod`. A local deploy sets `dev-<initials>` (see "Local and hosted environments")
 - All `azurerm` resources using `"${var.app_name}-${var.environment}"` naming
 
 ### 2. Initialise and Plan
 
 ```bash
 cd infra
-terraform init
-terraform plan -var="app_name=my-service" -out=tfplan
+terraform init -backend-config="key=my-service/dev-mr.tfstate"
+terraform plan -var="app_name=my-service" -var="environment=dev-mr" -out=tfplan
 ```
 
 ### 3. Check the security gate and review the plan before applying
@@ -81,8 +118,27 @@ Use the build, package, deploy and startup commands in the implementation skill 
 ### 6. Verify
 
 ```bash
-curl "https://app-${APP_NAME}-dev.azurewebsites.net/api/health"
+curl "https://app-${APP_NAME}-${ENVIRONMENT}.azurewebsites.net/api/health"
 ```
+
+### 7. Review the audit logs and resolve the findings
+
+After each deployment, and at least once in each slice, read the logs for the service. Use the Azure MCP server, the Azure portal or the Azure CLI:
+
+| Log | What to look for |
+|---|---|
+| Activity Log for the resource group | Failed operations, policy denials, role assignment changes that the Terraform did not make |
+| Microsoft Entra sign-in logs | Failed sign-ins and blocked sign-ins for the managed identities, the CI/CD identity and the users of the service |
+| Defender for Cloud alerts and recommendations | New alerts, and unhealthy recommendations for the service's resources |
+| Application Insights and App Service logs | Failed requests, HTTP 401, 403 and 5xx responses, failed dependency calls, exceptions |
+| Key Vault and data store diagnostic logs | Access denied events |
+
+```bash
+az monitor activity-log list --resource-group "rg-${APP_NAME}-${ENVIRONMENT}" --status Failed --offset 7d -o table
+az security alert list --query "[?contains(resourceIdentifiers[0].azureResourceId, 'rg-${APP_NAME}-${ENVIRONMENT}')]" -o table
+```
+
+For each finding, fix the cause, or raise a GitHub issue with the finding, its severity and the owner. A Critical or High finding blocks the next deployment, as the security gate does. Do not copy personal data, tokens or NHS numbers from a log into an issue.
 
 ## Security Gate
 
@@ -126,6 +182,9 @@ Make a table with one row for each row of the Components table: the component, t
 - TLS: minimum 1.2, HTTPS only
 - Tags: `project = var.app_name`, `environment = var.environment`
 - Naming: always include `var.app_name` — multiple Alphas may share a subscription
+- Local deploys: use `environment = dev-<initials>` and a separate state key. Never apply from a local machine to a pipeline environment
+- Policy: the Terraform obeys the Azure Policy assignments and meets the Defender for Cloud recommendations (step 0)
+- Audit logs: review them after each deployment and resolve each finding (step 7)
 - Security gate: never apply Terraform until the security gate passes
 - Completeness: the plan matches the architecture in the high-level design (see "Cover the Full Architecture")
 - Plan review: always inspect `tfplan` before `apply`, summarise it for the user,

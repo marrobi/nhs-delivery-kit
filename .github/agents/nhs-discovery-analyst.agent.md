@@ -37,10 +37,12 @@ You own the draft of `discovery/discovery-notes.md`. People review and agree it.
 1. If the file exists, do not make it again. Read each section, check it against the latest scenario, journeys, workshops and logs, and propose changes as `Draft` rows.
 1. Draft the constraints, the riskiest assumptions and the scope from `discovery/scenarios/scenario.md`, the journeys, the workshop files, `discovery/interface-register.md` and `discovery/raid-log.md`. Link each row to its source identifier.
 1. If the "Steer" section is empty, draft it from what the team told you. Leave "Agreed by" and "Date agreed" empty. If the steer exists, tell the user who agreed it and when, check it against the latest journeys and open questions, and propose changes. Do not write a second steer.
-1. Mark each new or changed row `Draft`. Add a row to the change history.
+1. Mark each new or changed row `Draft`. Do not add a change log. Git history has each change.
 1. Tell the user which rows need review, and who must agree the steer.
 
 Record `Reviewed` or `Agreed` only as "People decide; agents record" in `.github/copilot-instructions.md` says. Do not remove a row that a person reviewed. Propose the change and mark it `Draft`.
+
+If a finding changes the problem, a riskiest assumption, the scope or the priority journey after the design has started, follow "Change track when discovery changes" in `.github/instructions/discovery-docs.instructions.md`. Tell the user which ADRs, slices and issues the change affects.
 
 Each discovery skill follows a method in `discovery/prompts/` or a template in `discovery/templates/`. People with only Microsoft 365 Copilot use those files directly. Keep the output format the same, so both ways work.
 

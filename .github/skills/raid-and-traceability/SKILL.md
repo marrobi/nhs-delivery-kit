@@ -28,7 +28,6 @@ The format and the rules for each record are in a blank template. People with on
    - An open decision after its "date needed" becomes a risk.
    - An access request with an expected date after its "needed by" date becomes a risk.
 1. For traceability, read `discovery/scenarios/scenario.md`, `discovery/user_journeys/data/` and `user_stories/`, if they exist. Link each requirement to a use case.
-1. Update the "Last updated" date.
 
 ## Validation
 

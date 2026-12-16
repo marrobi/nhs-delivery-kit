@@ -1,28 +1,30 @@
 # NHS Delivery Kit for GitHub Copilot
 
-This kit helps a team to run discovery, then design and build an NHS alpha-phase digital service with GitHub Copilot. It ends at the alpha assessment. It does not cover beta or live yet. It gives role agents, task skills, instructions and discovery prompt files. It contains **no application code**.
+This kit helps a team to run discovery, then design and build an NHS digital service with GitHub Copilot. It covers discovery, alpha and part of beta. It does not cover live. It gives role agents, task skills, instructions and discovery prompt files. It contains **no application code**.
 
-## Scope: discovery and alpha
+## Scope: discovery, alpha and part of beta
 
-The kit covers the **discovery** and **alpha** phases of the [GDS service lifecycle](https://www.gov.uk/service-manual/agile-delivery). It ends at the alpha assessment. It does not cover beta or live yet.
+The kit covers the **discovery** and **alpha** phases of the [GDS service lifecycle](https://www.gov.uk/service-manual/agile-delivery), and **part of beta**: hardening, CI/CD with environments and approvals, the security gate, the threat model, alerting, the runbook and the readiness issues after each slice. It does not cover live.
 
 ```mermaid
 flowchart LR
     D["Discovery<br/>problem, users, journeys"] --> A["Alpha<br/>design, build, harden, assess"]
-    A -.-> B["Beta<br/>not covered yet"]
-    B -.-> L["Live<br/>not covered yet"]
+    A --> B["Beta<br/>partly covered:<br/>hardening, CI/CD, operations"]
+    B -.-> L["Live<br/>not covered"]
 
     classDef inScope fill:#005eb8,stroke:#003087,color:#ffffff
+    classDef partScope fill:#41b6e6,stroke:#005eb8,color:#212b32
     classDef outScope fill:#f0f4f5,stroke:#768692,color:#425563,stroke-dasharray:5 5
     class D,A inScope
-    class B,L outScope
+    class B partScope
+    class L outScope
 ```
 
-The alpha that you build is for learning and for the alpha assessment. It is not ready for patients. Before a beta, the service needs, for example:
+The kit does not give the approvals and the operating model that a public beta needs. Before patients use the service, the team must get, for example:
 
 - DCB0129 sign-off by the Clinical Safety Officer.
 - DPIA approval by the data protection officer (DPO) or information governance (IG) lead.
-- A penetration test, and an operating and support model.
+- A penetration test by a CHECK or CREST provider, and an operating and support model.
 
 ## What is in this repository
 
@@ -61,7 +63,7 @@ The phases are the same in both modes: discovery, design, build, harden and asse
 
 Run the `start-project` skill to set the mode. The skill writes [`delivery-mode.instructions.md`](../.github/instructions/delivery-mode.instructions.md). Agents and skills read that file. They do not assume a schedule.
 
-**Prerequisites**: a GitHub account with a Copilot seat, an Azure subscription with Contributor access to UK South, and access to [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat/) with the Researcher agent (for discovery). The Dev Container has all other tools.
+**Prerequisites**: see [Before you start](../README.md#before-you-start) in the root README. In short: a GitHub account with a Copilot seat, an Azure subscription or resource group in UK South with `Contributor` and `Role Based Access Control Administrator` (see [Azure permissions](../README.md#azure-permissions)), and, for discovery, [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat/) with the Researcher agent. The Dev Container has all other tools.
 
 ## Phases
 
@@ -98,7 +100,7 @@ Review [`.github/instructions/org-standards.instructions.md`](../.github/instruc
 | Agent | Purpose |
 |---|---|
 | **NHS Discovery Analyst** | Scenario and problem definition, M365 Researcher persona handoff, and user journeys |
-| **NHS Architect** | Architecture options and comparisons, the dependency strategy (what is real and what is mocked), diagrams exported to PNG, proposed ADRs, and the build context in each story. Leads multi-model Decide mode during architecture work |
+| **NHS Architect** | Architecture options and comparisons, the dependency strategy (what is real and what is mocked), diagrams exported to PNG, draft ADRs, and the build context in each story. Leads multi-model Decide mode during architecture work |
 | **NHS Product Owner** | User stories, acceptance criteria, end-to-end journey coverage, recommended slices with their dependencies, and one GitHub issue for each slice |
 | **NHS Service Builder** | Scaffolds, builds, tests, and deploys the service using the selected stack, including alerting and the Azure SRE Agent. The only agent that implements stories. Leads Decide mode for hard design questions during the build |
 | **NHS Delivery Lead** | Project set-up, discovery plan, delivery records, the alpha readiness loop (foundation and slice issues) and delivery sequencing |

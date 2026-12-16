@@ -15,7 +15,10 @@ Read `.github/instructions/tech-stack.instructions.md` for the current technolog
 
 - [ ] Functions are small and focused — one function, one job (single responsibility)
 - [ ] Names are meaningful and descriptive — prefer clarity over cleverness
-- [ ] No duplicated logic — shared behaviour is extracted when used more than twice
+- [ ] No duplicated logic (DRY) — shared behaviour, validation, constants and configuration are in one place, not copied between modules, routes or components
+- [ ] Single responsibility — each module, class and component has one reason to change; dependencies are passed in, not created inside business logic
+- [ ] No magic numbers or strings — use named constants or configuration
+- [ ] Keep it simple — no unused abstraction or speculative generality
 - [ ] Consistent patterns — new code follows existing codebase conventions
 - [ ] No dead code — unused imports, functions, variables, or commented-out blocks are removed
 - [ ] Files are logically organised according to the project structure in `AGENTS.md`
@@ -79,6 +82,9 @@ Read `.github/instructions/tech-stack.instructions.md` for the current technolog
 - [ ] No `dangerouslySetInnerHTML` with user-supplied content
 - [ ] No secrets, API keys, or connection strings hardcoded in source code
 - [ ] `.env` files are in `.gitignore`
+- [ ] Run the linter's security rules and the dependency audit from `tech-stack.instructions.md` (for example the ruff `S` rules and `pip audit`, `npm audit`). No Critical or High result is open
+- [ ] Run a secret scan on the changes. No secret is found
+- [ ] No personal data, NHS numbers or tokens in logs, error messages or test fixtures that are not synthetic
 
 > **Scope note**: This section covers only basic code-level security patterns. Use `security-review` for an application security audit and `azure-infrastructure-review` for infrastructure.
 

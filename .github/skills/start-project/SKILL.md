@@ -23,6 +23,7 @@ Ask these questions with the ask questions tool, if it is available. Otherwise, 
 1. **Sprint length.** How long is a sprint? In `workshop-2-day` mode, write "Not used in workshop mode".
 1. **Existing work.** Does the team already have work to bring in: documents, research, designs or code?
 1. **Owners.** Who is the product owner, the Clinical Safety Officer, the data protection officer (DPO) or information governance (IG) lead, and the delivery lead? Record the role. Record a name only if the team chooses.
+1. **Review notification.** Do you want agents to ask for a review and tell the owners after each change (`per-change`), or to collect related changes and ask once (`per-bundle`)? The default is `per-bundle`.
 
 If the user does not know an answer, use the default from the file. Write "Owner needed" for an owner that is not known.
 
@@ -42,12 +43,14 @@ If the user does not know an answer, use the default from the file. Write "Owner
    - **Engineering review cadence**: "After each slice (2 engineers). The slice is the unit of delivery and review", in both modes.
    - **Governance records required**: optional in `workshop-2-day` mode. Required in `multi-week` mode.
    - **Owners**: the answers.
+   - **Review notification**: `per-change` or `per-bundle`.
    - **Playbook**: a link to the playbook for the mode.
 1. Tell the user which playbook to follow:
    - `workshop-2-day`: [docs/playbooks/workshop-2-day/README.md](../../../docs/playbooks/workshop-2-day/README.md).
    - `multi-week`: [docs/playbooks/multi-week/README.md](../../../docs/playbooks/multi-week/README.md).
 1. If the team has existing work, tell the user to put it in `discovery/inputs/` (see [discovery/inputs/README.md](../../../discovery/inputs/README.md)), then to ask the NHS Discovery Analyst to map it to the discovery documents. Do this before `problem-statement`.
 1. Tell the user to sign in to GitHub with `gh auth login` and to check it with `gh auth status`. Later steps create branches, pull requests and issues.
+1. Tell the user to check "Before you start" in the root `README.md`: the Azure permissions, the Azure Policy and Defender for Cloud settings, and the optional Azure SRE Agent registration. Access can take days or weeks, so ask for it now.
 1. Tell the user the first skill to run:
    - In both modes: `problem-statement`.
    - In `multi-week` mode, also: `discovery-plan`.

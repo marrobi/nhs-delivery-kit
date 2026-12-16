@@ -28,6 +28,7 @@ Show the suggested journeys from Step 1 of the method. Ask the user to select th
 1. Write each selected journey to `discovery/user_journeys/data/journey-<short-name>.md`. Use lowercase kebab-case for the short name.
 1. If `discovery/traceability.md` exists, add the journey to the rows of its use cases.
 1. If `discovery/raid-log.md` exists, add each new assumption with the next free `A-` identifier.
+1. Add each new open question to `discovery/open-questions.md` with the next free `Q-` identifier and the journey as the source. Do not add a question that is already there. In the journey, list only the `Q-` identifiers.
 
 ## Validation
 
@@ -46,7 +47,7 @@ Show the suggested journeys from Step 1 of the method. Ask the user to select th
 
   If `mmdc` reports an error, fix the diagram and run the command again. If `mmdc` is not installed, stop and tell the user. The Dev Container installs it with `.devcontainer/install-diagram-tools.sh`. Do not say that the diagrams render if you did not run this check.
 - Make sure that each journey has the "Checked with users" field. Write "Not yet checked" unless the user names who checked the journey, and when.
-- Make sure that each open question has an owner and a date, or "Owner needed" and "Date needed".
+- Make sure that each `Q-` identifier in a journey is in `discovery/open-questions.md`, with an owner and a date, or "Owner needed" and "Date needed".
 - Make sure that the files have no real patient data.
 - Give the report from Step 3 of the method. Tell the user to look at the failure paths with a possible clinical risk with the `dcb0129-hazard-log` skill.
 

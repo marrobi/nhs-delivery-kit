@@ -40,7 +40,7 @@ Ask me for these inputs if I did not give them:
    - Where the decision came from: a workshop, a person or a document.
 1. Give the next free `DEC-` identifier. If you do not know it, write `DEC-NNN` and tell me to number it.
 1. Decide if the decision is large. A decision is large if it is difficult to change, has a large cost, changes the technology, or changes clinical safety or data protection.
-1. If the decision is large, say that it needs an architecture decision record (ADR) in `docs/adr/` with the status "Proposed".
+1. If the decision is large, say that it needs an architecture decision record (ADR) in `docs/adr/` with the status "Draft".
 1. If the decision changes patient identity, data quality, data that is shown to clinicians, or notifications, say that the clinical safety officer must look at it.
 1. If the decision changes the personal data that we collect, the recipients or the retention, say that the data protection officer must look at it.
 
@@ -51,7 +51,7 @@ Ask me for these inputs if I did not give them:
 |---|---|---|---|---|---|---|---|---|---|---|
 | DEC-NNN | | | | | | | | | | Open or Decided |
 
-- **Large decision**: [Yes or no, and why. If yes: "Draft an ADR with the status Proposed."]
+- **Large decision**: [Yes or no, and why. If yes: "Draft an ADR with the status Draft."]
 - **Clinical safety**: [Yes or no, and why]
 - **Data protection**: [Yes or no, and why]
 ```
@@ -64,7 +64,7 @@ Use this mode at the end of discovery, before the design phase. Use it again aft
 
 Ask me for these inputs if I did not give them:
 
-1. The "Open Questions" section of each user journey.
+1. The "Open Questions" section of the scenario and of each user journey. In the current format, these sections hold only `Q-` identifiers. An older file can have the question text: move it to the open questions log and keep only the identifier.
 1. The assumptions and the open items in the RAID log, if we have one.
 1. The open decisions in the decision log, if we have one.
 1. Notes from workshops, if we have them.

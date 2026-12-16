@@ -3,8 +3,7 @@
 <!-- Copy this file to docs/architecture/high-level-design.md. Delete this comment. Keep the headings: agents find the sections by their names. -->
 
 **Status**: Draft / Reviewed
-**Last updated**: [YYYY-MM-DD]
-**Reviewed by**: [name and role, and the date]
+**Reviewed by**: [name and role, and the date of the review]
 
 > **Draft, AI-generated, not yet checked.** Remove this line when a named person has reviewed the document.
 
@@ -86,8 +85,8 @@ Each row links to one ADR. Each decision point in this design must have an ADR. 
 
 | ADR | Decision | Status |
 |---|---|---|
-| [ADR-001](../adr/001-dependency-strategy.md) | Dependency strategy: what is real, sandbox or mock in the alpha | Proposed |
-| [ADR-NNN](../adr/NNN-topic.md) | [one sentence] | Proposed / Accepted |
+| [ADR-001](../adr/001-dependency-strategy.md) | Dependency strategy: what is real, sandbox or mock in the alpha | Draft |
+| [ADR-NNN](../adr/NNN-topic.md) | [one sentence] | Draft / Proposed / Accepted |
 
 ## Journey priority
 
@@ -101,8 +100,9 @@ Each row links to one ADR. Each decision point in this design must have an ADR. 
 
 [Links to the Q- rows in discovery/open-questions.md that affect the design]
 
-## Change history
+## Reviews
 
-| Date | Change | Changed by |
-|---|---|---|
-| YYYY-MM-DD | First draft | NHS Architect agent |
+Record only reviews by a named person. Git history has each change.
+
+| Date | Sections reviewed | Reviewed by (name and role) | Result |
+|---|---|---|---|

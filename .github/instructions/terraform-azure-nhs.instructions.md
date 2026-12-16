@@ -56,12 +56,18 @@ All resource names must include `var.app_name` so multiple services can coexist 
 
 ## State
 
-- Local state for local development
-- Document migration to Azure Storage backend for shared environments
+- Use an Azure Storage backend with Entra ID authentication (`use_azuread_auth = true`) for every environment, including local ones
+- Use one state key for each environment, for example `<app_name>/dev.tfstate` for the pipeline and `<app_name>/dev-<initials>.tfstate` for a local deploy
 
 ## Variables
 
-- Use `variable` blocks with `description`, `type`, and `default` where appropriate
-- Required variable: `var.app_name` — the service name, used in all resource names
-- Environment variable: `var.environment` (default: `"dev"` for local development). CI/CD pipelines must explicitly pass `-var='environment=...'` — never rely on the default for non-development deployments
+- Use `variable` blocks with `description` and `type`. Give a `default` only to optional settings
+- Required variable: `var.app_name` — the service name, used in all resource names. Keep it short: `kv-${var.app_name}-${var.environment}` has a maximum of 24 characters
+- Required variable: `var.environment` — no default. The CI/CD pipeline passes `dev`, `staging` or `prod`. A local deploy passes `dev-<initials>`, for example `dev-mr`, so that local and pipeline deploys do not conflict on resource names or state
+- Never apply Terraform from a local machine to a pipeline environment
 - Never parameterise the region — hardcode `uksouth`
+
+## Azure Policy and Defender for Cloud
+
+- Read the policy assignments and the Defender for Cloud recommendations on the subscription before you write Terraform (step 0 of the `azure-nhs-deploy` skill)
+- Write the Terraform to obey each `Deny` and `DeployIfNotExists` policy and to meet each recommendation for the resource types that it creates

@@ -4,7 +4,6 @@
 
 **Service**: [service name]
 **Owner**: [named person or role]
-**Last updated**: [YYYY-MM-DD]
 **Review status**: Draft / Reviewed / Agreed
 **Last reviewed by**: [name and role, and the date]
 
@@ -22,12 +21,12 @@ The discovery notes record the constraints, the riskiest assumptions, the scope 
 
 ## Rules
 
-- An agent never decides that a row is `Reviewed` or `Agreed`. A named person can tell an agent to record it. The agent writes the name, the role and the date, and adds "Recorded by agent on the instruction of [name]" to the change history.
+- An agent never decides that a row is `Reviewed` or `Agreed`. A named person can tell an agent to record it. The agent writes the name, the role and the date, and adds "Recorded by agent on the instruction of [name]" in the "Reviews and agreements" table.
 - Review the file before the design phase, and after each workshop that changes it. In multi-week delivery, review it each week and before the playback.
 - The design phase starts only when the "Steer" section is `Agreed`.
 - Mark what we know and what we assume. Write `Assumption:` before an assumption.
 - Link items by identifier: `UC-`, `A-`, `R-`, `IF-`, `DEC-`, `Q-`.
-- Do not delete a row. Change its status to `Closed` and give the reason in the change history.
+- Do not delete a row. Change its status to `Closed` and give the reason in the row.
 - Never add real patient data, secrets or internal network details.
 
 ## Constraints
@@ -41,9 +40,11 @@ Types: Technical, Legislative, Clinical safety, Organisational, Commercial, Time
 
 ## Riskiest assumptions
 
-| ID | Assumption | Why it is risky | How the alpha tests it | RAID link | Status |
-|---|---|---|---|---|---|
-| RA-01 | Example: patients will book online instead of by phone | If false, the service has no users | Slice 1: book a slot, with usability tests | A-001 | Draft |
+Each riskiest assumption links to its `A-` row in the scenario or the RAID log. Do not copy the text or the reason that it is risky. Write only how the alpha tests it.
+
+| ID | Assumption | How the alpha tests it | Status |
+|---|---|---|---|
+| RA-01 | A-001 | Slice 1: book a slot, with usability tests | Draft |
 
 ## Scope of the alpha
 
@@ -54,6 +55,8 @@ Types: Technical, Legislative, Clinical safety, Organisational, Commercial, Time
 | UC-01 | journey-book-appointment | Tests RA-01 | Draft |
 
 ### Out of scope
+
+The scenario has the items that are out of scope for the service. Do not repeat them here. List only the items that are in scope for the service but not for the alpha.
 
 | Item | Reason | Revisit in | Status |
 |---|---|---|---|
@@ -74,8 +77,9 @@ The steer tells the design phase what to build first. The product owner agrees i
 | Date agreed | [YYYY-MM-DD] |
 | Status | Draft / Agreed |
 
-## Change history
+## Reviews and agreements
 
-| Date | Change | Made by (person or agent) | Reviewed by |
+Record only a review or an agreement by a named person. Do not add a row for each edit. Git history has each change.
+
+| Date | Rows reviewed or agreed | By (name and role) | Result |
 |---|---|---|---|
-| YYYY-MM-DD | File made from the template | NHS Discovery Analyst | |

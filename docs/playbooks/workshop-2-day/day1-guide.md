@@ -55,6 +55,7 @@ Before writing any code, design the technical architecture informed by your disc
 - `docs/adr/001-dependency-strategy.md` — ADR-001: what is real, sandbox or mock
 - `docs/adr/002-…`, `003-…` — one ADR for each decision point, for example hosting, data store and authentication
 - `docs/adr/README.md` — the ADR index
+- `docs/architecture/threat-model.md` — the threat model: the STRIDE threats for each data flow that crosses a trust boundary, and their mitigations
 - `docs/architecture/architecture.drawio` and `.png` — the architecture diagram, with the Azure icons
 
 The agent will:
@@ -69,7 +70,8 @@ The agent will:
 8. **Write the high-level design** at `docs/architecture/high-level-design.md`
 9. **Write the dependency strategy** as ADR-001 at `docs/adr/001-dependency-strategy.md` — for each dependency, whether the alpha uses the real system, an NHS sandbox or an external mock service
 10. **Write one ADR for each other decision point**, and check that each decision in the high-level design has an ADR
-11. **Generate a draw.io architecture diagram** with the official Azure icons at `docs/architecture/architecture.drawio`, export it to `docs/architecture/architecture.png` with `scripts/export-diagrams.sh docs/architecture`, and check the PNG
+11. **Write the threat model** at `docs/architecture/threat-model.md`
+12. **Generate a draw.io architecture diagram** with the official Azure icons at `docs/architecture/architecture.drawio`, export it to `docs/architecture/architecture.png` with `scripts/export-diagrams.sh docs/architecture`, and check the PNG
 
 > **Diagrams are living artefacts.** The architecture diagram you generate here is a first draft, not a one-off deliverable. You will revisit it after the ADR review (Phase 4), as you build (Phase 6), and again on Day 2. Export each diagram to PNG with `scripts/export-diagrams.sh docs/architecture` after each change so it always reflects the current design. You can also ask the **NHS Architect** agent for additional diagrams when they would help the team — for example a data model (entity-relationship) diagram, a sequence/data-flow diagram for a key journey, or a deployment diagram. Keep them alongside the architecture diagram in `docs/architecture/`.
 

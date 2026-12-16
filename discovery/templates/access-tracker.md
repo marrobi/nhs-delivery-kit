@@ -4,7 +4,6 @@
 
 **Service**: [service name]
 **Owner**: [named person or role]
-**Last updated**: [YYYY-MM-DD]
 
 The access tracker lists each access that the team needs, and when. Waiting for access is often the biggest delay, so start the longest requests first.
 

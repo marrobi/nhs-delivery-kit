@@ -26,7 +26,7 @@ This is the **single source of truth** for the current technology choices. All a
 | **Hosting** | Azure App Service on Linux (UK South) |
 | **Secrets** | Azure Key Vault via Managed Identity |
 | **Monitoring** | Azure Application Insights |
-| **Alerting & incident diagnosis** | Azure Monitor alert rules, plus Azure SRE Agent if the team has access (read-only, `Review` mode, UK South) — added in the harden phase by the Alerting & Azure SRE Agent alpha readiness issue |
+| **Alerting & incident diagnosis** | Azure Monitor alert rules, plus Azure SRE Agent if the team decides to adopt it and the subscription is registered (check at [sre.azure.com](https://sre.azure.com/): **Create agent**, then the subscription; an empty **Region** list means not registered). Read-only, `Review` mode, UK South. Added in the harden phase by the Alerting & Azure SRE Agent alpha readiness issue |
 | **CI/CD** | GitHub Actions |
 | **Linting** | ruff (Python), ESLint (frontend) |
 

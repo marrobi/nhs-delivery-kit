@@ -31,7 +31,7 @@ If I give no description, ask for one. Do not continue without it.
 - Never use real patient data. If the inputs contain names, NHS numbers, dates of birth, addresses or clinical details of a real person, stop and tell me. Do not copy them.
 - Do not name a technology, a product or an architecture. Describe what must happen, not how.
 - Never write a fact that you do not have. Mark it as an assumption.
-- Give each open question an owner and a date. If you do not know them, write "Owner needed" or "Date needed".
+- Write each open question once, as a row for `discovery/open-questions.md`. Give it an owner and a date. If you do not know them, write "Owner needed" or "Date needed".
 - Use fictional names only in examples.
 - In Mermaid diagrams, do not use parentheses or semicolons in labels.
 
@@ -101,7 +101,7 @@ flowchart LR
 |---|---|---|---|---|---|
 | UC-01 | | | | | Yes |
 
-[Give a maximum of 5 use cases. Mark the 1 or 2 use cases for the first slice.]
+[List all the use cases that the description gives. Do not limit the number. Sort them by priority, highest first. Mark the 1 or 2 use cases for the first slice. If there are more than 10, group them by user or by stage of the workflow.]
 
 ### Success measures
 
@@ -134,8 +134,7 @@ flowchart LR
 
 ## Open Questions
 
-| Question | Why it is important | Owner | Date |
-|---|---|---|---|
+[Only the `Q-` identifiers of the questions in `discovery/open-questions.md`, one line each with a short title. Do not write the question text, the owner or the date here]
 ````
 
 ## Step 3: Report
@@ -143,5 +142,5 @@ flowchart LR
 After the document, give me:
 
 - The 3 riskiest assumptions.
-- The open questions for the next workshop.
+- The new open questions, as rows in the format of `discovery/templates/open-questions.md`: ID, question, source (`scenario`), blocks, direction from, date needed and status `Open`. Add these rows to `discovery/open-questions.md`. Put their `Q-` identifiers in the "Open Questions" section of the scenario.
 - The possible clinical safety hazards and data protection points that the team must look at.

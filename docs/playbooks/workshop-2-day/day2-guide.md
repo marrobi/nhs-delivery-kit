@@ -6,9 +6,9 @@ Day 2 focuses on **completing the alpha** — hardening, testing, documenting, a
 
 ```mermaid
 flowchart LR
-    F[Foundation issues F01-F04 - once] --> L1[Slice 1 loop S01-S09 plus conditional S10-S11]
+    F[Foundation issues F01-F04 - once] --> L1[Slice 1 loop S01-S09 plus conditional S10-S11 then S12 close-out]
     L1 --> B2{Slice 1 complete and time for another slice?}
-    B2 -->|Yes| S2[Build slice 2 - Day 1 phase 6] --> L2[Slice 2 loop S01-S09 plus conditional S10-S11]
+    B2 -->|Yes| S2[Build slice 2 - Day 1 phase 6] --> L2[Slice 2 loop S01-S09 plus conditional S10-S11 then S12 close-out]
     B2 -->|No| G[GDS evidence and documentation site]
     L2 --> G
 ```
@@ -45,7 +45,7 @@ The issues are generated from your actual tech stack and codebase — not from s
 | # | Issue | Role Agent + Skill | Alpha Evidence |
 |---|---|---|---|
 | F01 | CI/CD Hardening | NHS Service Builder — `github-actions-pipeline` | Operational reliability. The CI and deploy pipelines exist from slice 0. This issue adds environment protection, approvals and a staged rollout. An operator finishes it in VS Code (see below) |
-| F02 | Alerting & Azure SRE Agent | NHS Service Builder — `azure-sre-agent` | Operate a reliable service — alerts and AI-assisted incident diagnosis _(optional — alerting only if the team has no SRE Agent access)_ |
+| F02 | Alerting & Azure SRE Agent | NHS Service Builder — `azure-sre-agent` | Operate a reliable service — alerts and AI-assisted incident diagnosis _(optional — alerting only if the team does not adopt the SRE Agent or the subscription is not registered at [sre.azure.com](https://sre.azure.com/))_ |
 | F03 | Azure Infra Security Review of the F01 and F02 changes | NHS Quality Engineer — `azure-infrastructure-review` | Infrastructure security, network isolation. The baseline review ran in slice 0a before the first deploy. Complete F03 before you apply the F01 and F02 Terraform |
 | F04 | Runbook & Deployment Docs | NHS Service Builder — `azure-nhs-deploy` | Operational readiness, and what is mocked in this alpha |
 
@@ -59,13 +59,13 @@ After the foundation issues, run the loop for each slice that you merged. Start 
 
 1. Ask the **NHS Delivery Lead** to use `alpha-readiness-issues` in **slice mode** for slice N
 2. It reads the slice issue, its stories and the diff of its merged pull request, and writes issues scoped to that slice in `docs/alpha-readiness-issues/slice-N/`
-3. Review, confirm, and work through the issues in order
+3. Review, confirm, and work through the issues in order. Assign each issue before work on it starts. Close S12 last
 
 | # | Issue | Role Agent + Skill | Alpha Evidence |
 |---|---|---|---|
 | S01 | Test Gaps | NHS Quality Engineer — `automated-testing`, `playwright-nhs-e2e` | The slice's path works end to end |
-| S02 | Code Quality Review | NHS Quality Engineer — `code-quality-review` | Code standards, type safety, test coverage |
-| S03 | Security Review | NHS Quality Engineer — `security-review` | Threat awareness |
+| S02 | Code Quality Review | NHS Quality Engineer — `code-quality-review` | Code standards (DRY, single responsibility), type safety, test coverage, security basics |
+| S03 | Security Review and threat model update | NHS Quality Engineer — `security-review` | Threat awareness — `docs/architecture/threat-model.md` covers the slice |
 | S04 | Accessibility Audit | NHS Quality Engineer — `accessibility-audit` | WCAG 2.2 AA / everyone can use it |
 | S05 | Performance Check | NHS Quality Engineer — `performance-testing` | The slice can handle the expected load |
 | S06 | Content Review | NHS Content Designer | Plain English, NHS content style |
@@ -74,6 +74,7 @@ After the foundation issues, run the loop for each slice that you merged. Start 
 | S09 | GDS Assessment Evidence | NHS Quality Engineer — `gds-service-standard` | 14-point standard mapped — the evidence grows with each slice |
 | S10 | Infrastructure Security Review (conditional) | NHS Quality Engineer — `azure-infrastructure-review` | Changed infrastructure and deployed dependencies are reviewed |
 | S11 | Runbook & Deployment Docs Update (conditional) | NHS Service Builder — `azure-nhs-deploy` | Operational guidance reflects the slice |
+| S12 | Slice Close-out | NHS Delivery Lead — `alpha-readiness-issues` | All slice issues closed, audit logs reviewed, documents and backlog match the code, show and tell done |
 
 Add S10 when the slice changes infrastructure, identity, networking or deployed dependencies, including external mocks. Add S11 when it changes deployment, configuration, dependencies, monitoring, recovery or support procedures. Complete triggered S10 and S11 before S07–S09. Do not apply the slice's Terraform until the security gate in the `azure-nhs-deploy` skill passes. Update the existing baseline and runbook only where affected; do not repeat the whole foundation phase.
 

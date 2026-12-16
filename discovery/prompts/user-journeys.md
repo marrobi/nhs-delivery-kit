@@ -152,8 +152,7 @@ flowchart TD
 
 ## Open Questions
 
-| Question | Owner | Date |
-|---|---|---|
+[Only the `Q-` identifiers of the questions in `discovery/open-questions.md`, one line each with a short title. Do not write the question text, the owner or the date here]
 
 ## Notes
 
@@ -176,7 +175,7 @@ For a journey that takes days or weeks, also add a Mermaid `timeline`.
 After the journeys, give me:
 
 - The failure paths that have a possible clinical risk.
-- The open questions.
+- The new open questions, as rows in the format of `discovery/templates/open-questions.md`, with the journey as the source. Add these rows to `discovery/open-questions.md`. Put their `Q-` identifiers in the "Open Questions" section of the journey.
 - A suggested order to build the journeys, riskiest assumption first.
 
 ## Step 4: Next steps
