@@ -74,11 +74,8 @@ Verify each item against **actual Terraform code** — not comments, variable na
 - [ ] Each unhealthy Defender for Cloud recommendation for the service's resources is fixed, or has a GitHub issue with an owner
 
 ### 9. Audit Logs (deployed environments only)
-- [ ] The Activity Log has no unexplained failed operations, policy denials or role assignment changes
-- [ ] The Microsoft Entra sign-in logs have no unexplained failed or blocked sign-ins for the managed identities, the CI/CD identity or the users
-- [ ] Defender for Cloud has no open alerts for the service's resources
-- [ ] Application Insights has no unexplained HTTP 401, 403 or 5xx spikes, or failed dependency calls
-- [ ] Each finding is fixed, or has a GitHub issue with its severity and owner. The issue has no personal data, tokens or NHS numbers
+- [ ] Step 7 of the `azure-nhs-deploy` skill (review the audit logs) is done for the latest deployment
+- [ ] Each finding from it is fixed, or has a GitHub issue with its severity and owner
 
 ## Audit Workflow
 

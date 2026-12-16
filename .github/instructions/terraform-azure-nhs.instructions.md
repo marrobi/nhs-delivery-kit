@@ -69,5 +69,4 @@ All resource names must include `var.app_name` so multiple services can coexist 
 
 ## Azure Policy and Defender for Cloud
 
-- Read the policy assignments and the Defender for Cloud recommendations on the subscription before you write Terraform (step 0 of the `azure-nhs-deploy` skill)
-- Write the Terraform to obey each `Deny` and `DeployIfNotExists` policy and to meet each recommendation for the resource types that it creates
+- The Terraform obeys the Azure Policy assignments and meets the Defender for Cloud recommendations on the subscription. Step 0 of the `azure-nhs-deploy` skill gives the procedure

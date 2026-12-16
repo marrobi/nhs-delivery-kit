@@ -20,16 +20,14 @@ All resource names use `var.app_name` and `var.environment`, so that more than o
 
 ### Local and hosted environments
 
-The CI/CD pipeline owns the shared environments (`dev`, then `staging` and `prod`). Do not apply Terraform from a local machine to a pipeline environment, because the two deploys then conflict on the same names and the same state.
+The rule is in "State and variables" in `.github/instructions/terraform-azure-nhs.instructions.md`: a local deploy uses `dev-<initials>` and its own state key, and never a pipeline environment. To do a local deploy:
 
-- For a local deploy, set `environment` to `dev-<initials>`, for example `dev-mr`. Each engineer has a separate environment.
-- Use a separate state key for each local environment, for example `<app_name>/dev-mr.tfstate`.
 - Keep `app_name` short. A Key Vault name has a maximum of 24 characters, and `kv-{app_name}-dev-mr` must fit.
 - Destroy a local environment when the work ends: `terraform destroy -var="environment=dev-<initials>"`.
 
 ## Permissions
 
-Read "Azure permissions" in the root `README.md`. The Terraform creates role assignments, so `Contributor` is not sufficient. The identity that runs `terraform apply` also needs `Role Based Access Control Administrator` (with a condition that limits the roles it can assign), `User Access Administrator` or `Owner`, at the resource group or the subscription scope. The CI/CD identity needs the same roles at the same scope.
+"Azure permissions" in the root `README.md` gives the roles and the scope for each identity.
 
 Before step 1, check the roles of the signed-in identity:
 
@@ -61,7 +59,7 @@ az security assessment list --query "[?status.code=='Unhealthy'].{name:displayNa
 
 Create `infra/` with `main.tf`, `variables.tf`, `outputs.tf`. Define:
 - `variable "app_name"` — required, the service name
-- `variable "environment"` — required. The pipeline sets `dev`, `staging` or `prod`. A local deploy sets `dev-<initials>` (see "Local and hosted environments")
+- `variable "environment"` — required, with no default (see "Local and hosted environments")
 - All `azurerm` resources using `"${var.app_name}-${var.environment}"` naming
 
 ### 2. Initialise and Plan
@@ -182,9 +180,6 @@ Make a table with one row for each row of the Components table: the component, t
 - TLS: minimum 1.2, HTTPS only
 - Tags: `project = var.app_name`, `environment = var.environment`
 - Naming: always include `var.app_name` — multiple Alphas may share a subscription
-- Local deploys: use `environment = dev-<initials>` and a separate state key. Never apply from a local machine to a pipeline environment
-- Policy: the Terraform obeys the Azure Policy assignments and meets the Defender for Cloud recommendations (step 0)
-- Audit logs: review them after each deployment and resolve each finding (step 7)
 - Security gate: never apply Terraform until the security gate passes
 - Completeness: the plan matches the architecture in the high-level design (see "Cover the Full Architecture")
 - Plan review: always inspect `tfplan` before `apply`, summarise it for the user,

@@ -14,6 +14,7 @@ Load only the skill that matches the requested work:
 - `automated-testing` and `playwright-nhs-e2e` for unit, integration, and journey tests.
 - `code-quality-review` for code quality and maintainability.
 - `security-review` and `azure-infrastructure-review` for application and infrastructure security.
+- `threat-model` in update mode for the slice's threat model (alpha readiness issue S03).
 - `accessibility-audit`, `performance-testing`, and `visual-qa` for those reviews.
 - `gds-service-standard` for assessment evidence.
 - `demo-recording` for a local, scripted service walkthrough.

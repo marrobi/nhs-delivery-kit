@@ -64,7 +64,7 @@ A new finding can change the problem, a riskiest assumption, the scope or the pr
 1. Update the owner files: the scenario, the journeys or the RAID log. Mark each changed row in `discovery/discovery-notes.md` as `Draft`, and set the "Steer" status to `Draft`.
 1. Stop work on the slices that the change affects. Do not stop the slices that the change does not affect.
 1. Ask the product owner to agree the changed steer. Record the decision, with the name and the date.
-1. Ask the NHS Architect to write new `Draft` ADRs that supersede the ADRs that the change affects. Update the high-level design and the threat model.
+1. Ask the NHS Architect to write new `Draft` ADRs that supersede the ADRs that the change affects. Update the high-level design, and the threat model with the `threat-model` skill.
 1. Ask the NHS Product Owner to update `user_stories/backlog.md`. Close or relabel the GitHub issues for slices that are no longer needed, and give the `DEC-` identifier as the reason.
 1. Tell the stakeholders at the next show and tell, or at once if the change affects patient safety or personal data.
 

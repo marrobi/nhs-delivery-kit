@@ -21,7 +21,7 @@ Ask for the missing facts with the ask questions tool, if it is available. Other
 ## Output
 
 1. Add the row to `discovery/decision-log.md` with the next free `DEC-` identifier.
-1. If the decision is large, draft an ADR in `docs/adr/` with the `nhs-adr-writer` skill. Set the status to "Draft". A named person moves it to "Proposed" or "Accepted". Add the ADR number to the decision log.
+1. If the decision is large, draft an ADR in `docs/adr/` with the `nhs-adr-writer` skill. Set the status to "Draft" (see the status lifecycle in that skill). Add the ADR number to the decision log.
 1. If the decision is open and its date needed is in the past, add a risk to `discovery/raid-log.md`.
 1. If the decision changes clinical safety, tell the user to look at it with the `dcb0129-hazard-log` skill.
 1. If the decision changes data protection, tell the user to look at it with the `nhs-dpia` skill.

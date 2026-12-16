@@ -128,27 +128,15 @@ Read the `nhs-adr-writer` skill (`.github/skills/nhs-adr-writer/SKILL.md`) for t
 1. Copy [templates/high-level-design.md](templates/high-level-design.md) to `docs/architecture/high-level-design.md`. Fill in each section from the discovery artefacts and the decisions from Step 3. Set its status to `Draft`. Keep the line that says it is AI-generated and not yet checked.
 2. Fill in the **Components** table. Give each component in the diagram one row, with its Azure resource, its Terraform resource type, its network access, its identity and roles, and its ADR. Include only the components that the architecture has. The NHS Service Builder writes the Terraform from this table, so the table and the diagram must agree.
 3. Write the dependency strategy as ADR-001 (Step 6b).
-4. Write **one ADR for each decision point** from Step 3, numbered from `002`. Examples: hosting, data store, frontend pattern, API structure, authentication, network and identity. Do not put more than one decision in an ADR. Set each ADR to `Draft`. Change it to `Proposed` or `Accepted` only when a named person tells you to (see the status lifecycle in the `nhs-adr-writer` skill). Keep each ADR on the decision; put the implementation detail in this high-level design.
+4. Write **one ADR for each decision point** from Step 3, numbered from `002`. Examples: hosting, data store, frontend pattern, API structure, authentication, network and identity. Do not put more than one decision in an ADR. Set each ADR to `Draft`, and follow the status lifecycle in the `nhs-adr-writer` skill. Put the implementation detail in this high-level design, not in the ADR.
 5. Fill in the **Decisions** table in the high-level design: one row for each ADR. Check that each decision point in the design has an ADR. A decision without an ADR is a gap. Tell the user about each gap.
 6. Create `docs/adr/README.md` as an ADR index.
 7. Write the "Summary" section of the high-level design, and the "Summary" section of each ADR, in Simplified Technical English for stakeholders. Use the `simplified-technical-english` skill.
-8. Write the threat model in `docs/architecture/threat-model.md` (Step 6c).
+8. Write the threat model with the `threat-model` skill (Step 6c).
 
 ### Step 6c — Write the Threat Model
 
-Make the threat model from the components, the data flows and the trust boundaries in the high-level design. Use STRIDE: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege.
-
-1. List the assets: personal and health data, credentials, audit logs and the service itself.
-2. List the trust boundaries: the internet to the web app, the web app to each data store, the service to each external system or mock service, and the CI/CD pipeline to Azure.
-3. For each data flow that crosses a trust boundary, check each STRIDE category. Write one `TH-NNN` row for each real threat:
-
-   | ID | Component or flow | STRIDE category | Threat | Mitigation | Where it is implemented | Status |
-   |---|---|---|---|---|---|---|
-   | TH-001 | Browser to web app | Spoofing | A person uses another person's session | Secure, httponly, samesite strict session cookies; authorization on each request | [design section or ADR; the file after the build] | Designed / Implemented / Accepted risk |
-
-4. Write `Designed` until the code has the mitigation. Write `Implemented` only when you find the code or the Terraform that does it, and give the file. An unmitigated threat is a gap. Tell the user about it.
-5. Link each threat that affects personal data to the DPIA, and each threat that can harm a patient to the hazard log (`HAZ-`).
-6. Keep the threat model on the current design. Update it when a new ADR or a slice changes a component, a data flow or a trust boundary. The S03 security readiness issue for each slice checks it.
+Use the `threat-model` skill in create mode. It writes `docs/architecture/threat-model.md` from the components, the data flows and the trust boundaries in the high-level design.
 
 A named person reviews the high-level design and accepts each ADR.
 
@@ -358,7 +346,7 @@ Read the `nhs-adr-writer` skill (`.github/skills/nhs-adr-writer/SKILL.md`) for t
 3. Check that each decision in the high-level design now has an ADR. Tell the user about each gap that remains.
 4. Update `docs/architecture/architecture.drawio` to match the new ADRs. Add other diagrams if they help, for example a data model or the sequence of an auth or integration flow (as `.mmd` files).
 5. Export all diagrams to PNG with `scripts/export-diagrams.sh docs/architecture`, and check each PNG (see "Check the PNG" in Step 7).
-6. Update `docs/architecture/threat-model.md` for each component, data flow or trust boundary that the new ADRs change (see Step 6c).
+6. Update the threat model with the `threat-model` skill in update mode, for each component, data flow or trust boundary that the new ADRs change.
 
 ### Step 5 — Check the Slice Order
 

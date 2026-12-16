@@ -40,7 +40,7 @@ Get these before the first session. Access can take days or weeks.
 | Owners | A product owner, a Clinical Safety Officer, a data protection officer (DPO) or information governance (IG) lead, and a delivery lead. Record the roles with `/start-project` |
 | Discovery inputs | Existing documents, research, designs or code, in [discovery/inputs/](discovery/inputs/README.md) |
 | Optional: Microsoft 365 Copilot Researcher | For the persona research. Without it, use the `/personas` skill |
-| Optional: Azure SRE Agent | To check access, go to [sre.azure.com](https://sre.azure.com/), select **Create agent**, then select the subscription. If the **Region** list is empty, the subscription is not registered. [Request registration](https://github.com/microsoft/sre-agent/issues/new?labels=registration&title=Subscription+registration+request) early |
+| Optional: Azure SRE Agent | The subscription must be registered. Check it early with "Check availability" in the [`azure-sre-agent` skill](.github/skills/azure-sre-agent/SKILL.md) |
 
 ### Azure permissions
 

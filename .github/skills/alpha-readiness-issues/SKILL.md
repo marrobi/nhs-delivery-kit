@@ -60,7 +60,7 @@ Scope each issue to slice N: its stories, its pages and endpoints, its external 
 |---|---|---|---|
 | S01 | Test Gaps — unit, integration and Playwright E2E for the slice's path | NHS Quality Engineer | `automated-testing`, `playwright-nhs-e2e` |
 | S02 | Code Quality Review of the slice's changes: DRY, single responsibility, no dead code, consistent patterns, and the security basics | NHS Quality Engineer | `code-quality-review` |
-| S03 | Security Review of the slice's changes, and an update to the threat model (`docs/architecture/threat-model.md`) for the slice's new data flows, endpoints and dependencies | NHS Quality Engineer | `security-review` |
+| S03 | Security Review of the slice's changes, and an update to the threat model (`docs/architecture/threat-model.md`) for the slice's new data flows, endpoints and dependencies | NHS Quality Engineer | `security-review`, `threat-model` (update mode) |
 | S04 | Accessibility Audit of the slice's pages | NHS Quality Engineer | `accessibility-audit` |
 | S05 | Performance Check of the slice's endpoints and pages | NHS Quality Engineer | `performance-testing` |
 | S06 | Content Review of the slice's pages | NHS Content Designer | — |
@@ -128,11 +128,11 @@ Use `gh issue create --title "..." --body-file <file> --label "..."` for each is
 
 Add a link to each new slice issue in the slice's build issue, so the slice issue shows its readiness work. Add the list of the other slice issues to S12, so that it shows what must close first.
 
-**Assign before work starts.** The agent that starts work on an issue assigns it to the current user first, with `gh issue edit <number> --add-assignee @me`. To give an issue to the Copilot coding agent instead, the user assigns Copilot with the listed role agent on GitHub. An unassigned issue is not started. Work on one issue at a time for each assignee.
+**Assign before work starts.** The agent assigns the issue before it starts work (see "Assign the issue before work starts" in `.github/copilot-instructions.md`). To give an issue to the Copilot coding agent instead, the user assigns Copilot with the listed role agent on GitHub. Work on one issue at a time for each assignee.
 
 ### Issue F02 — Alerting & Azure SRE Agent (optional)
 
-Ask the user two questions: does the team want to adopt the Azure SRE Agent, and is the subscription registered for it? To check registration, follow "Check availability" in `.github/skills/azure-sre-agent/SKILL.md` ([sre.azure.com](https://sre.azure.com/), **Create agent**, then the subscription: an empty **Region** list means not registered). Record the answer at the top of issue F02 as **Variant: Alerting and SRE Agent** or **Variant: Alerting only**, with the reason. Use that variant for issue F02 and for the later issues.
+Ask the user two questions: does the team want to adopt the Azure SRE Agent, and is the subscription registered for it? To check registration, follow "Check availability" in `.github/skills/azure-sre-agent/SKILL.md`. Record the answer at the top of issue F02 as **Variant: Alerting and SRE Agent** or **Variant: Alerting only**, with the reason. Use that variant for issue F02 and for the later issues.
 
 Read `.github/skills/azure-sre-agent/SKILL.md` and its [build workflow](../azure-sre-agent/references/build-workflow.md). Map every alert to the hosting platform, database and monitoring resources that `infra/` **actually** deploys.
 
@@ -163,7 +163,7 @@ If issue F02 is skipped completely, issue F04 creates the operations section, an
 
 ## Rules
 
-- **Do not assign issues** — create issues without `--assignee`; the agent that starts work on an issue assigns it to the current user (`--add-assignee @me`), or the user assigns Copilot
+- **Do not assign issues** — create issues without `--assignee`. See "Assign before work starts"
 - **Read the tech stack, don't guess** — every tool/command/framework reference must come from `tech-stack.instructions.md` or the actual codebase
 - **Read organisational standards** — read `.github/instructions/org-standards.instructions.md` for organisational policies. Generate issues that reference org standards for acceptance criteria (e.g. coverage thresholds, secret scanning, deployment strategy). Standards defined in org-standards take precedence over values that may be defined anywhere else in the repository.
 - **Read the role and skill files** — each issue's acceptance criteria should align with the assigned role and skill

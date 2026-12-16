@@ -45,7 +45,7 @@ The issues are generated from your actual tech stack and codebase — not from s
 | # | Issue | Role Agent + Skill | Alpha Evidence |
 |---|---|---|---|
 | F01 | CI/CD Hardening | NHS Service Builder — `github-actions-pipeline` | Operational reliability. The CI and deploy pipelines exist from slice 0. This issue adds environment protection, approvals and a staged rollout. An operator finishes it in VS Code (see below) |
-| F02 | Alerting & Azure SRE Agent | NHS Service Builder — `azure-sre-agent` | Operate a reliable service — alerts and AI-assisted incident diagnosis _(optional — alerting only if the team does not adopt the SRE Agent or the subscription is not registered at [sre.azure.com](https://sre.azure.com/))_ |
+| F02 | Alerting & Azure SRE Agent | NHS Service Builder — `azure-sre-agent` | Operate a reliable service — alerts and AI-assisted incident diagnosis _(optional — alerting only if the team does not adopt the SRE Agent or the subscription is not registered; see "Check availability" in the `azure-sre-agent` skill)_ |
 | F03 | Azure Infra Security Review of the F01 and F02 changes | NHS Quality Engineer — `azure-infrastructure-review` | Infrastructure security, network isolation. The baseline review ran in slice 0a before the first deploy. Complete F03 before you apply the F01 and F02 Terraform |
 | F04 | Runbook & Deployment Docs | NHS Service Builder — `azure-nhs-deploy` | Operational readiness, and what is mocked in this alpha |
 
@@ -65,7 +65,7 @@ After the foundation issues, run the loop for each slice that you merged. Start 
 |---|---|---|---|
 | S01 | Test Gaps | NHS Quality Engineer — `automated-testing`, `playwright-nhs-e2e` | The slice's path works end to end |
 | S02 | Code Quality Review | NHS Quality Engineer — `code-quality-review` | Code standards (DRY, single responsibility), type safety, test coverage, security basics |
-| S03 | Security Review and threat model update | NHS Quality Engineer — `security-review` | Threat awareness — `docs/architecture/threat-model.md` covers the slice |
+| S03 | Security Review and threat model update | NHS Quality Engineer — `security-review`, `threat-model` | Threat awareness — `docs/architecture/threat-model.md` covers the slice |
 | S04 | Accessibility Audit | NHS Quality Engineer — `accessibility-audit` | WCAG 2.2 AA / everyone can use it |
 | S05 | Performance Check | NHS Quality Engineer — `performance-testing` | The slice can handle the expected load |
 | S06 | Content Review | NHS Content Designer | Plain English, NHS content style |

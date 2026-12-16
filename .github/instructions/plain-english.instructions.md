@@ -40,10 +40,7 @@ The `simplified-technical-english` skill tells you where to use these rules, and
 
 ## Records, not narrative
 
-1. Write what is true now. Do not tell the story of the work, a session or a workshop.
-1. Do not add a date, a time or a "last updated" line for each change. Git history has the detail of each change.
-1. Write a date only for a decision, an approval, a review or a sign-off. Write the name and the role of the person next to it.
-1. Do not keep a change log in a document. A "Reviews" or "Decisions" table can record reviews and decisions by named people.
+Follow "State the current position, not the story" in `.github/copilot-instructions.md`. Do not keep a change log in a document. A "Reviews" or "Decisions" table can record reviews and decisions by named people.
 
 ## Use this, not that
 

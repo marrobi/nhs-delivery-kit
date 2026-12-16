@@ -2,29 +2,9 @@
 
 This kit helps a team to run discovery, then design and build an NHS digital service with GitHub Copilot. It covers discovery, alpha and part of beta. It does not cover live. It gives role agents, task skills, instructions and discovery prompt files. It contains **no application code**.
 
-## Scope: discovery, alpha and part of beta
+## Scope
 
-The kit covers the **discovery** and **alpha** phases of the [GDS service lifecycle](https://www.gov.uk/service-manual/agile-delivery), and **part of beta**: hardening, CI/CD with environments and approvals, the security gate, the threat model, alerting, the runbook and the readiness issues after each slice. It does not cover live.
-
-```mermaid
-flowchart LR
-    D["Discovery<br/>problem, users, journeys"] --> A["Alpha<br/>design, build, harden, assess"]
-    A --> B["Beta<br/>partly covered:<br/>hardening, CI/CD, operations"]
-    B -.-> L["Live<br/>not covered"]
-
-    classDef inScope fill:#005eb8,stroke:#003087,color:#ffffff
-    classDef partScope fill:#41b6e6,stroke:#005eb8,color:#212b32
-    classDef outScope fill:#f0f4f5,stroke:#768692,color:#425563,stroke-dasharray:5 5
-    class D,A inScope
-    class B partScope
-    class L outScope
-```
-
-The kit does not give the approvals and the operating model that a public beta needs. Before patients use the service, the team must get, for example:
-
-- DCB0129 sign-off by the Clinical Safety Officer.
-- DPIA approval by the data protection officer (DPO) or information governance (IG) lead.
-- A penetration test by a CHECK or CREST provider, and an operating and support model.
+See [Scope](../README.md#scope-discovery-alpha-and-part-of-beta) in the root README for what the kit covers and what a public beta still needs.
 
 ## What is in this repository
 
@@ -32,7 +12,7 @@ The kit does not give the approvals and the operating model that a public beta n
 .github/
   agents/             11 role-based custom Copilot agents (1 hidden worker)
   instructions/       14 auto-applied instruction files
-  skills/             40 task skills (SKILL.md folders)
+  skills/             41 task skills (SKILL.md folders)
   workflows/          GitHub Actions
 discovery/
   inputs/             Existing work that the team brings in: documents, designs and code
@@ -63,7 +43,7 @@ The phases are the same in both modes: discovery, design, build, harden and asse
 
 Run the `start-project` skill to set the mode. The skill writes [`delivery-mode.instructions.md`](../.github/instructions/delivery-mode.instructions.md). Agents and skills read that file. They do not assume a schedule.
 
-**Prerequisites**: see [Before you start](../README.md#before-you-start) in the root README. In short: a GitHub account with a Copilot seat, an Azure subscription or resource group in UK South with `Contributor` and `Role Based Access Control Administrator` (see [Azure permissions](../README.md#azure-permissions)), and, for discovery, [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat/) with the Researcher agent. The Dev Container has all other tools.
+**Prerequisites**: see [Before you start](../README.md#before-you-start) in the root README. In short: a GitHub account with a Copilot seat, an Azure subscription or resource group in UK South with the roles in [Azure permissions](../README.md#azure-permissions), and, for discovery, [Microsoft 365 Copilot](https://m365.cloud.microsoft/chat/) with the Researcher agent. The Dev Container has all other tools.
 
 ## Phases
 
@@ -141,6 +121,7 @@ Agents use task skills for repeatable procedures. Copilot can also load skills w
 | `code-quality-review` | Reviewing code quality and maintainability |
 | `engineering-review` | Multi-model Decide mode for hard design questions, and Review mode for built slices |
 | `security-review` | Reviewing application security |
+| `threat-model` | Creating the STRIDE threat model from the high-level design, and updating it for each slice or design change |
 | `azure-infrastructure-review` | Reviewing Terraform and Azure infrastructure. The security gate before each `terraform apply` |
 | `accessibility-audit` | Auditing WCAG 2.2 AA accessibility |
 | `performance-testing` | Writing load tests and measuring web performance |

@@ -82,9 +82,7 @@ Read `.github/instructions/tech-stack.instructions.md` for the current technolog
 - [ ] No `dangerouslySetInnerHTML` with user-supplied content
 - [ ] No secrets, API keys, or connection strings hardcoded in source code
 - [ ] `.env` files are in `.gitignore`
-- [ ] Run the linter's security rules and the dependency audit from `tech-stack.instructions.md` (for example the ruff `S` rules and `pip audit`, `npm audit`). No Critical or High result is open
-- [ ] Run a secret scan on the changes. No secret is found
-- [ ] No personal data, NHS numbers or tokens in logs, error messages or test fixtures that are not synthetic
+- [ ] The CI security jobs pass on the changes: the linter's security rules, the dependency audit and the secret scan. The `security-review` skill (S03) does the full checks
 
 > **Scope note**: This section covers only basic code-level security patterns. Use `security-review` for an application security audit and `azure-infrastructure-review` for infrastructure.
 
