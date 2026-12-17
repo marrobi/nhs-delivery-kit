@@ -41,6 +41,7 @@ If the user does not know an answer, use the default from the file. Write "Owner
    - **Discovery length** and **Sprint length**: the answers.
    - **Engineering review cadence**: "After each slice (2 engineers). The slice is the unit of delivery and review", in both modes.
    - **Governance review cadence**: the value for the mode from the "Values" list in the file.
+   - **Readiness pull requests**: the default for the mode from the "Values" list in the file, unless the user asks for the other value.
    - **Governance records required**: optional in `workshop-2-day` mode. Required in `multi-week` mode.
    - **Owners**: the answers.
    - **Playbook**: a link to the playbook for the mode.

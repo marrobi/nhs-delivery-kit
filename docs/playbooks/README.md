@@ -26,7 +26,7 @@ The agents create the branches, commit each verified story and open the pull req
 | Slice 0a and 0b | `slice-0-scaffold`, `slice-0-deploy` | One pull request each | After the review, CI and the security gate |
 | Each slice | `slice-N-short-name` | One pull request for each slice | After the review and CI |
 | Fixes after visual QA | `slice-N-fixes` | One pull request | After CI |
-| Readiness issues | Made by the Copilot coding agent | One pull request for each issue | After review and CI |
+| Readiness issues | Made by the Copilot coding agent or the slice coordinator | As the **Readiness pull requests** setting says | After review and CI |
 
 ## Rules for all phases
 

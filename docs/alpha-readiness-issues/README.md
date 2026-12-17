@@ -3,7 +3,7 @@
 The **NHS Delivery Lead** fills this directory with the `alpha-readiness-issues` skill. The readiness work is a loop:
 
 - **Foundation mode** runs once, after slice 0b or slice 1. It writes `foundation/F01`–`F04`: CI/CD hardening, alerting and the Azure SRE Agent (optional), the infrastructure security review and the runbook.
-- **Slice mode** runs after each slice is merged. It writes `slice-N/S01`–`S09`: test gaps, code quality, security, accessibility, performance, content, clinical safety, the DPIA and the GDS evidence for that slice. Add S10 for changed infrastructure or deployed dependencies, and S11 for changed operational guidance; complete these before S07–S09, and complete S10 before anyone applies the slice's Terraform. `S12` closes the slice: it checks that the other issues are closed, the documents match the code, the backlog is updated and the show and tell is done. The infrastructure baseline review runs in slice 0a, before the first deploy.
+- **Slice mode** runs after each slice is merged. It writes `slice-N/S01`–`S09`: test gaps, code quality, security, accessibility, performance, content, clinical safety, the DPIA and the GDS evidence for that slice. Add S10 for changed infrastructure or deployed dependencies, and S11 for changed operational guidance; the order is in "Order of the slice issues" in the `alpha-readiness-issues` skill. `S12` closes the slice: it checks that the other issues are closed, each owner approval is recorded or listed as pending, the documents match the code, the backlog is updated and the show and tell is done. The infrastructure baseline review runs in slice 0a, before the first deploy.
 
 The skill reads the actual tech stack, architecture, organisational standards and code. In slice mode, it reads the slice's stories and the diff of its merged pull request. It prepares one issue file for each piece of work, with precise acceptance criteria.
 
@@ -13,8 +13,8 @@ The skill reads the actual tech stack, architecture, organisational standards an
 1. Ask it to use `alpha-readiness-issues` in foundation mode, or in slice mode for slice N.
 1. Review the files in this directory. In multi-week mode, review the proposed sprint for each issue.
 1. Confirm the list. The agent then creates the issues on GitHub. It does not assign them.
-1. Before work on an issue starts, the agent that does the work assigns it to you (`gh issue edit <number> --add-assignee @me`). To use the Copilot coding agent instead, assign Copilot with the role agent and skill that the issue gives. Work on one issue at a time for each assignee.
-1. Close `S12` last, when the slice is complete.
+1. Before work on an issue starts, the agent that does the work assigns it to you (`gh issue edit <number> --add-assignee @me`). To use the Copilot coding agent instead, assign Copilot with the role agent and skill that the issue gives. The skill's "Assign before work starts" says how this works for each **Readiness pull requests** value.
+1. Deliver the slice issues as the **Readiness pull requests** setting in `.github/instructions/delivery-mode.instructions.md` says: one pull request for the slice or one for each issue (see "Deliver the slice issues" in the `alpha-readiness-issues` skill). Close `S12` last, when the slice is complete. Owner approvals given offline after merge do not stop it from closing.
 
 ## Schedule
 
