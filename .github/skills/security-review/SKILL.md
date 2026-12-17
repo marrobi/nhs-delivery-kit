@@ -73,6 +73,17 @@ Follow the iterative review workflow from `review-agent-pattern.instructions.md`
 
 **Report path**: `docs/security-review.md`
 
+**Controls table**: after "Summary", add a table with one row for each control that you check:
+
+```markdown
+| Control | Source | Evidence | Status |
+|---|---|---|---|
+| Rate limiting | ADR-003 | None | ❌ Gap |
+| Security headers | tech-stack.instructions.md | app/main.py:12 | ✅ Implemented |
+```
+
+Fill Source, Evidence and Status as "Traceable Claims" in `review-agent-pattern.instructions.md` says. Evidence is "None" when you find no code, test or configuration that shows the control.
+
 **Severity examples**:
 - **Critical**: Secrets in source, SQL injection, missing auth on sensitive routes
 - **High**: Missing CSP, no rate limiting, PII in logs
