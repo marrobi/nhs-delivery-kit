@@ -146,7 +146,7 @@ Agents use task skills for repeatable procedures. Copilot can also load skills w
 | `interface-register` | Recording external systems and access lead times |
 | `access-tracker` | Tracking access requests and finding the ones to escalate |
 | `weekly-status` | Writing the weekly discovery status report |
-| `stakeholder-pack` | Building a pack for stakeholders: the discovery playback and sign-off, a show and tell after a slice, or a milestone pack. Includes a reader test of the draft by a fresh-context reader |
+| `stakeholder-pack` | Building a pack for stakeholders: the discovery playback and sign-off, a show and tell after a slice, a milestone pack, or a governance review pack for offline approval. Includes a reader test of the draft by a fresh-context reader |
 | `simplified-technical-english` | Writing, rewriting or checking stakeholder text in ASD-STE100 Simplified Technical English |
 | `marp-slides` | Making an NHS-style Marp deck from any Markdown document |
 

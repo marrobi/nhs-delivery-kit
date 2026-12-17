@@ -336,6 +336,7 @@ The slice is the unit of review. Each slice already had its engineering review, 
 1. If a slice is not complete, leave its pull request open. Do not merge part of a slice. On Day 2, finish it, or ask the **NHS Product Owner** to move its unfinished stories to a later slice
 2. If building revealed architecture changes (new components, services, or data flows), ask the **NHS Architect** agent to update the high-level design and `docs/architecture/architecture.drawio` so they match what was actually built, and export the PNG with `scripts/export-diagrams.sh docs/architecture`
 3. Note which slices are complete and merged — Day 2 runs the readiness loop for each one
+4. Hold the governance review for the day (see "Governance review cadence" in `delivery-mode.instructions.md`). Ask the **NHS Delivery Lead** to run `stakeholder-pack` with the type `governance-review`. The owners approve offline, then a small pull request records each approval. See `.github/instructions/governance-records.instructions.md`
 
 ---
 

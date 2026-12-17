@@ -1,6 +1,6 @@
 ---
 name: stakeholder-pack
-description: 'Use when you need a pack for stakeholders: the discovery playback and sign-off, a show and tell after a slice or sprint, or a milestone pack (end of workshop, end of alpha, before an assessment). Written in Simplified Technical English with no repository details. Triggers: playback, sign-off, show and tell, milestone, stakeholder pack, end of discovery, end of alpha, /stakeholder-pack. Writes docs/packs/YYYY-MM-DD-<type>.md and a team notes file.'
+description: 'Use when you need a pack for stakeholders: the discovery playback and sign-off, a show and tell after a slice or sprint, a milestone pack (end of workshop, end of alpha, before an assessment), or a governance review pack for the offline review by the owners of the records. Written in Simplified Technical English with no repository details. Triggers: playback, sign-off, show and tell, milestone, governance review, stakeholder pack, end of discovery, end of alpha, /stakeholder-pack. Writes docs/packs/YYYY-MM-DD-<type>.md and a team notes file.'
 ---
 
 # Stakeholder Pack
@@ -16,7 +16,7 @@ The steps below add only the repository steps.
 | `docs/packs/YYYY-MM-DD-<type>.md` | Stakeholders. No file paths, identifiers or commit details |
 | `docs/packs/YYYY-MM-DD-<type>-notes.md` | The team only. The sources and the identifiers for each section |
 
-`<type>` is `discovery-playback`, `show-and-tell` or `milestone`.
+`<type>` is `discovery-playback`, `show-and-tell`, `milestone` or `governance-review`. A `governance-review` pack keeps the identifiers, so that the owners can approve each entry.
 
 ## Questions
 
@@ -26,6 +26,7 @@ Ask these questions together, with the ask questions tool if it is available. Ot
 1. The date and the audience.
 1. For `show-and-tell`: the slice or the sprint.
 1. For `milestone`: the name of the milestone.
+1. For `governance-review`: the date of the last recorded approval in each record, if the records do not show it.
 
 ## Inputs
 
@@ -34,6 +35,7 @@ Read the inputs for the pack type from the prompt file. Read only the files that
 - For `discovery-playback`: if the persona slides are older than the persona report, tell the user to run the `persona-slides` skill again. If `discovery/discovery-notes.md` has rows with the status `Draft`, or the steer is not `Agreed`, list them as gaps that can stop sign-off.
 - For `show-and-tell`: read the slice in `user_stories/backlog.md`, its GitHub issue with `gh issue view`, and the "Moved stories" table. If the slice is not `Complete`, say so in "What is not done yet". Do not describe the slice as complete.
 - For `show-and-tell` and `milestone`: read the last pack in `docs/packs/`, and report only what changed since then.
+- For `governance-review`: read the records from `main`, not from a feature branch. Use the records list in `.github/instructions/governance-records.instructions.md`. Use `git log main --since=<date of the last recorded approval> -- <record path>` to find the entries that changed. Do not record any approval: "Record an approval" in that file says how.
 
 ## Output
 
@@ -46,7 +48,7 @@ To make slides from the pack, use the `marp-slides` skill on the pack, not on th
 
 ## Validation
 
-- Search the pack for `/`, `.md`, `#` followed by a number, and the identifier prefixes `DEC-`, `R-`, `Q-`, `UC-`, `IF-`, `HAZ-`, `ADR-`. Remove each one from the pack. Keep them in the team notes.
+- Search the pack for `/`, `.md`, `#` followed by a number, and the identifier prefixes `DEC-`, `R-`, `Q-`, `UC-`, `IF-`, `HAZ-`, `ADR-`. Remove each one from the pack. Keep them in the team notes. In a `governance-review` pack, keep the identifiers and remove the rest.
 - Make sure that each identifier in the team notes is in the document that it comes from.
 - Make sure that each path in the team notes goes to a file that exists.
 - Make sure that the files have no real patient data.

@@ -211,3 +211,5 @@ The site provides a single artefact you can share with assessors, stakeholders, 
 ## End of the Workshop — Milestone Pack
 
 Ask the **NHS Delivery Lead** to run `stakeholder-pack` with the type `milestone` and the milestone name "End of the workshop", then `marp-slides` on the pack. The pack is for stakeholders: it says what the service does now, what the team learned about the riskiest assumption, which slices are complete, and the decisions needed. It has no file paths, issue numbers or commit details. A named person reviews it before you share it.
+
+Before the milestone pack, hold the day 2 governance review: the slice reviews and the full review. Ask the **NHS Delivery Lead** to run `stakeholder-pack` with the type `governance-review`. The owners approve offline, then a small pull request records each approval. An approval that is not given yet stays pending. See `.github/instructions/governance-records.instructions.md`.

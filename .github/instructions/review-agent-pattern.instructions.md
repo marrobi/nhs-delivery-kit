@@ -138,7 +138,7 @@ Each claim in a compliance document (a mitigation, a control, a measure or a sta
 | **Source** | Where the claim comes from: the standard clause, the hazard, the risk, the story or the ADR |
 | **Evidence** | The file and line, the test name or the record (for example research notes) that shows it. Write "None" if you find no evidence |
 | **Status** | One of the statuses above |
-| **Approval** | The named person, the role and the date of the approval, or "Not yet approved". Only a named person approves (see "People decide; agents record" in `.github/copilot-instructions.md`) |
+| **Approval** | The named person, the role and the date of the approval, and for an offline approval the reference to the evidence, or "Not yet approved". Only a named person approves (see "People decide; agents record" in `.github/copilot-instructions.md`) |
 
 An ADR, a design or a plan is a source, not evidence. A claim that a person or the team did something is "Not verified" until a record names the person and the date.
 

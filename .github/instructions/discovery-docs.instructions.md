@@ -36,10 +36,12 @@ The skill follows the method in the prompt file. Both entry points make output i
 | `discovery/interface-register.md` | External systems and access lead times | `interface-register` skill |
 | `discovery/access-tracker.md` | Access requests and their status | `access-tracker` skill or `discovery/prompts/access-tracker.md` |
 | `discovery/status/YYYY-MM-DD.md` | Weekly status | `weekly-status` skill or `discovery/prompts/weekly-status.md` |
-| `docs/packs/YYYY-MM-DD-<type>.md` | Stakeholder packs: discovery playback and sign-off, show and tell, milestone. A team notes file goes next to each pack | `stakeholder-pack` skill or `discovery/prompts/stakeholder-pack.md` |
+| `docs/packs/YYYY-MM-DD-<type>.md` | Stakeholder packs: discovery playback and sign-off, show and tell, milestone, governance review. A team notes file goes next to each pack | `stakeholder-pack` skill or `discovery/prompts/stakeholder-pack.md` |
 | `<source-dir>/slides/<source-name>-deck.md` | A Marp deck made from one discovery document | `marp-slides` skill |
 | `discovery/prompts/<skill-name>.md` | Prompt files for Microsoft 365 Copilot | Maintainers of this template |
 | `discovery/templates/` | Blank templates for the logs and registers | Maintainers of this template |
+
+The owner, the review and the approval of each governance record are in `.github/instructions/governance-records.instructions.md`.
 
 ## One item, one place
 

@@ -14,7 +14,7 @@
 | HAZ-001 | | | | | | | | | | | | | | | | Open risk — acceptance pending | Not yet approved |
 | HAZ-002 | | | | | | | | | | | | | | | | Open risk — acceptance pending | Not yet approved |
 
-**Source**: the journey, the story, the slice or the ADR that the hazard comes from. **Evidence**: the file and line or the test that implements the mitigation, or "None". **Mitigation Status**: ✅ Implemented / ⚠️ Partial / ❌ Not implemented / ❔ Not verified. **Approval**: the CSO name and the decision date. Only the CSO changes a status to "Accepted risk" or "Closed". See "Traceable claims" in `.github/instructions/review-agent-pattern.instructions.md`.
+**Source**: the journey, the story, the slice or the ADR that the hazard comes from. **Evidence**: the file and line or the test that implements the mitigation, or "None". **Mitigation Status**: ✅ Implemented / ⚠️ Partial / ❌ Not implemented / ❔ Not verified. **Approval**: the CSO name and role, the decision date and, for an offline approval, the reference to the evidence. Only the CSO changes a status to "Accepted risk" or "Closed". See "Traceable claims" in `.github/instructions/review-agent-pattern.instructions.md`.
 
 ---
 

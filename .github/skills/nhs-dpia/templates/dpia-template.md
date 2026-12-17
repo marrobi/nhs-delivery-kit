@@ -74,7 +74,7 @@ This service processes [describe data] which includes health data — a special 
 | 1 | | [file:line, test or record — or None] | ✅ / ⚠️ / ❌ / ❔ | Reduced / Eliminated / Open risk — acceptance pending | | | Not yet approved |
 | 2 | | | | | | | |
 
-Only the DPO or IG lead accepts a residual risk. Write "Accepted risk" in Effect on Risk, and their name and the decision date in Approval, only when they tell you. See "Traceable claims" in `.github/instructions/review-agent-pattern.instructions.md`.
+Only the DPO or IG lead accepts a residual risk. Write "Accepted risk" in Effect on Risk, and their name and role, the decision date and, for an offline approval, the reference to the evidence in Approval, only when they tell you. See "Traceable claims" in `.github/instructions/review-agent-pattern.instructions.md`.
 
 ---
 
