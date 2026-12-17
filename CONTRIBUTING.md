@@ -8,7 +8,7 @@ Thank you for your interest in contributing to this project. We welcome contribu
 2. Create a feature branch from `main`
 3. Make your changes
 4. Run the kit check (see "Check your changes") and make sure it passes
-5. Submit a pull request
+5. Submit a pull request. Name its issue with `Closes #N` or `Part of #N`, as the pull request template shows
 
 ## Check your changes
 
@@ -36,6 +36,7 @@ The check needs Python 3.12. The requirements file pins `ruff` and `shellcheck` 
 - At least one approving review is required before merging
 - The kit check must pass
 - Follow "Review locally before you push" in [.github/copilot-instructions.md](.github/copilot-instructions.md)
+- Name the issue in each pull request, as [.github/copilot-instructions.md](.github/copilot-instructions.md) says
 - Keep PRs focused — one change per PR where possible
 - Write meaningful commit messages
 

@@ -49,7 +49,7 @@ The owners review the pack offline and record their decisions in it, or in their
 
 If a named person gives the approval in the chat, follow "People decide; agents record" in `.github/copilot-instructions.md`.
 
-Record each approval from an offline review in a small follow-up pull request. That pull request changes only the status and the approval fields of the approved entries. For each approval, write:
+Record each approval from an offline review in a small follow-up pull request. That pull request changes only the status and the approval fields of the approved entries, and names its issue as "Name the issue in each pull request" in `.github/copilot-instructions.md` says. For each approval, write:
 
 1. The new status.
 1. The name and the role of the approver.

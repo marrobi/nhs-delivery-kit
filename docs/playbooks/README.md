@@ -17,7 +17,7 @@ The kit has one method and two schedules. This page gives the method: the phases
 
 ## Branches and pull requests
 
-The agents create the branches, commit each verified story and open the pull requests. People review and merge. Start each branch from an up-to-date `main`. A reviewer gives the pull request number, not commit SHAs: the NHS Quality Engineer finds the commits with `gh`.
+The agents create the branches, commit each verified story and open the pull requests. People review and merge. Each pull request names its issue, as "Name the issue in each pull request" in `.github/copilot-instructions.md` says. Start each branch from an up-to-date `main`. A reviewer gives the pull request number, not commit SHAs: the NHS Quality Engineer finds the commits with `gh`.
 
 | Work | Branch | Pull request | Merge |
 |---|---|---|---|
