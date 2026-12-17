@@ -1,6 +1,6 @@
 ---
 name: decision
-description: 'Use when you need to record a decision or an open decision in the discovery decision log, and draft an ADR if the decision is large, or to collate the open questions and get a direction for each. Do not use to write or change the ADR itself (use nhs-adr-writer), or to make the decision: a named person decides. Triggers: decision, decide, decision log, open decision, open questions, collate questions, /decision. Writes discovery/decision-log.md and discovery/open-questions.md.'
+description: 'Use to record a decision or an open decision (decide, decision log), collate the open questions (/decision), or apply a direction to the work it blocked (apply Q-NNN, /decision apply). Do not use to write the ADR itself (nhs-adr-writer) or to make the decision: a named person decides.'
 ---
 
 # Record a Decision
@@ -32,6 +32,7 @@ Ask for the missing facts with the ask questions tool, if it is available. Other
 - Make sure that a decision with the status "Decided" has a named person in "Decided by".
 - In collate mode, make sure that each question with a direction has a named person in "Decided by", and that each linked decision links both ways.
 - Make sure that the table still has the same columns as the template.
+- After a collate or an apply, run the "Check for directions that are not applied" in the prompt file on `discovery/open-questions.md`, `user_stories/`, `docs/adr/` and the apply pull requests that the check names. Use `git log -1 --format=%cs -- <file>` for the date that a story or an ADR last changed. Show each item that you find.
 
 ## Collate mode
 
@@ -48,3 +49,18 @@ Use collate mode when the user asks to collate, collect or list the open questio
 1. Follow the collate method in the prompt file: the sort order, the names, and the links between questions and decisions. Use the ask questions tool for the directions, if it is available, with all the blocking questions in one form.
 1. Write the result to `discovery/open-questions.md` and `discovery/decision-log.md`. For each direction that is an assumption, add a row to `discovery/raid-log.md`, if it exists.
 1. If a story in `user_stories/` is blocked by a question, set its status to `Not ready` with the `Q-` identifier.
+1. Commit the result and open a pull request for it, and name the issue as `.github/copilot-instructions.md` says. After it merges, use apply mode for each question that has the status "Direction given" or "Assumed" and an empty "Applied in".
+
+## Apply mode
+
+Use apply mode straight after a question gets the status "Direction given" or "Assumed", and when the user asks to apply a direction ("apply Q-NNN", "/decision apply"). The method, the rules and the worked example are in the "Apply mode" section of the prompt file.
+
+1. If a named person gives the answer to an "Assumed" question, and the apply pull request for the assumption is still open, stop. Tell me to finish it first: if it has a "Pending: run [skill]" row, run that skill on its branch and finish the apply (the last step), then merge it. If it has no "Pending" row, merge or close it. Otherwise, first replace the `Assumption:` text in "Direction" with the answer, change the status to "Direction given", change "Decided by", and empty "Applied in".
+1. Look for an open apply pull request with `gh pr list --state open --search "Apply Q-NNN in:title"`. If there is one, go to the last step and finish the apply on its branch. If there is none and "Applied in" is not empty, stop: the direction is applied.
+1. Before you start work, assign the issue for the question as `.github/copilot-instructions.md` says. If it has no issue, create one and assign it. Work on one new branch from `main`, after the direction is merged, or from the branch that records the direction.
+1. Find the references. Search for the `Q-` and its `DEC-` in `user_stories/`, `docs/adr/`, `discovery/raid-log.md`, `discovery/interface-register.md`, `docs/clinical-safety/hazard-log.md`, `docs/dpia/dpia.md` and `docs/architecture/threat-model.md`. Search the open GitHub issues and pull requests with `gh issue list --state open --search "Q-NNN"` and `gh pr list --state open --search "Q-NNN"`. Repeat for the `DEC-`.
+1. Draft the changes to the stories, `user_stories/backlog.md` and the slice's GitHub issue (see Step 7 of the `nhs-product-backlog` skill), the ADRs, the RAID log and the interface register, as the prompt file says. Do not edit the hazard log, the DPIA or the threat model. List their entries, and tell the user to run the owning skill on the same branch.
+1. Commit the changes. Open one pull request with the title "Apply Q-NNN: [short title]", and name the issue as `.github/copilot-instructions.md` says. Its description has the apply output from the prompt file.
+1. For each GitHub issue that waits only for the direction, add a comment with `gh issue comment` that links the pull request. Do not close it.
+1. Commit the pull request link in "Applied in", and the status, to the same branch.
+1. If a row is "Pending: run [skill]", do not merge the pull request. After the user runs that skill on the same branch, finish the apply on that branch: check out the branch of the open apply pull request, check the entry, update the row in the pull request description with `gh pr edit`, and commit the new status. Do not repeat the steps above.
