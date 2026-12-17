@@ -76,7 +76,7 @@ Scope each issue to slice N: its stories, its pages and endpoints, its external 
 
 Create and deliver the slice issues in this order:
 
-1. S10 and S11, when triggered. S10 is part of the security gate in the `azure-nhs-deploy` skill: deliver triggered S10 and S11 first, so that the operator can apply the slice's Terraform. In `one-per-slice`, they share one pull request that closes both. In `one-per-issue`, each has its own pull request. The other issues start after it merges and the apply is done.
+1. S10 and S11, when triggered. S10 is part of the security gate in the `azure-nhs-deploy` skill: deliver triggered S10 and S11 first, so that the operator can apply the slice's Terraform when it changes. In `one-per-slice`, they share one pull request that closes both. In `one-per-issue`, each has its own pull request. The other issues start after all triggered S10/S11 pull requests merge and, if the slice changes Terraform, the apply is done.
 1. S01–S06.
 1. S07–S09, after S10 and S11, so that the compliance evidence reflects their results.
 1. S12, last.
