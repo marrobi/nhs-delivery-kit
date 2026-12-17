@@ -36,7 +36,7 @@ These rules apply to every agent and skill. Agents and skills do not repeat them
   - a story for a named later slice in `user_stories/backlog.md` and that slice's GitHub issue (the `nhs-product-backlog` skill)
   - one fix with a named owner in its own GitHub issue
 
-  Link each entry to the pull request that found it: in its Source column, or in the issue for a story or a fix. Before you mark the pull request ready, list the entries and their links in the "Follow-ups" section of its description, or write "None".
+  Link each entry to the pull request that found it: in its Source column (the Links column in the threat model, the Measure cell in the DPIA), or in the issue for a story or a fix. Before you mark the pull request ready, list the entries and their links in the "Follow-ups" section of its description, or write "None".
 - **Review locally before you push** — before you open a PR, push review fixes or request a Copilot review:
   1. Run the CI checks locally.
   1. Run one read-only code-review subagent on `git diff origin/main...HEAD`. It looks for correctness, security and personal data, tests that would fail without the change, and docs that match the code.
