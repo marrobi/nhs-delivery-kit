@@ -29,6 +29,13 @@ These rules apply to every agent and skill. Agents and skills do not repeat them
 - **State the current position, not the story** — documents say what is true now. Do not write a narrative of how the work happened, and do not add a date, a time or a "last updated" line for each change. Write a date only for a decision, an approval or a sign-off. Git history has the detail of each change.
 - **Assign the issue before work starts** — before you start work on a GitHub issue, assign it to the current user with `gh issue edit <number> --add-assignee @me`, unless it is already assigned to that user or to Copilot. Do not ask the user to assign it. If the command fails, tell the user and do not start work on an unassigned issue.
 - **Name the issue in each pull request** — the description of each pull request names its issue on its own line: `Closes #N` when the pull request finishes the issue, or `Part of #N` when work on the issue remains after the merge. Write one keyword for each issue, because GitHub closes only the issue that comes right after a keyword. If there is no issue, create one and assign it first. This applies to each pull request that an agent opens, also with `gh pr create`, which does not use `.github/pull_request_template.md`.
+- **Record each follow-up where it is owned** — do not leave a follow-up only in a pull request comment or in a catch-all issue. Record each one in one of these places:
+  - a risk or a dependency in `discovery/raid-log.md` (the `raid-and-traceability` skill)
+  - a clinical safety concern in `docs/clinical-safety/hazard-log.md` (the `dcb0129-hazard-log` skill)
+  - a decision that is not made in `discovery/open-questions.md`, with a named person in "Direction from" (the `decision` skill)
+  - a story in `user_stories/` that `user_stories/backlog.md` puts in a named later slice (the `nhs-user-stories` skill)
+
+  Link each entry to the pull request that found it. Before you mark the pull request ready, list the entries and their links in the "Follow-ups" section of its description, or write "None".
 - **Review locally before you push** — before you open a PR, push review fixes or request a Copilot review:
   1. Run the CI checks locally.
   1. Run one read-only code-review subagent on `git diff origin/main...HEAD`. It looks for correctness, security and personal data, tests that would fail without the change, and docs that match the code.
