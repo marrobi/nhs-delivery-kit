@@ -37,6 +37,8 @@ flowchart LR
 
 Agents propose. People decide. Record who agreed each decision, and when. A person can tell an agent to record an agreement. The agent writes the person's name, role and the date.
 
+The Clinical Safety Officer and the DPO or IG lead can review and approve offline. A merge is not their approval. See `.github/instructions/governance-records.instructions.md`.
+
 ## Branches and pull requests
 
 The agents create the branches and pull requests. See [Branches and pull requests](../README.md#branches-and-pull-requests).
@@ -55,6 +57,7 @@ The agents create the branches and pull requests. See [Branches and pull request
 | After each slice is merged | Readiness loop for the slice | NHS Delivery Lead: `alpha-readiness-issues` in slice mode |
 | Each sprint, during | Update the high-level design, the architecture decision records (ADRs) and the diagrams when the design changes. The readiness loop updates the hazard log and the DPIA | NHS Architect; NHS Clinical Safety and NHS DPIA Advisor through issues S07 and S08 |
 | Each week | Weekly status, and a team review of the `Draft` rows in `discovery/discovery-notes.md` | NHS Delivery Lead: `weekly-status`; the team reviews the notes |
+| Governance review cadence (from `delivery-mode.instructions.md`) | Weekly governance meeting for questions and decisions. Hazard log and DPIA review after each slice. Full review before each milestone. Then a small pull request records the approvals | NHS Delivery Lead: `stakeholder-pack` (governance review); the owners approve offline |
 | Before the assessment | GDS evidence and the milestone pack | NHS Quality Engineer: `gds-service-standard`; NHS Delivery Lead: `stakeholder-pack` (milestone) |
 
 ## Discovery (N weeks)
@@ -118,4 +121,4 @@ Most hardening happens in the readiness loop after each slice. Use a hardening s
 1. NHS Quality Engineer: `gds-service-standard`, to update the final position in `docs/gds-assessment.md`. The skill updates the report in place and keeps the evidence from each slice.
 1. NHS Documentation: build the documentation site. See the [Day 2 guide](../workshop-2-day/day2-guide.md#when-all-done--mkdocs-documentation-site).
 1. NHS Delivery Lead: `stakeholder-pack` with the type `milestone`, and `marp-slides`, before the assessment.
-1. Check that the hazard log, the DPIA and the ADRs are current and approved by their owners.
+1. Hold the full governance review. Check that the hazard log, the DPIA and the ADRs are current, and that each approval is recorded or listed as pending.

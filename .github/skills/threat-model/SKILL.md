@@ -53,7 +53,7 @@ This skill writes and maintains `docs/architecture/threat-model.md`. It uses STR
 | `Closed` | The threat no longer applies, for example the component is removed | The agent, with the reason |
 
 - Never write `Implemented` from an ADR or a design document alone. A design is not evidence of code.
-- Do not change an `Accepted risk` row unless a named person with the same role tells you to.
+- Do not change an `Accepted risk` row unless a named person with the same role tells you to. Exception: if the threat in the row changes, set the row to `Designed` with the reason. The next governance review looks at it again.
 - Keep the threat model on the current design. Do not add a change log. Git history has each change.
 
 ## Rules

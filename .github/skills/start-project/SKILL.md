@@ -1,6 +1,6 @@
 ---
 name: start-project
-description: 'Use when a team starts a new project from this kit, or changes how the project runs. Sets the delivery mode (2-day workshop or multi-week), discovery length, sprint length and owners in delivery-mode.instructions.md, then gives the playbook and the first skill to run. Triggers: start project, set up project, delivery mode, multi-week, workshop mode, /start-project.'
+description: 'Use when a team starts a new project from this kit, or changes how the project runs. Sets the delivery mode (2-day workshop or multi-week), discovery length, sprint length, governance review cadence and owners in delivery-mode.instructions.md, then gives the playbook and the first skill to run. Triggers: start project, set up project, delivery mode, multi-week, workshop mode, /start-project.'
 ---
 
 # Start Project
@@ -40,6 +40,7 @@ If the user does not know an answer, use the default from the file. Write "Owner
    - **Mode**: `workshop-2-day` or `multi-week`.
    - **Discovery length** and **Sprint length**: the answers.
    - **Engineering review cadence**: "After each slice (2 engineers). The slice is the unit of delivery and review", in both modes.
+   - **Governance review cadence**: the value for the mode from the "Values" list in the file.
    - **Governance records required**: optional in `workshop-2-day` mode. Required in `multi-week` mode.
    - **Owners**: the answers.
    - **Playbook**: a link to the playbook for the mode.
@@ -47,6 +48,7 @@ If the user does not know an answer, use the default from the file. Write "Owner
    - `workshop-2-day`: [docs/playbooks/workshop-2-day/README.md](../../../docs/playbooks/workshop-2-day/README.md).
    - `multi-week`: [docs/playbooks/multi-week/README.md](../../../docs/playbooks/multi-week/README.md).
 1. If the team has existing work, tell the user to put it in `discovery/inputs/` (see [discovery/inputs/README.md](../../../discovery/inputs/README.md)), then to ask the NHS Discovery Analyst to map it to the discovery documents. Do this before `problem-statement`.
+1. Tell the user that the owners of the hazard log and the DPIA can review and approve offline. Approvals are recorded after each governance review: see `.github/instructions/governance-records.instructions.md`.
 1. Tell the user to sign in to GitHub with `gh auth login` and to check it with `gh auth status`. Later steps create branches, pull requests and issues.
 1. Tell the user to check "Before you start" in the root `README.md`: the Azure permissions, the Azure Policy and Defender for Cloud settings, and the optional Azure SRE Agent registration. Access can take days or weeks, so ask for it now.
 1. Tell the user the first skill to run:

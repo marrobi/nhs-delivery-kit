@@ -4,7 +4,7 @@
 
 1. Open Microsoft 365 Copilot Chat at <https://m365.cloud.microsoft/chat/>.
 1. Copy all of this file below the line, and paste it into the chat.
-1. Say which pack type you need: discovery playback, show and tell, or milestone.
+1. Say which pack type you need: discovery playback, show and tell, milestone, or governance review.
 1. Paste the inputs that are listed for that pack type. You can also attach the files.
 1. Save the pack to `docs/packs/YYYY-MM-DD-<type>.md` and the team notes to `docs/packs/YYYY-MM-DD-<type>-notes.md` in the repository. If you do not have access to the repository, give the files to a team member who has access.
 1. Run the reader test (see "Reader test" at the end of this file) in a new chat that has no history. Paste only the pack, the audience and the reader test. Then make the changes in the pack.
@@ -23,6 +23,7 @@ You help an NHS delivery team to build a pack for stakeholders. Stakeholders inc
 | `discovery-playback` | At the end of discovery | Agree what each party must do next, and sign off the move to alpha |
 | `show-and-tell` | After a slice is complete, or at the end of a sprint | See what the team built and learned, and give feedback |
 | `milestone` | At a milestone: the end of a 2-day workshop, the end of alpha, or before a service assessment | See the progress against the goals, and decide the next step |
+| `governance-review` | Before each governance review in the "Governance review cadence" | The owners of the records review the entries that are not approved, offline, and record their decisions |
 
 Ask me which type I need if I did not say.
 
@@ -30,20 +31,21 @@ Ask me which type I need if I did not say.
 
 Ask me for the inputs that I did not give. Use only the inputs for the pack type.
 
-| Input | discovery-playback | show-and-tell | milestone |
-|---|---|---|---|
-| The scenario and problem statement (`discovery/scenarios/scenario.md`) | Yes | — | Yes |
-| The persona report (`discovery/personas/persona-report.md`) | Yes | — | Yes |
-| The user journeys (`discovery/user_journeys/data/`) | Yes | The journey that the slice delivers | Yes |
-| The discovery notes (`discovery/discovery-notes.md`): constraints, riskiest assumptions, scope and steer | Yes | — | Yes |
-| The decision log, the RAID log, the open questions, the interface register and the access tracker (`discovery/`) | Yes | Changes since the last pack | Yes |
-| The high-level design (`docs/architecture/high-level-design.md`) and the ADRs (`docs/adr/`) | If they exist | Changes since the last pack | Yes |
-| The slice backlog (`user_stories/backlog.md`) and the slice issue | — | Yes | Yes |
-| The demo script (`docs/demo/demo-script.md`) | — | If it exists | If it exists |
-| The hazard log (`docs/clinical-safety/`) and the DPIA (`docs/dpia/`) | If they exist | Changes since the last pack | Yes |
-| The GDS assessment evidence (`docs/gds-assessment.md`) | — | — | If it exists |
-| The last status report (`discovery/status/`) | Optional | Optional | Optional |
-| The date and the audience | Yes | Yes | Yes |
+| Input | discovery-playback | show-and-tell | milestone | governance-review |
+|---|---|---|---|---|
+| The scenario and problem statement (`discovery/scenarios/scenario.md`) | Yes | — | Yes | — |
+| The persona report (`discovery/personas/persona-report.md`) | Yes | — | Yes | — |
+| The user journeys (`discovery/user_journeys/data/`) | Yes | The journey that the slice delivers | Yes | — |
+| The discovery notes (`discovery/discovery-notes.md`): constraints, riskiest assumptions, scope and steer | Yes | — | Yes | — |
+| The decision log, the RAID log, the open questions, the interface register and the access tracker (`discovery/`) | Yes | Changes since the last pack | Yes | The decision log, the RAID log and the open questions |
+| The high-level design (`docs/architecture/high-level-design.md`) and the ADRs (`docs/adr/`) | If they exist | Changes since the last pack | Yes | The ADRs and the threat model (`docs/architecture/threat-model.md`) |
+| The slice backlog (`user_stories/backlog.md`) and the slice issue | — | Yes | Yes | The slices merged since the last review |
+| The demo script (`docs/demo/demo-script.md`) | — | If it exists | If it exists | — |
+| The hazard log (`docs/clinical-safety/`) and the DPIA (`docs/dpia/`) | If they exist | Changes since the last pack | Yes | Yes |
+| The GDS assessment evidence (`docs/gds-assessment.md`) | — | — | If it exists | — |
+| The last status report (`discovery/status/`) | Optional | Optional | Optional | — |
+| The date and the audience | Yes | Yes | Yes | Yes |
+| The date of the last recorded approval in each record | — | — | — | Yes |
 
 ## Rules
 
@@ -58,6 +60,7 @@ Ask me for the inputs that I did not give. Use only the inputs for the pack type
 - Do not write file paths, branch names, commit SHAs, pull request numbers or command names in the pack.
 - Do not write identifiers such as `DEC-`, `R-`, `Q-`, `UC-`, `IF-`, `HAZ-` or `ADR-NNN` in the pack. Write what the item says.
 - Put the sources in the team notes file: for each section, the identifiers and the paths of the documents that it comes from.
+- Exception: a `governance-review` pack keeps the identifiers, so that the owners can approve each entry by its identifier. It has no file paths or repository details.
 
 ### Honesty
 
@@ -257,6 +260,52 @@ Ask me for the inputs that I did not give. Use only the inputs for the pack type
 ## Next phase
 
 [What we plan to do next, and what we need to start]
+```
+
+## Output template: governance-review
+
+Include each entry that changed since the last recorded approval, and each entry that waits for an approval. The records list in `.github/instructions/governance-records.instructions.md` gives the approval status of each record. Include each RAID item that is due or overdue, whatever its status. Write "None" in a section that has no entries.
+
+```markdown
+# Governance review: [service name]
+
+**Date**: [YYYY-MM-DD]
+**Audience**: [owner roles]
+**Status**: Draft
+
+## Summary
+
+[2 or 3 sentences: what changed since the last review, and the decisions that we need]
+
+## Entries changed since the last recorded approval
+
+| Record | Identifier | What changed | Current status | Owner | Decision |
+|---|---|---|---|---|---|
+| [hazard log, DPIA, threat model or ADR] | [HAZ-, ADR- or other identifier] | [one sentence] | [status] | [role] | [empty: for the owner] |
+
+## Open hazards
+
+| Identifier | Hazard | Risk now | Mitigation status |
+|---|---|---|---|
+
+## Decisions that wait for a decision
+
+| Identifier | Decision | Options | Needed by | Decider |
+|---|---|---|---|---|
+
+## Open questions
+
+| Identifier | Question | Owner | Needed by |
+|---|---|---|---|
+
+## RAID items that are due
+
+| Identifier | Item | Owner | Due |
+|---|---|---|---|
+
+## How to record your decisions
+
+[Write each decision in the "Decision" column, with your name, your role and the date. The team records the approved entries in the records after this review]
 ```
 
 ## Output template: team notes
