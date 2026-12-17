@@ -45,6 +45,12 @@ If the user does not know an answer, use the default from the file. Write "Owner
    - **Governance records required**: optional in `workshop-2-day` mode. Required in `multi-week` mode.
    - **Owners**: the answers.
    - **Playbook**: a link to the playbook for the mode.
+1. Remove the files that check the kit itself. They test the kit, not the service, and the service's own CI comes from slice 0. Do this only in a repository made from the template: if `gh repo view --json isTemplate` gives `true`, this is the kit itself, so skip this step. Remove the files that exist:
+   - `.github/workflows/check-kit.yml`
+   - `scripts/check-kit.sh`, `scripts/check_kit.py`, `scripts/run_evals.py` and `scripts/requirements-check.txt`
+   - the `evals/` folder
+
+   In `CONTRIBUTING.md`, delete the "Check your changes", "Evals" and "Releases" sections, the step "Run the kit check", and the line "The kit check must pass". Keep the other content.
 1. Tell the user which playbook to follow:
    - `workshop-2-day`: [docs/playbooks/workshop-2-day/README.md](../../../docs/playbooks/workshop-2-day/README.md).
    - `multi-week`: [docs/playbooks/multi-week/README.md](../../../docs/playbooks/multi-week/README.md).
@@ -62,3 +68,4 @@ If the user does not know an answer, use the default from the file. Write "Owner
 - Make sure that each setting in the table has a value.
 - Make sure that the playbook link goes to a file that exists.
 - Make sure that the file has no real patient data, secrets or tenant IDs.
+- In a repository made from the template, make sure that no file links to a kit check file that you removed.

@@ -27,6 +27,8 @@ The check needs Python 3.12. The requirements file pins `ruff` and `shellcheck` 
 - the structure of each eval fixture in `evals/`
 - the scripts in `scripts/` and `.devcontainer/`, with `ruff` and `shellcheck`
 
+The workflow runs only in the template repository (`github.event.repository.is_template`). In a project made from the kit, the `start-project` skill removes these kit check files and `evals/`, and the service's own CI comes from slice 0.
+
 ## Evals
 
 `evals/` has synthetic test cases for safety behaviour and for when each skill is used. CI checks their structure only. Run them against a model with `python3 scripts/run_evals.py` when you change an agent, a skill or an instruction. Each run uses Copilot premium requests. See [evals/README.md](evals/README.md) for the options and the manual steps. Add or update a case when you change a rule that it tests.
