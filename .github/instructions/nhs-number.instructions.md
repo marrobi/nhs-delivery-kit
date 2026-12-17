@@ -1,5 +1,5 @@
 ---
-applyTo: "app/**,frontend/**,mocks/**,tests/**,infra/**,scripts/**,.github/workflows/**,.github/dependabot.yml,.devcontainer/**,**/*.py,**/*.ts,**/*.tsx,**/*.js,**/*.jsx,**/*.tf,**/*.tfvars,**/Dockerfile*,**/*compose*.yml,**/*compose*.yaml,**/requirements*.txt,**/pyproject.toml,**/package.json,user_stories/**"
+applyTo: "app/**,frontend/**,mocks/**,tests/**,infra/**,scripts/**,.github/workflows/**,.github/dependabot.yml,.devcontainer/**,**/*.py,**/*.ts,**/*.tsx,**/*.js,**/*.jsx,**/*.tf,**/*.tfvars,**/Dockerfile*,**/*compose*.yml,**/*compose*.yaml,**/requirements*.txt,**/pyproject.toml,**/package.json,.gitignore,**/.env*,.github/actions/**,**/*.sh,**/*.sql,**/*.mjs,**/*.cjs,user_stories/**"
 ---
 
 # NHS Number Standard (ISB 0149)

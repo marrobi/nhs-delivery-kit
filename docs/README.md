@@ -11,7 +11,7 @@ See [Scope](../README.md#scope-discovery-alpha-and-into-beta) in the root README
 ```
 .github/
   agents/             11 role-based custom Copilot agents (1 hidden worker)
-  instructions/       15 auto-applied instruction files
+  instructions/       16 auto-applied instruction files
   skills/             41 task skills (SKILL.md folders)
   workflows/          GitHub Actions
 discovery/

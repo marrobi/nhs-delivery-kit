@@ -15,7 +15,7 @@
 ### Sprint
 [multi-week mode only: the proposed sprint]
 
-<!-- S12 only: add the Approvals section -->
+<!-- S12 only: add the Approvals section below. Delete it from every other issue. -->
 
 ### Approvals
 | Record | Entry | Owner | Status |

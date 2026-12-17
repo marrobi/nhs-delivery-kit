@@ -56,7 +56,7 @@ If web access or the relevant MCP server is unavailable, say so explicitly rathe
 These instruction files apply automatically to the paths shown. Read the file before you create or change a file of that type, also a new file. `org-standards` takes precedence over values in other files.
 
 - All files: `org-principles`, `delivery-mode`, `tool-availability`
-- Code, tests, infrastructure and build configuration: `tech-stack`, `nhs-security`, `org-standards` (also the runbook), `nhs-number` (also user stories)
+- Code, tests, infrastructure and build configuration: `coding`, `tech-stack`, `nhs-security` (also the threat model, the DPIA and the runbook), `org-standards` (also ADRs, the architecture and the runbook), `nhs-number` (also user stories)
 - Their own file types: `terraform-azure-nhs`, `nhsuk-frontend`, `nhs-api`, `testing`, `performance`
 - `discovery/` and the records in `docs/`: `discovery-docs`, `governance-records`, `plain-english`
 

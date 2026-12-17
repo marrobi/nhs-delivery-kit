@@ -1,6 +1,6 @@
 ---
 name: threat-model
-description: 'Use to create or update the STRIDE threat model in docs/architecture/threat-model.md. Create mode: from the high-level design. Update mode: for one slice or one new ADR (readiness issue S03, or a change of track). Triggers: threat model, STRIDE, trust boundary.'
+description: 'Use to create or update the STRIDE threat model (TH- threats) in docs/architecture/threat-model.md. Create mode: from the high-level design. Update mode: for one slice or one new ADR (readiness issue S03, or a change of track). Triggers: threat model, STRIDE, trust boundary.'
 ---
 
 # Threat Model

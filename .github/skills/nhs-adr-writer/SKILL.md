@@ -1,6 +1,6 @@
 ---
 name: nhs-adr-writer
-description: 'Use when documenting an architectural decision for an NHS service in ADR format, or reviewing technology choices for GDS evidence. Never moves an ADR past Draft without a named person. Do not use to log a discovery decision or open question (decision) or to design the architecture.'
+description: 'Use to document an architectural decision for an NHS service in ADR format, or review technology choices for GDS evidence. Never moves an ADR past Draft without a named person. Not for a discovery decision or open question (decision) or the architecture design (nhs-architecture-design).'
 ---
 
 # NHS ADR Writer — Architectural Decision Records

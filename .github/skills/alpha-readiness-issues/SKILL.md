@@ -1,6 +1,6 @@
 ---
 name: alpha-readiness-issues
-description: 'Use after a slice is built to plan the hardening and assessment work as GitHub issues: foundation mode (once) or slice mode (tests, code quality, security, accessibility, performance, content, clinical safety, DPIA, GDS evidence, close-out). Do not use to do an issue''s work: use the agent it names.'
+description: 'Use after a slice is built to plan readiness issues. Foundation: CI/CD hardening, alerting and SRE Agent, infra review, runbook. Slice: tests, quality, security, threat model, accessibility, performance, content, clinical safety, DPIA, GDS, close-out. Not for issue work: use its agent and skill.'
 ---
 
 # Alpha Readiness Issues
@@ -92,7 +92,7 @@ Save each issue to its mode folder, for example `docs/alpha-readiness-issues/fou
 
 Present the issue titles and role agent/skill assignments. In `multi-week` mode, also present the proposed sprint for each issue. **Wait for user confirmation** before creating on GitHub.
 
-Use `gh issue create --title "..." --body-file <file> --label "..."` for each issue. Create the foundation issues in the table order, and the slice issues in "Order of the slice issues". Prefix slice issue titles with the slice, for example `Slice 1 — S03 Security Review`. Do **not** use `--assignee` — the user will assign Copilot with the listed role agent on GitHub.
+Use `gh issue create --title "..." --body-file <file> --label "..."` for each issue. Create the foundation issues in the table order in [references/issues.md](references/issues.md), and the slice issues in "Order of the slice issues". Prefix slice issue titles with the slice, for example `Slice 1 — S03 Security Review`. Do **not** use `--assignee` — the user will assign Copilot with the listed role agent on GitHub.
 
 Add a link to each new slice issue in the slice's build issue, so the slice issue shows its readiness work. Add the list of the other slice issues to S12, so that it shows what must close first.
 

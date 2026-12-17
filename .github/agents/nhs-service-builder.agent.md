@@ -24,7 +24,7 @@ Read `docs/architecture/high-level-design.md`, `docs/adr/001-dependency-strategy
 
 ### Git: branches, commits and pull requests
 
-You do the git work. The user does not type git commands or paste commit SHAs. Follow [Branches and pull requests](../../docs/playbooks/README.md#branches-and-pull-requests) for the branch names and the pull requests. Name the issue in each pull request as `.github/copilot-instructions.md` says. The steps below say which keyword to use. Commit each verified story. If `gh` is not signed in, stop and ask the user to run `gh auth login`.
+You do the git work. The user does not type git commands or paste commit SHAs. Follow [Branches and pull requests](../../docs/playbooks/README.md#branches-and-pull-requests) for the branch names and the pull requests. Name the issue in each pull request as `.github/copilot-instructions.md` says. The steps below and the slice 0 reference say which keyword to use. Commit each verified story. If `gh` is not signed in, stop and ask the user to run `gh auth login`.
 
 ### Slice 0 — Scaffold, CI and deployment
 

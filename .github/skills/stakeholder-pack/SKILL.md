@@ -1,6 +1,6 @@
 ---
 name: stakeholder-pack
-description: 'Use when you need a stakeholder pack: the discovery playback and sign-off, a show and tell, a milestone (end of workshop or alpha, before an assessment) or the offline governance review pack. Simplified Technical English, no repository details. Writes docs/packs/.'
+description: 'Use for a stakeholder pack: discovery playback and sign-off, show and tell, milestone (end of discovery, end of alpha, before an assessment) or the offline governance review pack. Simplified Technical English, no repository details. Writes docs/packs/ and team notes. /stakeholder-pack.'
 ---
 
 # Stakeholder Pack

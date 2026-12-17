@@ -1,6 +1,6 @@
 ---
 name: deferred-work-scan
-description: 'Use at slice close-out (S12) or before a milestone to list deliberate shortcuts and tech debt (TODO, FIXME, alpha-only code, stubs, mocks, hardcoded config, skipped tests) with a revisit trigger, in the RAID log. Do not use to fix shortcuts, review code or security, or accept a risk.'
+description: 'Use at slice close-out (S12) or before a milestone to list deferred work and tech debt (TODO scan, debt scan, stubs, mocks, hardcoded config, skipped tests) with a revisit trigger, in the RAID log. Not to fix them, accept a risk, or review code (code-quality-review) or security (security-review).'
 ---
 
 # Deferred-work Scan

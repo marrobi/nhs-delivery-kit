@@ -1,5 +1,5 @@
 ---
-applyTo: "app/**,frontend/**,mocks/**,tests/**,infra/**,scripts/**,.github/workflows/**,.github/dependabot.yml,.devcontainer/**,**/*.py,**/*.ts,**/*.tsx,**/*.js,**/*.jsx,**/*.tf,**/*.tfvars,**/Dockerfile*,**/*compose*.yml,**/*compose*.yaml,**/requirements*.txt,**/pyproject.toml,**/package.json,docs/runbook.md"
+applyTo: "app/**,frontend/**,mocks/**,tests/**,infra/**,scripts/**,.github/workflows/**,.github/dependabot.yml,.devcontainer/**,**/*.py,**/*.ts,**/*.tsx,**/*.js,**/*.jsx,**/*.tf,**/*.tfvars,**/Dockerfile*,**/*compose*.yml,**/*compose*.yaml,**/requirements*.txt,**/pyproject.toml,**/package.json,.gitignore,**/.env*,.github/actions/**,**/*.sh,**/*.sql,**/*.mjs,**/*.cjs,docs/adr/**,docs/architecture/**,docs/runbook.md"
 ---
 
 # Organisational Standards
@@ -85,12 +85,6 @@ The default standards below are drawn from the [NHS Architecture Manual](https:/
 
 - **Linter and formatter must be enforced in CI** — the tools are specified in `tech-stack.instructions.md`; CI must fail on lint errors
 - **All function signatures must have type annotations** — in Python this means full type hints; in TypeScript this means explicit types on all function parameters and return values
-- Write clean, readable code with meaningful names — prefer clarity over cleverness
-- Keep functions small and focused — one function, one job
-- Use async I/O for I/O-bound operations where the framework supports it
-- Handle errors explicitly — never swallow errors silently
-- **No silent fallback values** — never provide fallback/default values for required configuration (env vars, URLs, secrets). Code must fail explicitly with a clear error when a dependency is missing. Read required settings in a way that fails when they are missing — for example `os.environ["VAR"]` in Python, not `os.environ.get("VAR", "default")`; in JavaScript, validate and throw instead of using `||` fallbacks.
-- Write tests alongside implementation (see "Test Coverage" above)
 - **No `TODO` or `FIXME` comments in merged code** — raise a GitHub Issue instead; CI should warn on (or block) `TODO`/`FIXME` in merged branches
 - **PR review required before merge** — at least one approving review from a team member is required; branch protection must enforce this
 - **No force-push to the default branch** — branch protection must prevent force-pushes and branch deletion on `main`/`master`
