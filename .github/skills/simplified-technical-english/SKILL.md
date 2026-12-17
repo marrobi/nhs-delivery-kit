@@ -1,6 +1,6 @@
 ---
 name: simplified-technical-english
-description: 'Use when you write, rewrite or check text for stakeholders in ASD-STE100 Simplified Technical English (STE): stakeholder packs, status reports, the Summary sections of the high-level design and ADRs, DPIA and hazard log summaries, and GDS evidence. Triggers: simplified technical english, STE, ASD-STE100, plain English, rewrite for stakeholders, /simplified-technical-english.'
+description: 'Use to write, rewrite or check stakeholder text in ASD-STE100 Simplified Technical English (STE): packs, status reports, the Summary of the design and ADRs, DPIA and hazard log summaries, GDS evidence. Triggers: STE, plain English, rewrite for stakeholders.'
 ---
 
 # Simplified Technical English

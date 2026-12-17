@@ -26,35 +26,9 @@ Read `docs/architecture/high-level-design.md`, `docs/adr/001-dependency-strategy
 
 You do the git work. The user does not type git commands or paste commit SHAs. Follow [Branches and pull requests](../../docs/playbooks/README.md#branches-and-pull-requests) for the branch names and the pull requests. Name the issue in each pull request as `.github/copilot-instructions.md` says. The steps below say which keyword to use. Commit each verified story. If `gh` is not signed in, stop and ask the user to run `gh auth login`.
 
-### Slice 0a — Scaffold and CI (one pull request)
+### Slice 0 — Scaffold, CI and deployment
 
-1. Create a branch: `git checkout -b slice-0-scaffold`.
-2. Read the implementation skill for current project structure and scaffold steps.
-3. Install backend dependencies file with pinned versions (as specified in the implementation skill).
-4. Create the backend API with a health endpoint.
-5. Scaffold the frontend with NHS Design System components.
-6. Write tests for the health endpoint using the `automated-testing` skill.
-7. **Scaffold E2E test infrastructure** — read `.github/skills/playwright-nhs-e2e/SKILL.md` and install the Playwright test dependencies for the E2E language in `tech-stack.instructions.md`. Pin versions in the dependency file. Run `playwright install --with-deps chromium`. Create the directory structure and shared configuration from the skill.
-8. **Local data stores** — add the container set-up for local development from `docs/adr/001-dependency-strategy.md` (for example a Compose file). Follow the ADR for parallel work: one shared container with one database for each worktree, or the recorded fallback.
-9. Write IaC configuration, including every component in the Components table of the high-level design and every external mock service listed in `docs/adr/001-dependency-strategy.md`. Follow "Cover the Full Architecture" in the `azure-nhs-deploy` skill. Validate it with `terraform validate` and `terraform plan -out=tfplan`. Do not apply it in this pull request.
-10. **Check that the Terraform matches the architecture**, as the `azure-nhs-deploy` skill says. Do not open the pull request until they agree.
-11. **Quick infrastructure review** — check the IaC configuration against `.github/instructions/terraform-azure-nhs.instructions.md`: naming convention uses `var.app_name`, managed identity created (not service principal), HTTPS-only and TLS 1.2 on App Service, all resources tagged, provider version pinned. Fix any violations.
-12. **CI pipeline** — use the `github-actions-pipeline` skill in CI mode to create `.github/workflows/ci.yml` (lint, type checks, unit tests, coverage gate, secret scanning, dependency audit) and `.github/dependabot.yml`. CI needs no Azure credentials.
-13. Validate the CI pipeline locally with `act`, as the `github-actions-pipeline` skill says. Commit, push, and open a pull request with `gh pr create`. Link the slice 0 issue with `Part of #N`, not `Closes`, because slice 0b is still to do.
-14. Stop. Report the pull request number and the validation results. The delivery team asks the **NHS Quality Engineer** to run:
-    - `engineering-review` in Review mode on the pull request
-    - the **security gate** in the `azure-nhs-deploy` skill, before the first deploy
-
-    Fix the Critical and High findings from all three. A person merges the pull request after CI passes and no Critical or High finding is open. Nothing is deployed before this gate passes.
-
-### Slice 0b — Azure deployment
-
-1. Create a branch: `git checkout -b slice-0-deploy`.
-2. Check the security gate in the `azure-nhs-deploy` skill. If it is not met, stop and tell the user. Then apply the Terraform from VS Code after the user signs in with `az login`. This provisions every component in the Components table of the high-level design and the external mock services. If an ADR specifies an AI or LLM service, include the IaC resource, the identity/access grant, and the endpoint as an app setting.
-3. Set up OpenID Connect (OIDC) for GitHub Actions: an app registration or user-assigned managed identity with a federated credential, and a GitHub environment with `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID`. If the user cannot create these, stop and ask. With the user's agreement, the fallback is to deploy from VS Code until OIDC is available.
-4. Use the `github-actions-pipeline` skill in deploy mode to create `.github/workflows/deploy.yml`. It builds the frontend and deploys the application (and the external mock services) on merge to `main`.
-5. Add a "What is mocked in this alpha" section to `docs/runbook.md`, copied from `docs/adr/001-dependency-strategy.md`. Include it in the deployment pull request.
-6. Commit, push, and open a pull request that links the slice 0 issue with `Part of #N`. After a person merges it, check that the deploy workflow passes and that the health endpoint returns 200 on the live URL. Then close the slice 0 issue.
+Build slice 0 as two pull requests: 0a (scaffold and CI), then 0b (Azure deployment). Follow the steps in [references/nhs-service-builder-slice-0.md](references/nhs-service-builder-slice-0.md). Nothing is deployed before the security gate in the `azure-nhs-deploy` skill passes.
 
 ### Build a Slice
 
@@ -149,21 +123,9 @@ You implement every story yourself, with no handoffs. A multi-model team of read
 
 Refer to the [NHS Design System](https://service-manual.nhs.uk/design-system) for all component patterns, and the [NHS content style guide](https://service-manual.nhs.uk/content) for content standards.
 
-## Security
+## Standards in Instruction Files
 
-Follow `.github/instructions/nhs-security.instructions.md` (auto-applied). Key: security headers on every response, never log PII, never hardcode secrets, validate all input.
-
-## Organisational Standards
-
-Read `.github/instructions/org-standards.instructions.md` for organisational policies that apply to service implementation. Standards defined there take precedence over values that may be defined anywhere else in the repository.
-
-## NHS Number
-
-Follow `.github/instructions/nhs-number.instructions.md` (auto-applied). Key: store as 10-digit string, display in 3-3-4 format on every patient screen, validate format and modulus 11 check digit on all input, support search by NHS Number alone and without it.
-
-## Infrastructure
-
-Follow the IaC instructions auto-applied to infrastructure files. Key: UK region, app-name-based naming, managed identity, secrets vault.
+The instruction files for security, organisational standards, the NHS number and infrastructure apply to the code, test and infrastructure files that you change. Organisational standards take precedence. See "Rules in Other Files" in `.github/copilot-instructions.md`.
 
 ## MCP Servers
 

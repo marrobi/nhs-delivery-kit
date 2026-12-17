@@ -11,7 +11,7 @@ See [Scope](../README.md#scope-discovery-alpha-and-into-beta) in the root README
 ```
 .github/
   agents/             11 role-based custom Copilot agents (1 hidden worker)
-  instructions/       14 auto-applied instruction files
+  instructions/       15 auto-applied instruction files
   skills/             41 task skills (SKILL.md folders)
   workflows/          GitHub Actions
 discovery/
@@ -73,7 +73,7 @@ See [`.github/instructions/tech-stack.instructions.md`](../.github/instructions/
 
 ## Organisational standards
 
-Review [`.github/instructions/org-standards.instructions.md`](../.github/instructions/org-standards.instructions.md) and update it with your organisation's policies — deployment strategy, backup requirements, coverage thresholds, secret scanning, coding standards, and security requirements. The defaults are based on NHS Architecture Principles and the NHS Cloud Security Good Practice Guide, but teams should tailor them to their organisation. If your team has no specific standards to enforce, you can delete the content body (keeping the frontmatter) and the toolkit will not apply any organisational standards.
+Review [`.github/instructions/org-principles.instructions.md`](../.github/instructions/org-principles.instructions.md) (architecture principles, for all files) and [`.github/instructions/org-standards.instructions.md`](../.github/instructions/org-standards.instructions.md) (detailed standards, for code, tests and infrastructure), and update them with your organisation's policies — deployment strategy, backup requirements, coverage thresholds, secret scanning, coding standards, and security requirements. The defaults are based on NHS Architecture Principles and the NHS Cloud Security Good Practice Guide, but teams should tailor them to their organisation. If your team has no specific standards to enforce, you can delete the content body (keeping the frontmatter) and the toolkit will not apply any organisational standards.
 
 ## Agents
 

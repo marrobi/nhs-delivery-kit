@@ -1,6 +1,6 @@
 ---
 name: discovery-plan
-description: 'Use when you need a plan for a discovery of several weeks: how we work, the weekly rhythm, the workstreams, the goals, Copilot steps and checklist for each week, and the playback and sign-off gate. Triggers: discovery plan, plan discovery, discovery weeks, multi-week, /discovery-plan. Writes discovery/plan.md.'
+description: 'Use when you need a plan for a multi-week discovery: how we work, the weekly rhythm, workstreams, goals, Copilot steps and checklist for each week, and the playback and sign-off gate. Triggers: discovery plan, plan discovery, /discovery-plan. Writes discovery/plan.md.'
 ---
 
 # Discovery Plan

@@ -1,6 +1,6 @@
 ---
 name: decision
-description: 'Use when you need to record a decision or an open decision in the discovery decision log, and draft an ADR if the decision is large, or to collate the open questions and get a direction for each. Do not use to write or change the ADR itself (use nhs-adr-writer), or to make the decision: a named person decides. Triggers: decision, decide, decision log, open decision, open questions, collate questions, /decision. Writes discovery/decision-log.md and discovery/open-questions.md.'
+description: 'Use to record a decision or an open decision in the decision log, draft an ADR for a large one, or collate the open questions (/decision). Writes discovery/decision-log.md and open-questions.md. Do not use to write the ADR itself (nhs-adr-writer) or to make the decision: a named person decides.'
 ---
 
 # Record a Decision

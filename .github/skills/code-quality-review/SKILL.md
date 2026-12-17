@@ -1,6 +1,6 @@
 ---
 name: code-quality-review
-description: 'Use when reviewing code structure, type safety, error handling, NHS conventions, API quality, or test coverage, and fixing findings when asked. Do not use for application security (use security-review), Terraform and Azure (use azure-infrastructure-review), or writing new tests (use automated-testing).'
+description: 'Use when reviewing code structure, type safety, error handling, NHS conventions, API quality or test coverage, and fixing findings when asked. Do not use for application security (security-review), Terraform and Azure (azure-infrastructure-review) or new tests (automated-testing).'
 ---
 
 # Code Quality Review

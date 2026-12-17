@@ -1,6 +1,6 @@
 ---
 name: marp-slides
-description: 'Use when you need to turn a Markdown document into a Marp slide deck with the NHS style, for example a weekly status report, a stakeholder pack (discovery playback, show and tell or milestone), a problem statement, a decision log or workshop notes. Triggers: slides, deck, presentation, Marp, PowerPoint, PDF, /marp-slides.'
+description: 'Use to turn a Markdown document into a Marp slide deck with the NHS style, for example a status report, stakeholder pack, problem statement, decision log or workshop notes. Triggers: slides, deck, presentation, Marp, PowerPoint, PDF, /marp-slides.'
 ---
 
 # Marp Slides

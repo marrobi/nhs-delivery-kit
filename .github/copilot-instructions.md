@@ -12,18 +12,9 @@ This is a UK National Health Service (NHS) digital service following the [GDS Se
 
 ## General Standards
 
-- Write clean, readable code with meaningful names — prefer clarity over cleverness
 - Follow existing patterns in the codebase before introducing new ones
 - **Make the smallest complete change** — before you add an abstraction, a dependency, a workflow or a document, check whether an existing one meets the need. In your summary, say what you chose not to add and why. Never remove or reduce safety, accessibility, validation, error handling or tests to make a change smaller
-- Keep functions small and focused — one function, one job
-- Write tests alongside implementation — aim for 80%+ coverage
-- Use type annotations on all function signatures
-- Use async I/O for I/O-bound operations where the framework supports it
-- Handle errors explicitly — never swallow errors silently
-- Follow the style guide and use the linter and formatter that `.github/instructions/tech-stack.instructions.md` names
-- **No silent fallback values** — never provide fallback/default values for required configuration (env vars, URLs, secrets). Code must fail explicitly with a clear error when a dependency is missing. Read required settings in a way that fails when they are missing — for example `os.environ["VAR"]` in Python, not `os.environ.get("VAR", "default")`; in JavaScript, validate and throw instead of using `||` fallbacks.
 - **No unauthorised mocking of services** — do not mock, stub, or fake cloud services, NHS APIs, databases, or other external dependencies unless `docs/adr/001-dependency-strategy.md` lists that dependency as an **external mock service**. An external mock is a separate service in `mocks/<system>/`, built from the published specification — never mock or stub code inside the application. The application always uses the real client and reads the base URL from required configuration, so it can point at the real system, an NHS sandbox or the external mock. Unit tests may mock external calls for isolation, but integration tests, E2E tests, and application code must use real services, real sandbox environments, or the external mock services listed in the ADR. If a dependency is unavailable, the code must fail — not silently degrade to a local substitute. Azure platform services, authorisation checks, NHS number validation, clinical logic under test and audit logging are never mocked outside unit tests. For cloud services with no local emulator (e.g. hosted AI/LLM APIs), see the Mocking Boundary in `testing.instructions.md` — an ADR authorising the integration is sufficient justification.
-- **Stop and ask when a required tool is missing** — if a required component (MCP server, Playwright browser, CLI, or external service) is unavailable or fails, pause and ask the user how to proceed. See `.github/instructions/tool-availability.instructions.md`.
 
 ## Working with People
 
@@ -49,10 +40,8 @@ These rules apply to every agent and skill. Agents and skills do not repeat them
 ## NHS-Specific Rules
 
 - **Never include real patient data** — use synthetic NHS numbers in the 999 range (e.g. `999 000 0018`), synthetic names, and placeholder dates
-- **All user-facing pages must use `nhsuk-frontend` components** — see the [NHS Design System](https://service-manual.nhs.uk/design-system)
-- **Follow the [NHS content style guide](https://service-manual.nhs.uk/content)** — plain English, short sentences, active voice
-- **WCAG 2.2 Level AA is mandatory** — see [NHS accessibility guidance](https://service-manual.nhs.uk/accessibility)
 - **Health data is UK GDPR special category (Art. 9)** — always consider data protection implications
+- User-facing pages use `nhsuk-frontend` components, follow the [NHS content style guide](https://service-manual.nhs.uk/content) and meet WCAG 2.2 Level AA. See `nhsuk-frontend.instructions.md` and the accessibility principle in `org-principles.instructions.md`
 
 ## Retrieving Current Versions and Resources
 
@@ -62,14 +51,13 @@ This applies whenever you would otherwise assume a version number, component, pr
 
 If web access or the relevant MCP server is unavailable, say so explicitly rather than guessing a version, component, or API.
 
-## Security
+## Rules in Other Files
 
-Follow `.github/instructions/nhs-security.instructions.md` (auto-applied to all files) for OWASP Top 10, secrets management, input validation, PII logging rules, and dependency pinning.
+These instruction files apply automatically to the paths shown. Read the file before you create or change a file of that type, also a new file. `org-standards` takes precedence over values in other files.
 
-## Organisational Standards
+- All files: `org-principles`, `delivery-mode`, `tool-availability`
+- Code, tests, infrastructure and build configuration: `tech-stack`, `nhs-security`, `org-standards` (also the runbook), `nhs-number` (also user stories)
+- Their own file types: `terraform-azure-nhs`, `nhsuk-frontend`, `nhs-api`, `testing`, `performance`
+- `discovery/` and the records in `docs/`: `discovery-docs`, `governance-records`, `plain-english`
 
-Follow `.github/instructions/org-standards.instructions.md` (auto-applied to all files) for organisational policies that apply across all services — deployment strategy, data durability, test coverage thresholds, secret scanning, coding standards, and security requirements. Standards defined in `.github/instructions/org-standards.instructions.md` take precedence over any values hardcoded in other files.
-
-## Infrastructure
-
-Follow `.github/instructions/terraform-azure-nhs.instructions.md` (auto-applied to `infra/` and `.tf` files) for Terraform, Azure UK South, Managed Identity, and Key Vault standards.
+Each file is `.github/instructions/<name>.instructions.md`.
