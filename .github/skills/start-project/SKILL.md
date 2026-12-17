@@ -46,7 +46,7 @@ If the user does not know an answer, use the default from the file. Write "Owner
    - **Owners**: the answers.
    - **Playbook**: a link to the playbook for the mode.
 1. Remove the files that check the kit itself. They test the kit, not the service, and the service's own CI comes from slice 0. Do this only in a repository made from the template. Run `gh repo view --json isTemplate,isFork`:
-   - If the command fails, for example because `gh` is not signed in, delete nothing. Ask the user to run `gh auth login`, then do this step again.
+   - If the command fails, delete nothing. Show the user the error and the fix that matches it, for example `gh auth login` or `gh repo set-default <owner>/<repo>`. Do this step again only after the fix, or leave the files if the user chooses.
    - If `isTemplate` or `isFork` is `true`, this is the kit or a fork of it. Delete nothing.
    - Only if both are `false`, remove the files that exist:
      - `.github/workflows/check-kit.yml`
