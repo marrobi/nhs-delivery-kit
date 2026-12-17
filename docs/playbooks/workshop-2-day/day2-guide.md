@@ -2,7 +2,7 @@
 
 ## Overview
 
-Day 2 focuses on **completing the alpha** — hardening, testing, documenting, and showing GDS readiness. The work is a **readiness loop**: run the foundation issues once, then the slice issues for each slice that you built. If you have time, build the next slice and run its loop too. Use the **Copilot Coding Agent** on GitHub. Create issues and assign Copilot to each listed role agent. Copilot creates the pull requests.
+Day 2 focuses on **completing the alpha** — hardening, testing, documenting, and showing GDS readiness. The work is a **readiness loop**: run the foundation issues once, then the slice issues for each slice that you built. If you have time, build the next slice and run its loop too. Use the **Copilot Coding Agent** on GitHub for the foundation issues: create issues and assign Copilot to each listed role agent. Copilot creates the pull requests. Slice issues follow the **Readiness pull requests** setting (see "Deliver the slice issues" in the `alpha-readiness-issues` skill).
 
 ```mermaid
 flowchart LR
@@ -59,7 +59,7 @@ After the foundation issues, run the loop for each slice that you merged. Start 
 
 1. Ask the **NHS Delivery Lead** to use `alpha-readiness-issues` in **slice mode** for slice N
 2. It reads the slice issue, its stories and the diff of its merged pull request, and writes issues scoped to that slice in `docs/alpha-readiness-issues/slice-N/`
-3. Review, confirm, and work through the issues in order. The agent assigns each issue to you before it starts work on it, or you assign Copilot. Close S12 last
+3. Review and confirm. Deliver the issues as the **Readiness pull requests** setting says (see "Deliver the slice issues" in the `alpha-readiness-issues` skill). The workshop default is `one-per-slice`: the NHS Delivery Lead coordinates the slice's issues on one branch, with a fresh subagent for each issue, and opens one pull request. For `one-per-issue`, assign Copilot to each issue (see "Working Through Issues"). Close S12 last
 
 | # | Issue | Role Agent + Skill | Alpha Evidence |
 |---|---|---|---|
@@ -76,9 +76,9 @@ After the foundation issues, run the loop for each slice that you merged. Start 
 | S11 | Runbook & Deployment Docs Update (conditional) | NHS Service Builder — `azure-nhs-deploy` | Operational guidance reflects the slice |
 | S12 | Slice Close-out | NHS Delivery Lead — `alpha-readiness-issues` | All slice issues closed, audit logs reviewed, documents and backlog match the code, show and tell done |
 
-Add S10 when the slice changes infrastructure, identity, networking or deployed dependencies, including external mocks. Add S11 when it changes deployment, configuration, dependencies, monitoring, recovery or support procedures. Complete triggered S10 and S11 before S07–S09. Do not apply the slice's Terraform until the security gate in the `azure-nhs-deploy` skill passes. Update the existing baseline and runbook only where affected; do not repeat the whole foundation phase.
+Add S10 when the slice changes infrastructure, identity, networking or deployed dependencies, including external mocks. Add S11 when it changes deployment, configuration, dependencies, monitoring, recovery or support procedures. Follow "Order of the slice issues" in the `alpha-readiness-issues` skill: triggered S10 and S11 are delivered first, before the Terraform apply. Do not apply the slice's Terraform until the security gate in the `azure-nhs-deploy` skill passes. Update the existing baseline and runbook only where affected; do not repeat the whole foundation phase.
 
-The slice's definition of done already covers unit tests, E2E tests with axe, CI and the engineering review. The loop looks for gaps. If an issue has nothing to add for the slice, close it with a short reason.
+The slice's definition of done already covers unit tests, E2E tests with axe, CI and the engineering review. The loop looks for gaps. If an issue has nothing to add for the slice, close it with a short reason. Owners can approve the hazard log, the DPIA and accepted risks offline after merge, so a pending approval does not stop S12 from closing.
 
 **If slice 1 is complete and there is time**, build the next slice with the Day 1 [Phase 6](day1-guide.md#phase-6--build-slices-35-hours) cycle, then run its loop.
 

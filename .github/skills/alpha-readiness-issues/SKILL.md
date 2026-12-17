@@ -1,6 +1,6 @@
 ---
 name: alpha-readiness-issues
-description: 'Use when a slice is built and you need to plan the hardening and assessment work as GitHub issues. Foundation mode (once): CI/CD hardening, the optional alerting and Azure SRE Agent issue, infrastructure security review and runbook. Slice mode (after each slice): tests, code quality, security and threat model, accessibility, performance, content, clinical safety, DPIA and GDS evidence for that slice, then a slice close-out issue. Tailors each issue to the actual tech stack, architecture and code, and gives the role agent and skill for each issue. Do not use to do the work in an issue: use the agent and skill that the issue names.'
+description: 'Use when a slice is built and you need to plan the hardening and assessment work as GitHub issues. Foundation mode (once): CI/CD hardening, the optional alerting and Azure SRE Agent issue, infrastructure security review and runbook. Slice mode (after each slice): tests, code quality, security and threat model, accessibility, performance, content, clinical safety, DPIA and GDS evidence for that slice, then a slice close-out issue, delivered in one pull request for the slice or one for each issue. Tailors each issue to the actual tech stack, architecture and code, and gives the role agent and skill for each issue. Do not use to do the work in an issue: use the agent and skill that the issue names.'
 ---
 
 # Alpha Readiness Issues
@@ -26,6 +26,7 @@ Read `.github/instructions/delivery-mode.instructions.md`.
 
 - **`workshop-2-day`**: on Day 2, run foundation mode, then slice mode for each slice built on Day 1. If the team builds another slice on Day 2, run slice mode again for it.
 - **`multi-week`**: run foundation mode in the first build sprint. Run slice mode in the sprint after each slice is merged, or in the same sprint if there is time. Propose a sprint for each issue, show the proposal and wait for confirmation. Record the sprint in the Sprint section of each issue file.
+- **Readiness pull requests**: `one-per-slice` or `one-per-issue`. See "Deliver the slice issues" below.
 
 ## Prerequisites
 
@@ -71,12 +72,38 @@ Scope each issue to slice N: its stories, its pages and endpoints, its external 
 | S11 | Runbook & Deployment Docs Update — only when the slice changes deployment, configuration, dependencies, monitoring, recovery or support procedures | NHS Service Builder | `azure-nhs-deploy` |
 | S12 | Slice Close-out — always the last issue for the slice. See "Slice close-out issue" below | NHS Delivery Lead | `alpha-readiness-issues`, `deferred-work-scan`, `stakeholder-pack` (show and tell) |
 
+### Order of the slice issues
+
+Create and deliver the slice issues in this order:
+
+1. S10 and S11, when triggered. S10 is part of the security gate in the `azure-nhs-deploy` skill: deliver triggered S10 and S11 first, so that the operator can apply the slice's Terraform. In `one-per-slice`, they share one pull request that closes both. In `one-per-issue`, each has its own pull request. The other issues start after it merges and the apply is done.
+1. S01–S06.
+1. S07–S09, after S10 and S11, so that the compliance evidence reflects their results.
+1. S12, last.
+
+### Deliver the slice issues
+
+Read **Readiness pull requests** in `.github/instructions/delivery-mode.instructions.md`:
+
+- **`one-per-issue`**: the role agent of each issue delivers it in its own pull request, in the order above. Assigning the Copilot coding agent to each issue on GitHub gives this value.
+- **`one-per-slice`**: one coordinating agent, the NHS Delivery Lead in VS Code or the Copilot CLI, delivers the slice issues on one branch, with one commit for each issue, in the order above. Triggered S10 and S11 still have their own pull request first. It opens one pull request for the other issues. The pull request closes each of them except S12, with one keyword for each issue (`Closes #a, closes #b, …`); GitHub closes only the issue that comes right after a keyword. After merge, the coordinator checks the last S12 criteria and closes S12.
+
+**Fresh eyes in `one-per-slice`.** The coordinator does no issue work itself. It keeps the order, starts the subagents and collects their results:
+
+1. For each issue, start a new subagent with the role agent and the skill that the issue names.
+1. Give the subagent only the issue file, the diff of the slice's merged build pull request and the current code. It does not see the conversations of the other subagents.
+1. The subagent does the work, commits its own changes and returns a short result: the commit, or "nothing to add" with the reason.
+1. After the last issue, follow "Review locally before you push" in `.github/copilot-instructions.md`. Its read-only review subagent on the whole branch is the final independent check.
+
+If subagents are not available, use a new session for each issue, on the same branch and in the same order.
+
 ### Slice close-out issue
 
 S12 closes the slice. It depends on all other issues for the slice. Its acceptance criteria are:
 
-- [ ] Each S-issue for the slice is closed, with a link to its pull request or a short reason for "nothing to add".
+- [ ] Each S-issue for the slice is closed, with a link to its pull request or a short reason for "nothing to add". In `one-per-slice`, before merge, each issue has its commit on the branch or its "nothing to add" reason in the pull request, and is in the pull request's closing list.
 - [ ] Each Critical and High finding from the slice is fixed. Each other finding has its own GitHub issue with an owner.
+- [ ] Each owner approval that the slice needs (the hazard log, the DPIA, the threat model or an ADR) is recorded as "Record an approval" in `.github/instructions/governance-records.instructions.md` says, or is listed in S12 as pending with its owner. Owners can approve offline after merge, so a pending approval does not stop S12 from closing. Never record an approval that the owner did not give.
 - [ ] The `deferred-work-scan` skill has run on the slice's changes. Each shortcut that the team confirms is in the RAID log with an owner and a trigger to revisit it. Each gap in clinical safety, security, data protection or accessibility is an open finding in its owner record, not deferred work.
 - [ ] The audit log review in step 7 of the `azure-nhs-deploy` skill is done for the slice's deployment.
 - [ ] The high-level design, the threat model and the traceability table match the code. Each new decision has a `Draft` ADR or a named person has accepted it.
@@ -84,7 +111,7 @@ S12 closes the slice. It depends on all other issues for the slice. Its acceptan
 - [ ] The show and tell for the slice is done, or planned with a date.
 - [ ] The slice's build issue is closed.
 
-**Check the conditional issues for every slice.** Record whether S10 and S11 are needed and why in the proposed issue summary. Review only the changed infrastructure and its affected connections; update the existing runbook, including what is mocked. Do not rerun or recreate the whole foundation baseline. Complete S10 and S11, when triggered, before S07–S09 so the compliance evidence reflects their results. Include any required post-merge operator steps and verification in their acceptance criteria.
+**Check the conditional issues for every slice.** Record whether S10 and S11 are needed and why in the proposed issue summary. Review only the changed infrastructure and its affected connections; update the existing runbook, including what is mocked. Do not rerun or recreate the whole foundation baseline. Include any required post-merge operator steps and verification in their acceptance criteria.
 
 **Update, do not rewrite.** S07, S08 and S09 update the existing documents (`docs/clinical-safety/hazard-log.md`, `docs/dpia/dpia.md`, `docs/gds-assessment.md`). The first slice creates them. Later slices add to them. Each external mock service in the slice needs a hazard log entry and a DPIA note.
 
@@ -121,15 +148,24 @@ Save each issue to its mode folder, for example `docs/alpha-readiness-issues/fou
 [multi-week mode only: the proposed sprint]
 ```
 
+The S12 file also has an Approvals section:
+
+```markdown
+### Approvals
+| Record | Entry | Owner | Status |
+|---|---|---|---|
+| [hazard log, DPIA, threat model or ADR] | [identifier] | [role] | Recorded (see governance records) / Pending |
+```
+
 ### Step 3 — Present Summary and Create on GitHub
 
 Present the issue titles and role agent/skill assignments. In `multi-week` mode, also present the proposed sprint for each issue. **Wait for user confirmation** before creating on GitHub.
 
-Use `gh issue create --title "..." --body-file <file> --label "..."` for each issue. Follow the table order, except schedule triggered S10 and S11 before S07–S09, and S12 last. Prefix slice issue titles with the slice, for example `Slice 1 — S03 Security Review`. Do **not** use `--assignee` — the user will assign Copilot with the listed role agent on GitHub.
+Use `gh issue create --title "..." --body-file <file> --label "..."` for each issue. Create the foundation issues in the table order, and the slice issues in "Order of the slice issues". Prefix slice issue titles with the slice, for example `Slice 1 — S03 Security Review`. Do **not** use `--assignee` — the user will assign Copilot with the listed role agent on GitHub.
 
 Add a link to each new slice issue in the slice's build issue, so the slice issue shows its readiness work. Add the list of the other slice issues to S12, so that it shows what must close first.
 
-**Assign before work starts.** The agent assigns the issue before it starts work (see "Assign the issue before work starts" in `.github/copilot-instructions.md`). To give an issue to the Copilot coding agent instead, the user assigns Copilot with the listed role agent on GitHub. Work on one issue at a time for each assignee.
+**Assign before work starts.** The agent assigns the issue before it starts work (see "Assign the issue before work starts" in `.github/copilot-instructions.md`). To give an issue to the Copilot coding agent instead, the user assigns Copilot with the listed role agent on GitHub. In `one-per-issue`, work on one issue at a time for each assignee. In `one-per-slice`, the coordinator assigns all the slice issues before it starts, and works on one slice branch at a time.
 
 ### Issue F02 — Alerting & Azure SRE Agent (optional)
 
