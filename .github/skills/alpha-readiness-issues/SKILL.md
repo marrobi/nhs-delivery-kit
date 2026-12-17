@@ -53,6 +53,8 @@ The CI pipeline and the deploy pipeline already exist from slice 0. F01 hardens 
 - **Pull request (Copilot coding agent)**: the `environment:` and approval settings in the workflows, the Terraform for deployment slots or a staged rollout, and the branch protection recommendation.
 - **Operator steps after merge (VS Code, with the operator's own `az login` and repository admin rights)**: apply the Terraform plan after the security gate in the `azure-nhs-deploy` skill passes, set the GitHub environment protection rules and required reviewers, and set branch protection on `main`. The Copilot coding agent cannot apply Terraform, reach Azure or change repository settings.
 
+The pull request for F01 or F02 links the issue with `Part of #N`, not `Closes`, as "Name the issue in each pull request" in `.github/copilot-instructions.md` says. Close the issue after the operator steps are done.
+
 ## Slice Issues (after each slice)
 
 Scope each issue to slice N: its stories, its pages and endpoints, its external dependencies, and its commit range (from the merged pull request). Do not review or rewrite the rest of the service, except where slice N changed it.
@@ -76,7 +78,7 @@ Scope each issue to slice N: its stories, its pages and endpoints, its external 
 
 Create and deliver the slice issues in this order:
 
-1. S10 and S11, when triggered. S10 is part of the security gate in the `azure-nhs-deploy` skill: deliver triggered S10 and S11 first, so that the operator can apply the slice's Terraform when it changes. In `one-per-slice`, they share one pull request that closes both. In `one-per-issue`, each has its own pull request. The other issues start after all triggered S10/S11 pull requests merge and, if the slice changes Terraform, the apply is done.
+1. S10 and S11, when triggered. S10 is part of the security gate in the `azure-nhs-deploy` skill: deliver triggered S10 and S11 first, so that the operator can apply the slice's Terraform when it changes. In `one-per-slice`, they share one pull request. It uses `Part of #N` for an issue that still has operator steps after merge, and you close that issue after the apply and the verification. In `one-per-issue`, each has its own pull request. The other issues start after all triggered S10/S11 pull requests merge and, if the slice changes Terraform, the apply is done.
 1. S01–S06.
 1. S07–S09, after S10 and S11, so that the compliance evidence reflects their results.
 1. S12, last.
@@ -86,7 +88,7 @@ Create and deliver the slice issues in this order:
 Read **Readiness pull requests** in `.github/instructions/delivery-mode.instructions.md`:
 
 - **`one-per-issue`**: the role agent of each issue delivers it in its own pull request, in the order above. Assigning the Copilot coding agent to each issue on GitHub gives this value.
-- **`one-per-slice`**: one coordinating agent, the NHS Delivery Lead in VS Code or the Copilot CLI, delivers the slice issues on one branch, with one commit for each issue, in the order above. Triggered S10 and S11 still have their own pull request first. It opens one pull request for the other issues. The pull request closes each of them except S12, with one keyword for each issue (`Closes #a, closes #b, …`); GitHub closes only the issue that comes right after a keyword. After merge, the coordinator checks the last S12 criteria and closes S12.
+- **`one-per-slice`**: one coordinating agent, the NHS Delivery Lead in VS Code or the Copilot CLI, delivers the slice issues on one branch, with one commit for each issue, in the order above. Triggered S10 and S11 still have their own pull request first. It opens one pull request for the other issues. The pull request closes each of them except S12, with one `Closes` line for each issue and a `Part of #N` line for S12, as "Name the issue in each pull request" in `.github/copilot-instructions.md` says. After merge, the coordinator checks the last S12 criteria and closes S12.
 
 **Fresh eyes in `one-per-slice`.** The coordinator does no issue work itself. It keeps the order, starts the subagents and collects their results:
 

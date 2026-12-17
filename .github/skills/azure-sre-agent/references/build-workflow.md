@@ -71,7 +71,7 @@ If a check cannot run offline (for example `terraform test` needs credentials), 
 
 ### Step 8 — Hand off
 
-In the PR description list, for the operator:
+Link the issue with `Part of #N`, not `Closes`, because the operator steps below are still to do (see "F01 has two parts" in the `alpha-readiness-issues` skill). In the PR description list, for the operator:
 1. Review and apply the Terraform plan for the alpha environment
 2. Run the private-telemetry proof (if VNet-injected) and record the result — **stop if it fails**
 3. Run the apply and verify scripts
