@@ -24,7 +24,7 @@ The check needs Python 3.12. The requirements file pins `ruff` and `shellcheck` 
 - the frontmatter of each skill, agent and instruction file, and that each skill folder name matches its `name`
 - each relative link and anchor in the Markdown files
 - each `.github/` and `evals/` path, and each skill that a file names
-- that each identifier in prose has a label (in brackets, or after a colon or a dash), as "Name each item with a label" in `.github/copilot-instructions.md` says. An identifier that is the only text of a link also needs a label. Tables, code and the headings that define an item are not checked
+- that each identifier in prose has a label (in brackets, or after a colon or a dash), as "Name each item with a label" in `.github/copilot-instructions.md` says. An identifier that is the only text of a link also needs a label. Tables, code, the headings that define an item and the identifiers that the file itself defines are not checked
 - the structure of each eval fixture in `evals/`
 - the scripts in `scripts/` and `.devcontainer/`, with `ruff` and `shellcheck`
 

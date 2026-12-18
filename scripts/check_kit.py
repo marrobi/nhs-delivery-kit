@@ -29,6 +29,8 @@ INLINE_CODE = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
 # An indented code block starts after a blank line that does not follow a list item.
 INDENTED_CODE = re.compile(r"^(?: {4}|\t)\s*\S")
 LIST_CONTEXT = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s|^(?: {2,}|\t)")
+QUOTE = re.compile(r"^\s*(?:>\s?)+")
+TABLE_DELIMITER = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 PATH_REF = re.compile(r"`((?:\.github|evals)/[A-Za-z0-9_./-]*[A-Za-z0-9_])`")
@@ -158,7 +160,7 @@ def prose_lines(text: str) -> list[str]:
     previous = ""
     last_text = ""
     for line in text.splitlines():
-        match = FENCE.match(line)
+        match = FENCE.match(QUOTE.sub("", line))
         marker = match.group(1) if match else ""
         if marker and not fence:
             fence = marker
@@ -271,19 +273,54 @@ def _link_text(match: re.Match[str]) -> str:
     return IDENTIFIER.sub("item", text)
 
 
+def _table_lines(lines: list[str]) -> set[int]:
+    """Return the indexes of table lines, also of tables with no outer pipes."""
+    table: set[int] = set()
+    for index, line in enumerate(lines):
+        if not TABLE_DELIMITER.match(QUOTE.sub("", line)) or index == 0:
+            continue
+        table.update({index - 1, index})
+        for after in range(index + 1, len(lines)):
+            if "|" not in lines[after]:
+                break
+            table.add(after)
+    return table
+
+
+def _owned_identifiers(path: Path, lines: list[str], table: set[int]) -> set[str]:
+    """Return the identifiers that this file defines: it is their owner file."""
+    owned: set[str] = set()
+    adr = re.match(r"(\d{3})-", path.name)
+    if adr and path.parent.name == "adr":
+        owned.add(f"ADR-{adr.group(1)}")
+    for index, line in enumerate(lines):
+        stripped = QUOTE.sub("", line).strip()
+        heading = HEADING.match(stripped)
+        if heading and (match := IDENTIFIER.match(heading.group(1))):
+            owned.add(match.group(1))
+        if index in table and (match := IDENTIFIER.match(stripped.lstrip("| "))):
+            owned.add(match.group(1))
+    return owned
+
+
 def check_identifiers(errors: list[str]) -> None:
     """Find identifiers in prose that have no label.
 
     An identifier in a link also needs a label, unless the link text says what the item is.
-    Tables, code blocks, inline code, link definitions and the headings that define an item
-    are not checked.
+    Tables, code blocks, inline code, link definitions, the headings that define an item and
+    the identifiers that the file itself defines are not checked.
     """
     for path in markdown_files():
-        for number, line in enumerate(
-            prose_lines(path.read_text(encoding="utf-8")), start=1
-        ):
-            stripped = line.strip().lstrip("> ")
-            if stripped.startswith("|") or LINK_DEFINITION.match(stripped):
+        lines = prose_lines(path.read_text(encoding="utf-8"))
+        table = _table_lines(lines)
+        owned = _owned_identifiers(path, lines, table)
+        for number, line in enumerate(lines, start=1):
+            stripped = QUOTE.sub("", line).strip()
+            if (
+                number - 1 in table
+                or stripped.startswith("|")
+                or LINK_DEFINITION.match(stripped)
+            ):
                 continue
             heading = HEADING.match(stripped)
             if heading and IDENTIFIER.match(heading.group(1)):
@@ -291,7 +328,7 @@ def check_identifiers(errors: list[str]) -> None:
             plain = EMPHASIS.sub("", INLINE_CODE.sub("code", line))
             text = MARKDOWN_LINK.sub(_link_text, plain)
             for match in IDENTIFIER.finditer(text):
-                if LABEL.match(text, match.end()):
+                if match.group(1) in owned or LABEL.match(text, match.end()):
                     continue
                 errors.append(
                     f"{rel(path)}:{number}: {match.group(1)} has no label. "
