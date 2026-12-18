@@ -1,6 +1,6 @@
 # Slice 0 — NHS Service Builder steps
 
-The [NHS Service Builder](../nhs-service-builder.agent.md) follows these steps for slice 0. Slice 0a and slice 0b each have one pull request.
+The [NHS Service Builder](../nhs-service-builder.agent.md) follows these steps for slice 0. Slice 0a and slice 0b each have one pull request. Before you start, update `docs/delivery-state.md` to the checkpoint "Building" for slice 0 (see "Update the state record" in the `next` skill).
 
 ## Slice 0a — Scaffold and CI (one pull request)
 

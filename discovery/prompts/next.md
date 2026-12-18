@@ -25,7 +25,8 @@ Ask me for these inputs if I did not give them:
 
 - Propose one action. Do not give a list of options or a plan.
 - Use only facts from the inputs. Never say that a gate is passed if no input shows it.
-- Only one slice build issue is open at a time. A build issue has the title `Slice N — [title]`. A readiness issue has the title `Slice N — S..`. A second build issue can be open only for a slice that the backlog marks as parallel, when a named person chose to start it.
+- Only one slice build issue is open at a time. A build issue has the title `Slice N — [title]`. A readiness issue has the title `Slice N — S..`. There are two exceptions. At the start, the slice 0 and slice 1 issues are both open, but work on slice 1 starts only when slice 0 is closed. A slice that the backlog marks as parallel can also be open, when a named person chose to start it.
+- In scope: the current slice, the readiness issues of the slices in readiness, and the foundation issues. Before the Build phase, the next playbook step is in scope.
 - If a person must decide first, the next action is that decision.
 - Never use real patient data.
 
@@ -34,7 +35,7 @@ Ask me for these inputs if I did not give them:
 1. Read the state record: the phase, the current slice, the checkpoint, the next step and its owner.
 1. Compare it with the backlog and the issues. If they do not agree, report each difference. The next action is then to correct the record.
 1. Find the first open gate for the current slice, in this order:
-   1. More than one slice build issue is open without a recorded parallel choice.
+   1. More than one slice build issue is open, and no exception in the rules applies.
    1. A story in the slice is `Not ready` because of an open question.
    1. A pull request waits for CI, a review or a person to merge it.
    1. The story gate is not passed: a story in the slice is not done, or not moved or split.
