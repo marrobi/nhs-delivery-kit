@@ -43,6 +43,7 @@ IDENTIFIER = re.compile(
 LABEL = re.compile(r"\s*\(\s*[^)\s]|:\s+\S|\s+[—–-]\s+\S")
 MARKDOWN_LINK = re.compile(r"\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])")
 EMPHASIS = re.compile(r"\*+|(?<!\w)_+|_+(?!\w)")
+LINK_DEFINITION = re.compile(r"\[[^\]]+\]:\s")
 
 # Files that the kit's skills generate in a service repository. They do not exist in the kit.
 GENERATED_PATH_PREFIXES = (
@@ -238,29 +239,36 @@ def check_references(skill_names: set[str], errors: list[str]) -> None:
 
 
 def _link_text(match: re.Match[str]) -> str:
-    """Keep a link whose text is only identifiers, so that each one still needs a label."""
+    """Keep the visible text of a link.
+
+    A link whose text is only identifiers keeps them, so that each one still needs a label.
+    In a descriptive link, the identifiers are part of the label and are not checked.
+    """
     text = match.group(0)[1 : match.group(0).index("]")]
     rest = re.sub(r"\b(?:and|or)\b", "", IDENTIFIER.sub("", text))
-    return text if IDENTIFIER.search(text) and not re.search(r"\w", rest) else ""
+    if IDENTIFIER.search(text) and not re.search(r"\w", rest):
+        return text
+    return IDENTIFIER.sub("item", text)
 
 
 def check_identifiers(errors: list[str]) -> None:
     """Find identifiers in prose that have no label.
 
     An identifier in a link also needs a label, unless the link text says what the item is.
-    Tables, code blocks, inline code and the headings that define an item are not checked.
+    Tables, code blocks, inline code, link definitions and the headings that define an item
+    are not checked.
     """
     for path in markdown_files():
         for number, line in enumerate(
             prose_lines(path.read_text(encoding="utf-8")), start=1
         ):
             stripped = line.strip().lstrip("> ")
-            if stripped.startswith("|"):
+            if stripped.startswith("|") or LINK_DEFINITION.match(stripped):
                 continue
             heading = HEADING.match(stripped)
             if heading and IDENTIFIER.match(heading.group(1)):
                 continue
-            plain = EMPHASIS.sub("", INLINE_CODE.sub("", line))
+            plain = EMPHASIS.sub("", INLINE_CODE.sub("code", line))
             text = MARKDOWN_LINK.sub(_link_text, plain)
             for match in IDENTIFIER.finditer(text):
                 if LABEL.match(text, match.end()):
