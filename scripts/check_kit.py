@@ -36,12 +36,13 @@ PLACEHOLDER = re.compile(r"NNN|YYYY|<|>|\*|\{|\}")
 IDENTIFIER = re.compile(
     r"(?<![\w/#&-])"
     r"((?:Q|DEC|HAZ|R|A|I|D|ADR|TH|UC|IF|RA|AR|FR|NFR|ACT)-\d{2,4}"
-    r"|(?i:story)[- ]\d{3}|#\d{1,5})"
-    r"(?![\w-])(?!\.\w)(?!;)"
+    r"|(?i:story)[- ]\d{3}|#\d{1,5}(?![\d;]))"
+    r"(?![\w-])(?!\.\w)"
 )
 # A label in brackets, or after a colon or a dash, follows the identifier.
-LABEL = re.compile(r"\s*\(|:\s|\s+[—–-]\s")
+LABEL = re.compile(r"\s*\(\s*[^)\s]|:\s+\S|\s+[—–-]\s+\S")
 MARKDOWN_LINK = re.compile(r"\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])")
+EMPHASIS = re.compile(r"\*+|(?<!\w)_+|_+(?!\w)")
 
 # Files that the kit's skills generate in a service repository. They do not exist in the kit.
 GENERATED_PATH_PREFIXES = (
@@ -237,9 +238,10 @@ def check_references(skill_names: set[str], errors: list[str]) -> None:
 
 
 def _link_text(match: re.Match[str]) -> str:
-    """Keep a link whose text is only an identifier, so that it still needs a label."""
+    """Keep a link whose text is only identifiers, so that each one still needs a label."""
     text = match.group(0)[1 : match.group(0).index("]")]
-    return text if IDENTIFIER.fullmatch(text.strip()) else ""
+    rest = re.sub(r"\b(?:and|or)\b", "", IDENTIFIER.sub("", text))
+    return text if IDENTIFIER.search(text) and not re.search(r"\w", rest) else ""
 
 
 def check_identifiers(errors: list[str]) -> None:
@@ -258,7 +260,8 @@ def check_identifiers(errors: list[str]) -> None:
             heading = HEADING.match(stripped)
             if heading and IDENTIFIER.match(heading.group(1)):
                 continue
-            text = MARKDOWN_LINK.sub(_link_text, INLINE_CODE.sub("", line))
+            plain = EMPHASIS.sub("", INLINE_CODE.sub("", line))
+            text = MARKDOWN_LINK.sub(_link_text, plain)
             for match in IDENTIFIER.finditer(text):
                 if LABEL.match(text, match.end()):
                     continue
