@@ -84,7 +84,7 @@ Ask me for these inputs if I did not give them:
 
 | ID | Item | Next step |
 |---|---|---|
-| Q-NNN | [Empty "Applied in", a story still "Not ready", a story or ADR that names the question, does not follow it yet and is not in an apply reference table, or a governance entry still "Pending: run [skill]"] | Apply Q-NNN with the `decision` skill in apply mode. For a "Pending" row, run the named skill on the pull request's branch, then finish the apply |
+| Q-NNN | [No open or merged pull request in "Applied in", a story still "Not ready", a story or ADR that names the question, does not follow it yet and is not in an apply reference table, or a governance entry still "Pending: run [skill]"] | Apply Q-NNN with the `decision` skill in apply mode. For a "Pending" row, run the named skill on the pull request's branch, then finish the apply |
 
 [If there are none, write "None".]
 
