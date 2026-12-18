@@ -25,8 +25,8 @@ SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SKIPPED_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
-INLINE_CODE = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
-INLINE_CODE_SPAN = re.compile(INLINE_CODE.pattern, re.DOTALL)
+INLINE_CODE = re.compile(r"(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)")
+CODE_OR_COMMENT = re.compile(r"<!--(?:.*?-->|.*)|" + INLINE_CODE.pattern, re.DOTALL)
 # An indented code block starts after a blank line that does not follow a list item.
 INDENTED_CODE = re.compile(r"^(?: {4}|\t)\s*\S")
 LIST_CONTEXT = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s|^(?: {2,}|\t)")
@@ -55,7 +55,10 @@ MARKDOWN_LINK = re.compile(
 )
 # An identifier in link text that descriptive words follow, as in "[ADR-001 dependency strategy]".
 DESCRIBED_IDENTIFIER = re.compile(
-    IDENTIFIER.pattern + r"(?=\s+(?!(?:and|or)\b)[A-Za-z])"
+    IDENTIFIER.pattern
+    + r"(?=\s+(?!(?:and|or)\b)(?!"
+    + IDENTIFIER.pattern
+    + r")[A-Za-z])"
 )
 EMPHASIS = re.compile(r"\*+|(?<!\w)_+|_+(?!\w)")
 HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
@@ -164,13 +167,22 @@ def markdown_files() -> list[Path]:
 
 
 def prose_lines(text: str) -> list[str]:
-    """Return the lines of a Markdown file, with fenced and indented code blanked out."""
+    """Return the lines of a Markdown file, with fenced and indented code blanked out.
+
+    A fence in a blockquote ends when the blockquote ends, also with no closing fence.
+    """
     lines: list[str] = []
     fence = ""
+    fence_depth = 0
     indented = False
     previous = ""
     last_text = ""
     for line in text.splitlines():
+        quote = QUOTE.match(line)
+        depth = quote.group(0).count(">") if quote else 0
+        if fence and depth < fence_depth:
+            fence = ""
+            previous = ""
         inner = QUOTE.sub("", line)
         match = FENCE.match(inner)
         marker = match.group(1) if match else ""
@@ -182,20 +194,23 @@ def prose_lines(text: str) -> list[str]:
             and not inner[match.end() :].strip()
         )
         if marker and not fence:
-            fence = marker
+            # The fence line keeps the list context, for a fence in a list item.
+            fence, fence_depth, last_text = marker, depth, line
         elif closing:
             fence = ""
+            previous = ""
+        elif fence:
+            lines.append("")
+            continue
         else:
-            code = (
-                not fence
-                and INDENTED_CODE.match(line)
-                and (indented or (previous == "" and not LIST_CONTEXT.match(last_text)))
+            code = INDENTED_CODE.match(line) and (
+                indented or (previous == "" and not LIST_CONTEXT.match(last_text))
             )
             indented = bool(code) or (indented and not line.strip())
-            if line.strip():
-                last_text = line if not code else last_text
+            if line.strip() and not code:
+                last_text = line
             previous = line.strip()
-            lines.append("" if fence or code else line)
+            lines.append("" if code else line)
             continue
         lines.append("")
     return lines
@@ -338,22 +353,31 @@ def _paragraphs(lines: list[str], table: set[int]) -> list[tuple[int, int]]:
 
 
 def _mask_code_spans(lines: list[str], table: set[int]) -> list[str]:
-    """Replace inline code with "code", also a span that goes across lines.
+    """Replace inline code and HTML comments, also ones that go across lines.
 
-    A span stays in one paragraph, list item or heading, so each of them is masked as one
-    block. The line count does not change.
+    A code span stays in one paragraph, list item or heading, so each of them is masked
+    as one block. Comments and code spans are found together from left to right, so a
+    backtick in a comment and a comment marker in code do nothing. A comment that is not
+    closed in its block keeps its opening marker, and is masked later across blocks. The
+    line count does not change.
     """
+
+    def mask(match: re.Match[str]) -> str:
+        text = match.group(0)
+        if text.startswith("<!--") and not text.endswith("-->"):
+            return "<!--" + "\n" * text.count("\n")
+        return ("code" if text.startswith("`") else " ") + "\n" * text.count("\n")
+
     masked = [
-        INLINE_CODE.sub("code", line) if index in table else line
+        CODE_OR_COMMENT.sub(mask, line) if index in table else line
         for index, line in enumerate(lines)
     ]
     for start, end in _paragraphs(lines, table):
-        block = INLINE_CODE_SPAN.sub(
-            lambda m: "code" + "\n" * m.group(0).count("\n"),
-            "\n".join(lines[start:end]),
-        )
+        block = CODE_OR_COMMENT.sub(mask, "\n".join(lines[start:end]))
         masked[start:end] = block.split("\n")
-    return masked
+    return HTML_COMMENT.sub(
+        lambda m: " " + "\n" * m.group(0).count("\n"), "\n".join(masked)
+    ).split("\n")
 
 
 def check_identifiers(errors: list[str]) -> None:
@@ -365,13 +389,10 @@ def check_identifiers(errors: list[str]) -> None:
     """
     for path in markdown_files():
         lines = prose_lines(path.read_text(encoding="utf-8"))
-        table = _table_lines(lines)
-        owned = _owned_identifiers(path, lines, table)
-        code_free = HTML_COMMENT.sub(
-            lambda m: " " + "\n" * m.group(0).count("\n"),
-            "\n".join(_mask_code_spans(lines, table)),
-        ).split("\n")
-        for number, line in enumerate(lines, start=1):
+        code_free = _mask_code_spans(lines, _table_lines(lines))
+        table = _table_lines(code_free)
+        owned = _owned_identifiers(path, code_free, table)
+        for number, line in enumerate(code_free, start=1):
             stripped = QUOTE.sub("", line).strip()
             if (
                 number - 1 in table
@@ -382,7 +403,7 @@ def check_identifiers(errors: list[str]) -> None:
             heading = HEADING.match(stripped)
             if heading and IDENTIFIER.match(heading.group(1)):
                 continue
-            plain = EMPHASIS.sub("", code_free[number - 1])
+            plain = EMPHASIS.sub("", line)
             text = MARKDOWN_LINK.sub(_link_text, plain)
             for match in IDENTIFIER.finditer(text):
                 if match.group(1) in owned or LABEL.match(text, match.end()):
