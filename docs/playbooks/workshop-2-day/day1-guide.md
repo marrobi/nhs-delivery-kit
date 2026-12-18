@@ -131,7 +131,7 @@ Turn the flat list of stories into an ordered list of slices. This phase uses th
 
 **Skill**: `nhs-product-backlog`.
 
-> Recommend slices from the user stories in `user_stories/`, with their dependencies. Save the backlog to `user_stories/backlog.md`, then create one GitHub issue for each slice.
+> Recommend slices from the user stories in `user_stories/`, with their dependencies. Save the slice plan to `user_stories/backlog.md`, then create the GitHub issues for slice 0 and slice 1.
 
 A **slice** is a set of stories that you build, review and show together. You choose the type of each slice:
 
@@ -140,7 +140,7 @@ A **slice** is a set of stories that you build, review and show together. You ch
 
 In a 2-day workshop, aim to build 1 slice after slice 0. A thin slice tests the riskiest assumption sooner.
 
-**What this creates**: `user_stories/backlog.md` with the slices, their order and their dependencies, and one GitHub issue for each slice. The agent checks `gh auth status` first.
+**What this creates**: `user_stories/backlog.md` with the slice plan: the slices, their goals, their order and their dependencies. It also creates the GitHub issues for slice 0 and slice 1 only. A later slice gets its issue when the slice before it passes the story gate, so that the issue includes what the team learned. The agent checks `gh auth status` first.
 
 The agent will:
 
@@ -148,7 +148,7 @@ The agent will:
 2. **Recommend slices** — each with the assumption it tests, its stories, the slices it depends on, its external dependencies (real, sandbox or mock), and whether it can run in parallel with another slice
 3. **Order the slices** — your steer and the riskiest assumption first, then the dependencies
 4. **Save the backlog** to `user_stories/backlog.md`, with a dependency diagram. Slice 0 is the walking skeleton: scaffold, CI and deployment
-5. **Create one GitHub issue for each slice** after you confirm the list. The issue links to the story files. The stories stay in Markdown
+5. **Create the GitHub issues for slice 0 and slice 1** after you confirm them. The issue links to the story files. The stories stay in Markdown
 
 ### Review the Slices (10 minutes)
 
@@ -308,7 +308,7 @@ For each slice:
 
 9. **Complete the slice, or move its stories** — follow "Complete a Slice or Move Its Stories" (Step 6b of the `nhs-product-backlog` skill) with the **NHS Product Owner**. Do not mark the slice complete because time ran out.
 
-10. **Repeat** — move to the next slice in the backlog, only when this slice is complete.
+10. **Repeat** — move to the next slice in the backlog, only when this slice is complete. Its readiness story gate passes first, then the NHS Product Owner creates the next slice's issue (Step 7 of the `nhs-product-backlog` skill). Slice 1 already has its issue from Phase 3.
 
 ### Parallel Work
 

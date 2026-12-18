@@ -1,6 +1,6 @@
 ---
 name: nhs-product-backlog
-description: 'Use when decomposing agreed NHS user journeys into user stories, checking end-to-end coverage, and prioritising a journey-aligned backlog.'
+description: 'Use when decomposing agreed NHS user journeys into user stories, checking end-to-end coverage, planning journey-aligned slices, and creating the GitHub issue for the next slice only (just in time). Triggers: backlog, slices, plan the next slice.'
 ---
 
 # NHS Product Backlog
@@ -135,6 +135,8 @@ Example: the journey "Book an appointment" has 5 steps: sign in, find a slot, ch
 
 Present the proposed slices, their types and their order in the chat. **Wait for the user to approve or reorder them.** Then add the **Slice** field to each story file, and save `user_stories/backlog.md` with the structure in [templates/backlog-template.md](./templates/backlog-template.md).
 
+`user_stories/backlog.md` is the slice plan: the one place for the roadmap. For each slice, it gives the title, the goal, the assumption that it tests and the candidate stories. A later slice is a plan, not a commitment: its stories can change when the team learns from the slices before it.
+
 ### Step 6b — Complete a Slice or Move Its Stories
 
 This step is the single source for when a slice is complete. Playbooks and agents link here.
@@ -148,30 +150,44 @@ When the team stops work on a slice before each story is done:
 1. List each story in the slice with its state: done, partly done or not started.
 1. For each story that is not done, ask the user which later slice gets it. Recommend one. **Wait for the user to choose.**
 1. Move the story: change its **Slice** field, move its line in `user_stories/backlog.md`, and add a row to the "Moved stories" table.
-1. Update both GitHub issues: remove the story from the old slice issue and add it to the new slice issue, with a comment that gives the reason.
+1. Update the GitHub issues that exist: remove the story from the old slice issue, with a comment that gives the reason. If the later slice has an issue, add the story to it. If it has no issue yet, change only `user_stories/backlog.md`: the story goes into the issue when Step 7 creates it. Do not create an issue for a slice that is not next.
 1. If a story is partly done, split it. Keep the done part in the current slice and move the rest as a new story.
 1. Mark the slice `Complete` only after each story that remains in it is done.
 
-### Step 7 — Create One GitHub Issue for Each Slice
+### Step 7 — Create the Issue for the Next Slice Only
 
-Do this step after the user approves `user_stories/backlog.md`, in both delivery modes. The journeys and the stories stay in their Markdown files. The issue links to them. It does not copy them.
+Create a slice's GitHub issue just in time, not for every slice at the start. A later slice often changes when the team learns from the slices before it.
+
+**When:**
+
+- **At the start**, after the user approves `user_stories/backlog.md`: create the issues for slice 0 and slice 1 only.
+- **For each later slice**: create its issue only when the slice before it has passed the "Story gate" in the `alpha-readiness-issues` skill: each of its stories is done, or moved or split with Step 6b. The next slice is the first slice in backlog order that has no issue. A slice that `user_stories/backlog.md` marks as parallel gets its issue only when the user chooses to start it, and each slice that it depends on has passed the story gate.
+- If the backlog has no slice after the current one, create no issue. Tell the user that the slice plan is done.
+
+**Refine the next slice first** (not for slice 0 and slice 1 at the start):
+
+1. Read what changed since the plan: the "Moved stories" table and the stories moved or split into this slice, new stories and new work, the questions with a direction in `discovery/open-questions.md`, and the new or changed entries in `docs/clinical-safety/hazard-log.md`.
+1. Propose the slice contents in the chat: the goal, the assumption that it tests, the stories with their status, and what changed from the plan and why. A story that an open question blocks stays `Not ready`.
+1. **Wait for the user to confirm the contents.** Then update the slice in `user_stories/backlog.md`.
+
+**Create the issue:**
 
 1. Check that `gh` is available and signed in with `gh auth status`. If it is not, stop. Tell the user that `gh` is not available or not signed in. Do not continue.
-1. Make a list of the issues, in backlog order:
+1. Prepare the issue. The journeys and the stories stay in their Markdown files. The issue links to them. It does not copy them.
    - **Title**: `Slice N — [title]`
    - **Body**: use [templates/slice-issue-template.md](./templates/slice-issue-template.md)
    - **Labels**: `slice-N`, and one label for the journey (for example `journey-book-appointment`)
 1. Check for open and closed issues with the same title. Use `gh issue list --state all --search "Slice N in:title"`. Do not create a duplicate. Show the existing issue number instead.
-1. Show the list to the user. Mark each issue as "new" or "exists". **Wait for confirmation.**
-1. Create each new issue in backlog order with `gh issue create --title "..." --body-file <file> --label "..."`. Create a label first with `gh label create` if it does not exist. Do **not** use `--assignee`.
-1. Record the issue number of each slice in `user_stories/backlog.md`.
+1. Show the issue to the user, marked "new" or "exists". **Wait for confirmation.**
+1. Create the new issue with `gh issue create --title "..." --body-file <file> --label "..."`. Create a label first with `gh label create` if it does not exist. Do **not** use `--assignee`.
+1. Record the issue number of the slice in `user_stories/backlog.md`.
 
-Update the issue when a story changes status. If a story is **Not ready**, write the blocking `Q-NNN` and its label in the issue.
+Update an issue when a story in it changes status. If a story is **Not ready**, write the blocking `Q-NNN` and its label in the issue. For a slice with no issue, the backlog is the only record.
 
 ### Handoff
 
-Once the user confirms the stories, the slices and the issues, tell them:
-> User stories are in `user_stories/`, the slices are in `user_stories/backlog.md`, and each slice has a GitHub issue. Switch to the **NHS Architect** agent for the second pass: it writes the ADRs that the stories need (including each decision in "Decisions without an ADR"), checks the slice order, and completes the build context in each story. Then switch to the **NHS Service Builder** agent to build slice 0, then each slice in order.
+Once the user confirms the stories, the slices and the first issues, tell them:
+> User stories are in `user_stories/`, and the slice plan is in `user_stories/backlog.md`. Slice 0 and slice 1 have a GitHub issue. Each later slice gets its issue when the slice before it passes the story gate (Step 7). Switch to the **NHS Architect** agent for the second pass: it writes the ADRs that the stories need (including each decision in "Decisions without an ADR"), checks the slice order, and completes the build context in each story. Then switch to the **NHS Service Builder** agent to build slice 0, then slice 1.
 
 ## Rules
 
@@ -186,4 +202,4 @@ Once the user confirms the stories, the slices and the issues, tell them:
 - **Priority order comes from the user's steer and the high-level design** — the Architect agreed the journey order with the user; slices inherit that order, then the dependencies
 - **Complete means complete** — follow Step 6b
 - **Find decisions without an ADR** — list them in the backlog for the NHS Architect; never write ADRs yourself
-- **One issue for each slice** — the stories stay in Markdown files; show the issue list and wait for confirmation, never use `--assignee`, and never create a duplicate issue
+- **Issues just in time** — create the issues for slice 0 and slice 1 at the start, and each later slice's issue only when the slice before it passes the story gate (Step 7). The backlog holds the whole plan. The stories stay in Markdown files; show the issue and wait for confirmation, never use `--assignee`, and never create a duplicate issue

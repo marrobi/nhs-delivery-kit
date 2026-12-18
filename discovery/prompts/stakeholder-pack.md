@@ -195,7 +195,7 @@ Ask me for the inputs that I did not give. Use only the inputs for the pack type
 
 ## What we do next
 
-[The next slice, and the assumption that it tests]
+[The next slice in the slice plan (`user_stories/backlog.md`), its goal and the assumption that it tests. If its contents are not yet confirmed, say that they can change from what this slice taught us]
 
 ## What we need from you
 

@@ -34,7 +34,7 @@ These rules apply to every agent and skill. Agents and skills do not repeat them
   - a risk or a dependency in `discovery/raid-log.md` (the `raid-and-traceability` skill)
   - a clinical safety concern in `docs/clinical-safety/hazard-log.md` (the `dcb0129-hazard-log` skill), and a security or data protection gap in the threat model or the DPIA (see `.github/instructions/governance-records.instructions.md`)
   - a decision that is not made in `discovery/open-questions.md`, with a named person in "Direction from" (the `decision` skill)
-  - a story for a named later slice in `user_stories/backlog.md` and that slice's GitHub issue (the `nhs-product-backlog` skill)
+  - a story for a named later slice in `user_stories/backlog.md`, and in that slice's GitHub issue if it has one (the `nhs-product-backlog` skill)
   - one fix with a named owner in its own GitHub issue
 
   Link each entry to the pull request that found it: in its Source column (the Links column in the threat model, the Measure cell in the DPIA), or in the issue for a story or a fix. Before you mark the pull request ready, list the entries and their links in the "Follow-ups" section of its description, or write "None".

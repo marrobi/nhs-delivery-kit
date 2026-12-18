@@ -28,7 +28,7 @@ The team delivers it in a 2-day workshop or over several weeks. See `.github/ins
 │   └── vite.config.ts
 ├── user_stories/           # User stories generated from journeys (design phase)
 │   ├── story-NNN-slug.md   # One file per story with acceptance criteria
-│   └── backlog.md          # Build backlog: slices, their dependencies and their GitHub issue numbers
+│   └── backlog.md          # Slice plan: slices, goals, dependencies, and the GitHub issue number of each slice that has one
 ├── mocks/                  # External mock services listed in docs/adr/001-dependency-strategy.md (never in app/)
 ├── scripts/
 │   └── export-diagrams.sh  # Export .drawio and .mmd diagrams to PNG
