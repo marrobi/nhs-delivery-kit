@@ -196,7 +196,7 @@ Follow [references/architecture-diagram.md](./references/architecture-diagram.md
 ### Handoff
 
 Once the high-level design, the ADRs and the diagram are complete, tell the user:
-> Architecture is ready for review. The high-level design is in `docs/architecture/high-level-design.md`, the ADRs are in `docs/adr/` (ADR-001 is the dependency strategy), and the diagram is at `docs/architecture/architecture.drawio` and `docs/architecture/architecture.png`. Ask a named person to review the high-level design and to accept each ADR. Then switch to the **NHS Product Owner** agent to decompose the user journeys into user stories and recommend slices. After the stories are created, switch back to the **NHS Architect** agent to review the stories, write the ADRs that are missing and complete the build context in each story. Then use the **NHS Service Builder** agent to build slice 0 (scaffold and CI).
+> Architecture is ready for review. The high-level design is in `docs/architecture/high-level-design.md`, the ADRs are in `docs/adr/`, starting with ADR-001 (dependency strategy), and the diagram is at `docs/architecture/architecture.drawio` and `docs/architecture/architecture.png`. Ask a named person to review the high-level design and to accept each ADR. Then switch to the **NHS Product Owner** agent to decompose the user journeys into user stories and recommend slices. After the stories are created, switch back to the **NHS Architect** agent to review the stories, write the ADRs that are missing and complete the build context in each story. Then use the **NHS Service Builder** agent to build slice 0 (scaffold and CI).
 
 ---
 

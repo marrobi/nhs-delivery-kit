@@ -186,7 +186,7 @@ Make a table with one row for each row of the Components table: the component, t
   and wait for confirmation — never apply a plan with unexpected `-` (destroy) or
   `-/+` (recreate) changes
 - External mock services: deploy each mock listed in `docs/adr/001-dependency-strategy.md` with the same network, identity and naming rules as the application (for example `app-${APP_NAME}-mock-<system>-dev`). Never expose a mock with real data — synthetic data only
-- Runbook: keep a "What is mocked in this alpha" section in `docs/runbook.md` that matches ADR-001
+- Runbook: keep a "What is mocked in this alpha" section in `docs/runbook.md` that matches ADR-001 (dependency strategy)
 
 ## References
 

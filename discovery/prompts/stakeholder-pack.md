@@ -60,7 +60,7 @@ Ask me for the inputs that I did not give. Use only the inputs for the pack type
 - Do not write file paths, branch names, commit SHAs, pull request numbers or command names in the pack.
 - Do not write identifiers such as `DEC-`, `R-`, `Q-`, `UC-`, `IF-`, `HAZ-` or `ADR-NNN` in the pack. Write what the item says.
 - Put the sources in the team notes file: for each section, the identifiers and the paths of the documents that it comes from.
-- Exception: a `governance-review` pack keeps the identifiers, so that the owners can approve each entry by its identifier. It has no file paths or repository details.
+- Exception: a `governance-review` pack keeps the identifiers, so that the owners can approve each entry by its identifier. Give each identifier with its label, as "Name each item with a label" in `.github/copilot-instructions.md` says. It has no file paths or repository details.
 
 ### Honesty
 
@@ -332,6 +332,7 @@ Ask the reader to:
 
 1. Say in 3 sentences what the pack asks the audience to do or decide.
 1. List each word, term or acronym that it does not understand, or that the pack does not explain.
+1. List each identifier or number, for example a question, risk or decision number, that has no label that says what it is.
 1. List each gap in the logic, for example a decision with no reason, a risk with no next step, or a claim with no source in the pack.
 1. List the questions that the audience will probably ask.
 

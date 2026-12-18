@@ -1,6 +1,6 @@
 ## Issue
 
-<!-- One line for each issue. "Closes #N" when this pull request finishes the issue. "Part of #N" when work on the issue remains after the merge. If there is no issue, create one first. See "Name the issue in each pull request" in .github/copilot-instructions.md. -->
+<!-- One line for each issue, with the issue title as its label: "Closes #N (issue title)" when this pull request finishes the issue, "Part of #N (issue title)" when work on the issue remains after the merge. If there is no issue, create one first. See "Name the issue in each pull request" and "Name each item with a label" in .github/copilot-instructions.md. -->
 
 Closes #
 
@@ -10,7 +10,7 @@ Closes #
 
 ## Follow-ups
 
-<!-- One line for each follow-up, with its ID and a link to its entry, for example R-004 in discovery/raid-log.md. Write "None" if there are none. See "Record each follow-up where it is owned" in .github/copilot-instructions.md. -->
+<!-- One line for each follow-up, with its ID, a short label and a link to its entry, for example `[R-004](discovery/raid-log.md) (NHS login sandbox access is late)`. Write "None" if there are none. See "Record each follow-up where it is owned" in .github/copilot-instructions.md. -->
 
 ## Checks
 

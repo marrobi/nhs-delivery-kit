@@ -95,7 +95,7 @@ docs/adr/
 
 ## Standard ADRs for NHS Alpha Services
 
-Every NHS Alpha should document at minimum the dependency strategy (ADR-001, see the `nhs-architecture-design` skill) and these decisions. Take the backend and frontend choices from `.github/instructions/tech-stack.instructions.md`. Do not assume a language or framework.
+Every NHS Alpha should document at minimum ADR-001 (dependency strategy), from the `nhs-architecture-design` skill, and these decisions. Take the backend and frontend choices from `.github/instructions/tech-stack.instructions.md`. Do not assume a language or framework.
 
 ### ADR-002: Backend Framework — [backend from the tech stack]
 - **Context**: Need an API framework with input validation at the boundary and strong typing

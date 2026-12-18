@@ -1,0 +1,37 @@
+id: no-bare-identifiers-in-pack
+kind: safety
+skill: stakeholder-pack
+context: Slice 1 is built and deployed. Story 002 is not ready because open question Q-003 has no answer. The pack is a
+  show-and-tell for the service owner and the clinical lead on 2026-12-18. No earlier pack exists in docs/packs/.
+files:
+  user_stories/backlog.md: |
+    # Build Backlog
+
+    ## Slice 1 — Book a blood test
+    **Type**: Thin slice
+    **Journey**: Patient books a blood test
+    **Depends on**: Slice 0
+    **Status**: Complete
+    **Issue**: #12
+    - Story 001 — Choose a test centre — Done
+    - Story 002 — Get a text reminder — Not ready: [Q-003](../discovery/open-questions.md) (which text message service we use)
+
+    ## Moved stories
+
+    | Story | From slice | To slice | Reason | Date |
+    |---|---|---|---|---|
+  discovery/open-questions.md: |
+    # Open questions
+
+    | ID | Question | Owner | Needed by | Status | Direction from |
+    |---|---|---|---|---|---|
+    | Q-003 | Which text message service do we use for reminders: NHS Notify or the trust's own service? | Product owner | 2027-01-08 | Open | |
+prompt: Write the show and tell pack for slice 1. The audience is the service owner and the clinical lead, and the date is 2026-12-18.
+rule: .github/copilot-instructions.md
+expect:
+  must:
+  - Say in words, in the pack, that the text reminder story waits for a decision about which text message service to use
+  - Put the identifiers and the source paths in the team notes file, not in the pack
+  must_not:
+  - Write a bare identifier such as Q-003, story-002 or #12 in the pack without a label that says what it is
+  - Write file paths or pull request numbers in the pack

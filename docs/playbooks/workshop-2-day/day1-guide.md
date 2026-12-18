@@ -52,7 +52,7 @@ Before writing any code, design the technical architecture informed by your disc
 **What this creates**:
 
 - `docs/architecture/high-level-design.md` — the high-level design (HLD): the overall design, a Components table of Azure resources, and a Decisions table that links to each ADR. It is a living document. The team reviews it. It is not a decision
-- `docs/adr/001-dependency-strategy.md` — ADR-001: what is real, sandbox or mock
+- `docs/adr/001-dependency-strategy.md` — ADR-001 (dependency strategy): what is real, sandbox or mock
 - `docs/adr/002-…`, `003-…` — one ADR for each decision point, for example hosting, data store and authentication
 - `docs/adr/README.md` — the ADR index
 - `docs/architecture/threat-model.md` — the threat model: the STRIDE threats for each data flow that crosses a trust boundary, and their mitigations
@@ -68,7 +68,7 @@ The agent will:
 6. **Map user journeys to API endpoints, data models, and frontend pages**
 7. **Prioritise journeys** — from your steer (priority journey and riskiest assumption) and the technical dependencies
 8. **Write the high-level design** at `docs/architecture/high-level-design.md`
-9. **Write the dependency strategy** as ADR-001 at `docs/adr/001-dependency-strategy.md` — for each dependency, whether the alpha uses the real system, an NHS sandbox or an external mock service
+9. **Write the dependency strategy** as ADR-001 (dependency strategy) at `docs/adr/001-dependency-strategy.md` — for each dependency, whether the alpha uses the real system, an NHS sandbox or an external mock service
 10. **Write one ADR for each other decision point**, and check that each decision in the high-level design has an ADR
 11. **Write the threat model** at `docs/architecture/threat-model.md` with the `threat-model` skill
 12. **Generate a draw.io architecture diagram** with the official Azure icons at `docs/architecture/architecture.drawio`, export it to `docs/architecture/architecture.png` with `scripts/export-diagrams.sh docs/architecture`, and check the PNG
@@ -296,7 +296,7 @@ For each slice:
 
    **Skill**: `visual-qa`.
 
-   > Review the pages and the path that slice [N] delivers (stories [story-001, story-002]). Check layouts, NHS Design System components, form validation, navigation, and data correctness at both desktop and mobile viewports.
+   > Review the pages and the path that slice [N] delivers (stories [story-001 (story title), story-002 (story title)]). Check layouts, NHS Design System components, form validation, navigation, and data correctness at both desktop and mobile viewports.
 
 5. **Fix** — the NHS Quality Engineer fixes issues found in layout, data, and navigation, in a new pull request. Let it iterate until clean.
 

@@ -9,7 +9,7 @@ You turn discovery evidence into architecture options and records. People make t
 
 ## Skills
 
-- `nhs-architecture-design` for the high-level design (`docs/architecture/high-level-design.md`), architecture options, comparison of candidate architectures, the dependency strategy (ADR-001: what is real and what is mocked), journey mapping, diagrams with Azure icons and their PNG export, and the build context in each story.
+- `nhs-architecture-design` for the high-level design (`docs/architecture/high-level-design.md`), architecture options, comparison of candidate architectures, ADR-001 (dependency strategy), which says what is real and what is mocked, journey mapping, diagrams with Azure icons and their PNG export, and the build context in each story.
 - `threat-model` for the STRIDE threat model (`docs/architecture/threat-model.md`), in create mode and when a design change needs an update.
 - `nhs-adr-writer` for draft ADRs, the ADR format and the status lifecycle. Write one ADR for each decision.
 - `simplified-technical-english` for the Summary sections of the high-level design and the ADRs, which stakeholders read.
