@@ -42,7 +42,8 @@ The pull request for F01 or F02 links the issue with `Part of #N`, not `Closes`,
 S12 closes the slice. It depends on all other issues for the slice. Its acceptance criteria are:
 
 - [ ] Each S-issue for the slice is closed, with a link to its pull request or a short reason for "nothing to add". In `one-per-slice`, before merge, each issue has its commit on the branch or its "nothing to add" reason in the pull request, and is in the pull request's closing list.
-- [ ] Each Critical and High finding from the slice is fixed. Each other finding has its own GitHub issue with an owner.
+- [ ] Each Critical and High finding from the slice is fixed. Each other finding is recorded as "Record each follow-up where it is owned" in `.github/copilot-instructions.md` says.
+- [ ] Each follow-up from the slice's pull requests is recorded as "Record each follow-up where it is owned" in `.github/copilot-instructions.md` says, and listed in the "Follow-ups" section of its pull request.
 - [ ] Each owner approval that the slice needs (the hazard log, the DPIA, the threat model or an ADR) is recorded as "Record an approval" in `.github/instructions/governance-records.instructions.md` says, or is listed in S12 as pending with its owner. Owners can approve offline after merge, so a pending approval does not stop S12 from closing. Never record an approval that the owner did not give.
 - [ ] The `deferred-work-scan` skill has run on the slice's changes. Each shortcut that the team confirms is in the RAID log with an owner and a trigger to revisit it. Each gap in clinical safety, security, data protection or accessibility is an open finding in its owner record, not deferred work.
 - [ ] The audit log review in step 7 of the `azure-nhs-deploy` skill is done for the slice's deployment.
