@@ -161,7 +161,7 @@ Create a slice's GitHub issue just in time, not for every slice at the start. A 
 **When:**
 
 - **At the start**, after the user approves `user_stories/backlog.md`: create the issues for slice 0 and slice 1. Also create the issue for a slice that the backlog marks as parallel with slice 1 and that depends only on slice 0, if the user chooses to start it now.
-- **For each later slice**: create its issue only when each slice that it depends on is resolved. A slice is resolved when each of its stories is done, or moved or split with Step 6b. Step 6b and the "Story gate" in the `alpha-readiness-issues` skill both check this; either one is enough. Slice 0 has no stories: it is resolved when its pull request is merged. The next slice is the first slice in backlog order that has no issue. A slice that the backlog marks as parallel gets its issue only when the user chooses to start it.
+- **For each later slice**: create its issue only when each slice that it depends on is resolved. A slice is resolved when each of its stories is done, or moved or split with Step 6b. Step 6b and the "Story gate" in the `alpha-readiness-issues` skill both check this; either one is enough. Slice 0 has no stories: it is resolved when its pull requests (0a and 0b) are merged. The next slice is the first slice in backlog order that has no issue. A slice that the backlog marks as parallel gets its issue only when the user chooses to start it.
 - If the backlog has no slice after the current one, create no issue. Tell the user that the slice plan is done.
 
 **Refine the next slice first** (not for slice 0 and slice 1 at the start):

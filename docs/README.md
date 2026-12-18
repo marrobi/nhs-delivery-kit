@@ -110,7 +110,7 @@ Agents use task skills for repeatable procedures. Copilot can also load skills w
 | `m365-researcher-personas` | Following the external M365 Copilot Researcher steps for persona research |
 | `nhs-architecture-design` | Turning discovery evidence into the high-level design, architecture options, comparisons of candidate architectures, the dependency strategy (ADR-001), diagrams with Azure icons exported to PNG, and the build context in each story |
 | `nhs-adr-writer` | Recording proposed architectural decisions, one decision in each ADR |
-| `nhs-product-backlog` | Decomposing journeys, planning slices with their dependencies, and creating each slice's GitHub issue just in time (slice 0 and slice 1 first, then each next slice after the story gate) |
+| `nhs-product-backlog` | Decomposing journeys, planning slices with their dependencies, and creating each slice's GitHub issue just in time (slice 0 and slice 1 first, then each slice when the slices it depends on are resolved) |
 | `nhs-user-stories` | Writing user stories and acceptance criteria |
 | `fastapi-react-azure` | Scaffolding or building with the default tech stack |
 | `azure-nhs-deploy` | Deploying to Azure and configuring Terraform |
