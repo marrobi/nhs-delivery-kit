@@ -2,7 +2,7 @@
 
 ## Overview
 
-Day 1 assumes **discovery has already been completed** using the discovery toolkit in this repository. You should arrive with a scenario, personas, and user journeys already produced. Day 1 is about designing the architecture, generating user stories from the journeys, recommending slices, recording architectural decisions as ADRs, building slice 0 (scaffold, CI and deployment), and then building the first slice. **The slice is the unit of delivery.** A 2-day workshop aims to build **one slice** after slice 0 — choose a thin slice if you want to test the riskiest assumption early. Build a second slice only if the first slice is complete.
+Day 1 assumes **discovery has already been completed** using the discovery toolkit in this repository. You should arrive with a scenario, personas, and user journeys already produced. Day 1 is about designing the architecture, generating user stories from the journeys, recommending slices, recording architectural decisions as ADRs, building slice 0 (scaffold, CI and deployment), and then building the first slice. **The slice is the unit of delivery.** A 2-day workshop aims to build **one slice** after slice 0 — choose a thin slice if you want to test the riskiest assumption early. Build a second slice only when each story in the first slice is done, or moved or split.
 
 > **Prerequisites**: Complete discovery before the workshop using the [discovery guide](../../../discovery/README.md). You need:
 > - `discovery/scenarios/scenario.md` — scenario overview and problem statement
@@ -254,7 +254,7 @@ The agent will:
 
 ## Phase 6 — Build Slices (3.5+ hours)
 
-This is the core of Day 1. Build the slices in the order in `user_stories/backlog.md`, one GitHub issue and one pull request for each slice. Each slice can be shown end to end on the deployed service. In a 2-day workshop, aim to complete one slice. Start another slice only when the first slice is complete.
+This is the core of Day 1. Build the slices in the order in `user_stories/backlog.md`, one GitHub issue and one pull request for each slice. Each slice can be shown end to end on the deployed service. In a 2-day workshop, aim to complete one slice. Start another slice only when each story in the first slice is done, or moved or split (step 9).
 
 ### Build → Review → Merge → QA → Demo → Repeat
 
@@ -308,7 +308,7 @@ For each slice:
 
 9. **Complete the slice, or move its stories** — follow "Complete a Slice or Move Its Stories" (Step 6b of the `nhs-product-backlog` skill) with the **NHS Product Owner**. Do not mark the slice complete because time ran out.
 
-10. **Repeat** — move to the next slice in the backlog, only when this slice is complete or its unfinished stories are moved (step 9). If the next slice has no issue, the NHS Product Owner creates it with Step 7 of the `nhs-product-backlog` skill. You do not need to run the Day 2 readiness loop first.
+10. **Repeat** — move to the next slice in the backlog only when each story in this slice is done, or moved or split (step 9). This is "resolved" in Step 7 of the `nhs-product-backlog` skill. If the next slice has no issue, the NHS Product Owner creates it with Step 7. You do not need to run the Day 2 readiness loop first. This slice stays `In progress` until its full definition of done is met, which includes its readiness issues on Day 2.
 
 ### Parallel Work
 

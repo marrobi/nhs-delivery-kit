@@ -149,7 +149,7 @@ When the team stops work on a slice before each story is done:
 
 1. List each story in the slice with its state: done, partly done or not started.
 1. For each story that is not done, ask the user which later slice gets it. Recommend one. **Wait for the user to choose.**
-1. Move the story: change its **Slice** field, move its line in `user_stories/backlog.md`, and add a row to the "Moved stories" table.
+1. Move the story: change its **Slice** field, set its **Source** field to the pull request that found the reason to move it, move its line in `user_stories/backlog.md`, and add a row to the "Moved stories" table.
 1. Update the GitHub issues that exist: remove the story from the old slice issue, with a comment that gives the reason. If the later slice has an issue, add the story to it. If it has no issue yet, change only `user_stories/backlog.md`: the story goes into the issue when Step 7 creates it. Do not create an issue for a slice that is not next.
 1. If a story is partly done, split it. Keep the done part in the current slice and move the rest as a new story.
 1. Mark the slice `Complete` only after each story that remains in it is done.
@@ -162,7 +162,7 @@ Create a slice's GitHub issue just in time, not for every slice at the start. A 
 
 - **At the start**, after the user approves `user_stories/backlog.md`: create the issues for slice 0 and slice 1. Also create the issue for a slice that the backlog marks as parallel with slice 1 and that depends only on slice 0, if the user chooses to start it now.
 - **For each later slice**: create its issue only when each slice that it depends on is resolved. A slice is resolved when each of its stories is done, or moved or split with Step 6b. Step 6b and the "Story gate" in the `alpha-readiness-issues` skill both check this; either one is enough. Slice 0 has no stories: it is resolved when its pull requests (0a and 0b) are merged. The next slice is the first slice in backlog order that has no issue. A slice that the backlog marks as parallel gets its issue only when the user chooses to start it.
-- If the backlog has no slice after the current one, create no issue. Tell the user that the slice plan is done.
+- If each slice in the backlog already has an issue, create no issue. Tell the user that each planned slice has its issue. Check the whole backlog, because a parallel slice can finish before a slice that comes before it.
 
 **Refine the next slice first** (not for slice 0 and slice 1 at the start):
 
