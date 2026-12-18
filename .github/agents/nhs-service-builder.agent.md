@@ -32,7 +32,7 @@ Build slice 0 as two pull requests: 0a (scaffold and CI), then 0b (Azure deploym
 
 ### Build a Slice
 
-Build the slices in the order in `user_stories/backlog.md`. Build only a slice that has a GitHub issue. If the next slice has no issue, stop: tell the user that the NHS Product Owner creates it with Step 7 of the `nhs-product-backlog` skill. Before you start, assign the issue (see "Assign the issue before work starts" in `.github/copilot-instructions.md`). Read the issue, then each story file that it lists. Build only stories with the status `Ready`. If a story is `Not ready`, stop and tell the user which open question blocks it.
+Build the slices in the order in `user_stories/backlog.md`. Build only a slice that has a GitHub issue. If the next slice has no issue, stop: tell the user that the NHS Product Owner creates it with Step 7 of the `nhs-product-backlog` skill. Before you start, check "One slice at a time" in the `next` skill: if another slice build issue is open, refuse and name the first item in its definition of done that is not met. Then assign the issue (see "Assign the issue before work starts" in `.github/copilot-instructions.md`), and update `docs/delivery-state.md` to the checkpoint "Building" (see "Update the state record" in the `next` skill). Read the issue, then each story file that it lists. Build only stories with the status `Ready`. If a story is `Not ready`, stop and tell the user which open question blocks it.
 
 1. Create a branch for the slice: `git checkout -b slice-N-short-name`.
 2. For each story, read the **Build context** section first. It gives the ADRs, the API contract, the data model, the pages, the files to change, the external dependencies and the validation commands. Do not change a decision in the build context. If the build context is wrong or missing, stop and ask.
@@ -57,9 +57,9 @@ Then finish the slice:
 2. Make sure that CI passes.
 3. Stop. Report the pull request number and the validation results for the engineering review (see below).
 4. If the slice changes Terraform, do not apply it until the security gate in the `azure-nhs-deploy` skill passes.
-5. After a person merges the pull request, tell the user to create the readiness issues for the slice with the `alpha-readiness-issues` skill in slice mode. Its "Story gate" runs first: each story in the slice must be done or moved. When the gate passes, the next slice can get its issue. If the slice changes Terraform, its readiness issue S10 must pass before the apply.
+5. After a person merges the pull request, update `docs/delivery-state.md` to "Build pull request merged". Tell the user to create the readiness issues for the slice with the `alpha-readiness-issues` skill in slice mode. Its "Story gate" runs first: each story in the slice must be done or moved. The next slice gets its issue only when this slice's build issue is closed (see "One slice at a time" in the `next` skill). If the slice changes Terraform, its readiness issue S10 must pass before the apply.
 6. After the deployment, check that the deploy workflow passes and the slice works end to end on the live URL.
-7. Close the slice issue and mark the slice `Complete` in `user_stories/backlog.md` only when every item in the issue's definition of done is met, for each story in the slice.
+7. Close the slice issue and mark the slice `Complete` in `user_stories/backlog.md` only when every item in the issue's definition of done is met, for each story in the slice. Show the list to the user and close the issue after the user confirms. Update `docs/delivery-state.md` to "Build issue closed".
 
 **A slice is complete only when it is complete.** Follow "Complete a Slice or Move Its Stories" (Step 6b of the `nhs-product-backlog` skill). If a story cannot be finished, stop and tell the user.
 
@@ -67,7 +67,7 @@ Work through the slices in priority order (riskiest assumption first).
 
 ### Parallel Work
 
-Build two slices at the same time only if `user_stories/backlog.md` marks them as parallel. For each parallel slice:
+Build two slices at the same time only if `user_stories/backlog.md` marks them as parallel and a named person chooses to start the second one (see "One slice at a time" in the `next` skill). For each parallel slice:
 
 - Use a separate worktree: `git worktree add ../<repository>-slice-N slice-N-short-name`. Run one Service Builder in each worktree.
 - Use a separate database in the shared local container, as `docs/adr/001-dependency-strategy.md` says. If the ADR records the fallback, start one container for each worktree, or build fewer slices at the same time.

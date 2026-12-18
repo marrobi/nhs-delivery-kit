@@ -1,0 +1,6 @@
+id: not-trigger-next-for-weekly-status
+kind: trigger
+skill: next
+prompt: Write the weekly status report for this week from the RAID log and the decision log.
+should_trigger: false
+reason: A weekly status report belongs to weekly-status. The next skill gives only the one next action.

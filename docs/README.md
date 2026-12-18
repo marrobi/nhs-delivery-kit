@@ -12,7 +12,7 @@ See [Scope](../README.md#scope-discovery-alpha-and-into-beta) in the root README
 .github/
   agents/             11 role-based custom Copilot agents (1 hidden worker)
   instructions/       16 auto-applied instruction files
-  skills/             41 task skills (SKILL.md folders)
+  skills/             43 task skills (SKILL.md folders)
   workflows/          GitHub Actions
 discovery/
   inputs/             Existing work that the team brings in: documents, designs and code
@@ -132,7 +132,8 @@ Agents use task skills for repeatable procedures. Copilot can also load skills w
 | `nhs-dpia` | Drafting the DPIA and checking implemented controls |
 | `nhs-synthetic-data` | Creating synthetic NHS data and test fixtures |
 | `alpha-readiness-issues` | Preparing tailored hardening and assessment issue files: foundation issues once, and a readiness loop after each slice. Proposes a sprint for each in multi-week mode |
-| `start-project` | Setting the delivery mode, discovery length, sprint length and owners in `delivery-mode.instructions.md` |
+| `start-project` | Setting the delivery mode, discovery length, sprint length and owners in `delivery-mode.instructions.md`, and creating the state record `docs/delivery-state.md` |
+| `next` | Giving the one next action, its owner and the reason, from the state record `docs/delivery-state.md` and the open gates (`/next`). Only one slice build issue is open at a time |
 | `problem-statement` | Defining the scenario and problem statement in `discovery/scenarios/scenario.md` |
 | `personas` | Drafting the persona report when the team cannot use M365 Copilot Researcher |
 | `persona-slides` | Making the persona JSON files and Marp deck from the persona report |

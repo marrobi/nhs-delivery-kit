@@ -52,6 +52,8 @@ S12 closes the slice. It depends on all other issues for the slice. Its acceptan
 - [ ] The show and tell for the slice is done, or planned with a date.
 - [ ] The slice's build issue is closed.
 
+When you close S12, update `docs/delivery-state.md`: remove the slice from "Slices in readiness" and add a row to "Moves" with who confirmed the close-out (checkpoint 7 in the `next` skill).
+
 ## Issue F02 — Alerting & Azure SRE Agent (optional)
 
 Ask the user two questions: does the team want to adopt the Azure SRE Agent, and is the subscription registered for it? To check registration, follow "Check availability" in `.github/skills/azure-sre-agent/SKILL.md`. Record the answer at the top of issue F02 as **Variant: Alerting and SRE Agent** or **Variant: Alerting only**, with the reason. Use that variant for issue F02 and for the later issues.

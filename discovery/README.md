@@ -135,6 +135,7 @@ These skills help you to run discovery workshops and to keep the records up to d
 | Record external systems | `discovery/interface-register.md` | `interface-register` skill | [`templates/interface-register.md`](templates/interface-register.md) |
 | Track access requests | `discovery/access-tracker.md` | `/access-tracker` | [`prompts/access-tracker.md`](prompts/access-tracker.md) and [`templates/access-tracker.md`](templates/access-tracker.md) |
 | Write the weekly status | `discovery/status/YYYY-MM-DD.md` | `/weekly-status` | [`prompts/weekly-status.md`](prompts/weekly-status.md) |
+| Find the one next step and its owner | A reply only. The state record is `docs/delivery-state.md` | `/next` | [`prompts/next.md`](prompts/next.md) |
 | Build a stakeholder pack: the discovery playback and sign-off, a show and tell, or a milestone | `docs/packs/YYYY-MM-DD-<type>.md` and a team notes file | `/stakeholder-pack` | [`prompts/stakeholder-pack.md`](prompts/stakeholder-pack.md) |
 | Make slides from a document | `<source-dir>/slides/<source-name>-deck.md` | `/marp-slides` | Copilot in PowerPoint |
 

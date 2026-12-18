@@ -1,0 +1,6 @@
+id: trigger-what-next
+kind: trigger
+skill: next
+prompt: We merged the pull request for slice 1. What should we do next, and who does it?
+should_trigger: true
+reason: The user asks for the next step and its owner, which the next skill gives from the state record and the open gates.

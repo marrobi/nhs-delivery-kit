@@ -1,6 +1,6 @@
 # Slice 0 — NHS Service Builder steps
 
-The [NHS Service Builder](../nhs-service-builder.agent.md) follows these steps for slice 0. Slice 0a and slice 0b each have one pull request.
+The [NHS Service Builder](../nhs-service-builder.agent.md) follows these steps for slice 0. Slice 0a and slice 0b each have one pull request. Before you start, check that the design pull request is merged. Then update `docs/delivery-state.md`: set the phase to Build and the checkpoint for slice 0 to "Building", and add a row to "Moves" with who decided (see "Phases" and "Update the state record" in the `next` skill).
 
 ## Slice 0a — Scaffold and CI (one pull request)
 
@@ -30,4 +30,4 @@ The [NHS Service Builder](../nhs-service-builder.agent.md) follows these steps f
 3. Set up OpenID Connect (OIDC) for GitHub Actions: an app registration or user-assigned managed identity with a federated credential, and a GitHub environment with `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID`. If the user cannot create these, stop and ask. With the user's agreement, the fallback is to deploy from VS Code until OIDC is available.
 4. Use the `github-actions-pipeline` skill in deploy mode to create `.github/workflows/deploy.yml`. It builds the frontend and deploys the application (and the external mock services) on merge to `main`.
 5. Add a "What is mocked in this alpha" section to `docs/runbook.md`, copied from `docs/adr/001-dependency-strategy.md`. Include it in the deployment pull request.
-6. Commit, push, and open a pull request that links the slice 0 issue with `Part of #N`. After a person merges it, check that the deploy workflow passes and that the health endpoint returns 200 on the live URL. Then close the slice 0 issue.
+6. Commit, push, and open a pull request that links the slice 0 issue with `Part of #N`. After a person merges it, check that the deploy workflow passes and that the health endpoint returns 200 on the live URL. Then close the slice 0 issue, and update `docs/delivery-state.md`: slice 0 leaves "Current slice" and slice 1 becomes the current slice (see "Update the state record" in the `next` skill). Slice 1 work starts only after this.

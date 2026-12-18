@@ -31,6 +31,8 @@ Read `discovery/discovery-notes.md` and `discovery/open-questions.md` before pro
 
 If the notes are missing, any active rows are still `Draft`, the steer is not `Agreed`, or a question blocking architecture has no agreed direction, stop and ask for human review and agreement before continuing. Ask the NHS Discovery Analyst to draft or update missing notes; do not edit the notes or approve them yourself. Recheck this gate on the second architecture pass if the discovery inputs have changed.
 
+When the gate passes on the first pass, set the phase in `docs/delivery-state.md` to Design and add a row to "Moves" with who agreed the steer (see "Phases" in the `next` skill).
+
 ### Step 1 — Clarify the Tech Stack
 
 Read `.github/instructions/tech-stack.instructions.md` — this is the **default** tech stack. Present it to the user and ask whether they want to change anything. Common questions:

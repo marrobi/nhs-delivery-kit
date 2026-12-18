@@ -163,6 +163,7 @@ Create a slice's GitHub issue just in time, not for every slice at the start. A 
 - **At the start**, after the user approves `user_stories/backlog.md`: create the issues for slice 0 and slice 1. Also create the issue for a slice that the backlog marks as parallel with slice 1 and that depends only on slice 0, if the user chooses to start it now.
 - **For each later slice**: create its issue only when each slice that it depends on is resolved. A slice is resolved when each of its stories is done, or moved or split with Step 6b. Step 6b and the "Story gate" in the `alpha-readiness-issues` skill both check this; either one is enough. Slice 0 has no stories: it is resolved when its pull requests (0a and 0b) are merged. The next slice is the first slice in backlog order that has no issue and whose dependencies are all resolved. A slice that the backlog marks as parallel with a slice in progress gets its issue only when the user chooses to start it.
 - If each slice in the backlog already has an issue, create no issue. Tell the user that each planned slice has its issue. Check the whole backlog, because a parallel slice can finish before a slice that comes before it. If each slice with no issue still has a dependency that is not resolved, create no issue, and tell the user which slice it waits for.
+- **One slice at a time.** After the start, create the issue only when no other slice build issue is open, except a parallel slice that a named person chooses to start. Check this first, as "One slice at a time" in the `next` skill says. If another build issue is open, refuse, and name the first item in its definition of done that is not met.
 
 **Refine the next slice first** (not for slice 0 and slice 1 at the start):
 
@@ -181,6 +182,7 @@ Create a slice's GitHub issue just in time, not for every slice at the start. A 
 1. Show the issue to the user, marked "new" or "exists". **Wait for confirmation.**
 1. Create the new issue with `gh issue create --title "..." --body-file <file> --label "..."`. Create a label first with `gh label create` if it does not exist. Do **not** use `--assignee`.
 1. Record the issue number of the slice in `user_stories/backlog.md`.
+1. Update `docs/delivery-state.md`: the checkpoint "Issue created" for the slice, the next step and its owner, and a row in "Moves" with who confirmed the slice contents (see "Update the state record" in the `next` skill). At the start, slice 0 is the current slice. The slice 1 issue does not change it.
 
 Update an issue when a story in it changes status. If a story is **Not ready**, write the blocking `Q-NNN` and its label in the issue. For a slice with no issue, the backlog is the only record.
 
