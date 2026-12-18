@@ -58,6 +58,7 @@ DESCRIBED_IDENTIFIER = re.compile(
     IDENTIFIER.pattern + r"(?=\s+(?!(?:and|or)\b)[A-Za-z])"
 )
 EMPHASIS = re.compile(r"\*+|(?<!\w)_+|_+(?!\w)")
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 LINK_DEFINITION = re.compile(r"\[[^\]]+\]:\s")
 
 # Files that the kit's skills generate in a service repository. They do not exist in the kit.
@@ -356,11 +357,15 @@ def check_identifiers(errors: list[str]) -> None:
     """Find identifiers in prose that have no label.
 
     An identifier in a link also needs a label, unless the link text says what the item is.
-    Tables, code blocks, inline code, link definitions, the headings that define an item and
-    the identifiers that the file itself defines are not checked.
+    Tables, code blocks, inline code, HTML comments, link definitions, the headings that
+    define an item and the identifiers that the file itself defines are not checked.
     """
     for path in markdown_files():
-        lines = prose_lines(path.read_text(encoding="utf-8"))
+        text = HTML_COMMENT.sub(
+            lambda m: " " + "\n" * m.group(0).count("\n"),
+            path.read_text(encoding="utf-8"),
+        )
+        lines = prose_lines(text)
         table = _table_lines(lines)
         owned = _owned_identifiers(path, lines, table)
         code_free = _mask_code_spans(lines, table)
