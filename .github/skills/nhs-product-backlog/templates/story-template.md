@@ -41,6 +41,6 @@ So that [benefit].
 - **Data model**: [entities and fields read or written]
 - **Pages and components**: [route — NHS Design System components]
 - **Files to create or change**: [paths]
-- **External dependencies**: [system — Real / Sandbox / Mock (from ADR-001) — `[SYSTEM]_BASE_URL`]
+- **External dependencies**: [system — Real / Sandbox / Mock, from [ADR-001](../docs/adr/001-dependency-strategy.md) (dependency strategy) — `[SYSTEM]_BASE_URL`]
 - **Synthetic data**: [records the story needs]
 - **Validation commands**: [exact test and lint commands]

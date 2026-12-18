@@ -64,7 +64,7 @@ Use this mode at the end of discovery, before the design phase. Use it again aft
 
 Ask me for these inputs if I did not give them:
 
-1. The "Open Questions" section of the scenario and of each user journey. In the current format, these sections hold only `Q-` identifiers. An older file can have the question text: move it to the open questions log and keep only the identifier.
+1. The "Open Questions" section of the scenario and of each user journey. In the current format, these sections hold only `Q-` identifiers and their labels. An older file can have the question text: move it to the open questions log and keep only the identifier and its label.
 1. The assumptions and the open items in the RAID log, if we have one.
 1. The open decisions in the decision log, if we have one.
 1. Notes from workshops, if we have them.

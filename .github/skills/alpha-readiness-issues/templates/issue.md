@@ -20,4 +20,4 @@
 ### Approvals
 | Record | Entry | Owner | Status |
 |---|---|---|---|
-| [hazard log, DPIA, threat model or ADR] | [identifier] | [role] | Recorded (see governance records) / Pending |
+| [hazard log, DPIA, threat model or ADR] | [identifier] ([label from the record]) | [role] | Recorded (see governance records) / Pending |

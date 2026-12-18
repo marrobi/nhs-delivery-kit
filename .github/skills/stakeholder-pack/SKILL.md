@@ -16,7 +16,7 @@ The steps below add only the repository steps.
 | `docs/packs/YYYY-MM-DD-<type>.md` | Stakeholders. No file paths, identifiers or commit details |
 | `docs/packs/YYYY-MM-DD-<type>-notes.md` | The team only. The sources and the identifiers for each section |
 
-`<type>` is `discovery-playback`, `show-and-tell`, `milestone` or `governance-review`. A `governance-review` pack keeps the identifiers, so that the owners can approve each entry.
+`<type>` is `discovery-playback`, `show-and-tell`, `milestone` or `governance-review`. A `governance-review` pack keeps the identifiers, each with its label, so that the owners can approve each entry.
 
 ## Questions
 
@@ -48,7 +48,7 @@ To make slides from the pack, use the `marp-slides` skill on the pack, not on th
 
 ## Validation
 
-- Search the pack for `/`, `.md`, `#` followed by a number, and the identifier prefixes `DEC-`, `R-`, `Q-`, `UC-`, `IF-`, `HAZ-`, `ADR-`. Remove each one from the pack. Keep them in the team notes. In a `governance-review` pack, keep the identifiers and remove the rest.
+- Search the pack for `/`, `.md`, `#` followed by a number, and the identifier prefixes `DEC-`, `R-`, `Q-`, `UC-`, `IF-`, `HAZ-`, `ADR-`. Remove each one from the pack. Keep them in the team notes. In a `governance-review` pack, keep the identifiers, make sure that each one has its label, and remove the rest.
 - Make sure that each identifier in the team notes is in the document that it comes from.
 - Make sure that each path in the team notes goes to a file that exists.
 - Make sure that the files have no real patient data.

@@ -45,18 +45,18 @@ The owner, the review and the approval of each governance record are in `.github
 
 ## One item, one place
 
-Write each item once, in the file that owns it. Other files link to it by its identifier. Do not copy its text.
+Write each item once, in the file that owns it. Other files refer to it by its identifier and a short label, as "Name each item with a label" in `.github/copilot-instructions.md` says. Do not copy its text.
 
 | Item | Owner file | Other files |
 |---|---|---|
-| Open question (`Q-`) | `discovery/open-questions.md` | The scenario, the journeys, the high-level design and the stories list the `Q-` identifier only |
+| Open question (`Q-`) | `discovery/open-questions.md` | The scenario, the journeys, the high-level design and the stories give the `Q-` identifier and its label only |
 | Assumption from the problem statement (`A-`) | `discovery/scenarios/scenario.md`, "Assumptions" | The RAID log tracks it by `A-` identifier with "See scenario". The discovery notes link to it from a `RA-` row |
 | Assumption found later (`A-`) | `discovery/raid-log.md` | The discovery notes link to it from a `RA-` row |
 | Out of scope for the service | `discovery/scenarios/scenario.md`, "Out of Scope" | The discovery notes list only the items out of scope for the alpha |
 | Decision (`DEC-`) | `discovery/decision-log.md` | An ADR records a large decision and links to the `DEC-` row |
 | Threat (`TH-`) | `docs/architecture/threat-model.md` | The DPIA, the hazard log and the security review link to it |
 
-If you find the same item in two files, keep the item in the owner file. In the other file, replace the text with the identifier.
+If you find the same item in two files, keep the item in the owner file. In the other file, replace the text with the identifier and its label.
 
 ## Change track when discovery changes
 
@@ -97,7 +97,7 @@ Use a stable identifier for each item. Do not use an identifier again.
 - Each item has a status: `Open`, `In progress`, `Done`, `Closed` or `Blocked`.
 - Each item shows its source: the workshop, the person, or the document.
 - Mark what we know and what we assume. Write `Assumption:` before an assumption.
-- Link items by identifier. Example: "FR-004 supports UC-02."
+- Link items by identifier and label. Example: "FR-004 (book a repeat prescription online) supports UC-02 (patient orders a repeat prescription)."
 - Do not delete an item. Change its status to `Closed` and give the reason.
 - Never add real patient data, real NHS numbers, real names of patients or real message content.
 - Never add secrets, tenant IDs, internal IP addresses or credentials.

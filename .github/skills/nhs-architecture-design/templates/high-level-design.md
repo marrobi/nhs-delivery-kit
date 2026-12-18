@@ -69,7 +69,7 @@ Each component in the diagram has one row, and each row is a component in the di
 
 ## Integrations
 
-[Each external system, its alpha approach (real, sandbox, mock or not used) and the configuration setting for its base URL. The full strategy is in ADR-001: dependency strategy]
+[Each external system, its alpha approach (real, sandbox, mock or not used) and the configuration setting for its base URL. The full strategy is in [ADR-001](../adr/001-dependency-strategy.md) (dependency strategy)]
 
 ## Security and data protection
 

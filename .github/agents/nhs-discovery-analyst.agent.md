@@ -59,4 +59,4 @@ When the journeys are agreed:
 
 1. Collate the open questions with the `decision` skill in collate mode. Get a direction for each blocking question.
 1. Check the "Steer" section in `discovery/discovery-notes.md`: the priority journey, the riskiest assumption, the first slice candidate, and who agreed them and when. Its status must be `Agreed` by a named person. If any row is still `Draft`, ask the team to review it first. Check that `discovery/interface-register.md` has a draft alpha approach for each external system.
-1. Hand off to the **NHS Architect** with the `nhs-architecture-design` skill. The NHS Product Owner writes stories only after the high-level design and ADR-001 exist.
+1. Hand off to the **NHS Architect** with the `nhs-architecture-design` skill. The NHS Product Owner writes stories only after the high-level design and ADR-001 (dependency strategy) exist.

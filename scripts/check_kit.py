@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the kit: frontmatter, skill names, local references, links and eval fixtures.
+"""Validate the kit: frontmatter, skill names, local references, links, identifier labels and eval fixtures.
 
 Usage: python3 scripts/check_kit.py
 Exit code 0 when every check passes, 1 when a check fails.
@@ -24,13 +24,26 @@ MAX_DESCRIPTION_LENGTH = 1024
 SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SKIPPED_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 
-FENCE = re.compile(r"^\s*(```|~~~)")
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 INLINE_CODE = re.compile(r"`[^`]*`")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 PATH_REF = re.compile(r"`((?:\.github|evals)/[A-Za-z0-9_./-]*[A-Za-z0-9_])`")
 SKILL_REF = re.compile(r"`([a-z0-9]+(?:-[a-z0-9]+)*)` skill\b")
 PLACEHOLDER = re.compile(r"NNN|YYYY|<|>|\*|\{|\}")
+# An item identifier or a GitHub issue or pull request number. See "Name each item with
+# a label" in .github/copilot-instructions.md.
+IDENTIFIER = re.compile(
+    r"(?<![\w/#&-])"
+    r"((?:Q|DEC|HAZ|R|A|I|D|ADR|TH|UC|IF|RA|AR|FR|NFR|ACT)-\d{2,4}"
+    r"|(?i:story)[- ]\d{3}|#\d{1,5}(?![\d;]))"
+    r"(?![\w-])(?!\.\w)"
+)
+# A label in brackets, or after a colon or a dash, follows the identifier.
+LABEL = re.compile(r"\s*\(\s*[^)\s]|:\s+\S|\s+[—–-]\s+\S")
+MARKDOWN_LINK = re.compile(r"\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\]|(?![(\[:]))")
+EMPHASIS = re.compile(r"\*+|(?<!\w)_+|_+(?!\w)")
+LINK_DEFINITION = re.compile(r"\[[^\]]+\]:\s")
 
 # Files that the kit's skills generate in a service repository. They do not exist in the kit.
 GENERATED_PATH_PREFIXES = (
@@ -137,12 +150,18 @@ def markdown_files() -> list[Path]:
 def prose_lines(text: str) -> list[str]:
     """Return the lines of a Markdown file, with fenced code blocks blanked out."""
     lines: list[str] = []
-    in_fence = False
+    fence = ""
     for line in text.splitlines():
-        if FENCE.match(line):
-            in_fence = not in_fence
+        match = FENCE.match(line)
+        marker = match.group(1) if match else ""
+        if marker and not fence:
+            fence = marker
+        elif marker and marker[0] == fence[0] and len(marker) >= len(fence):
+            fence = ""
+        else:
+            lines.append("" if fence else line)
             continue
-        lines.append("" if in_fence else line)
+        lines.append("")
     return lines
 
 
@@ -222,6 +241,47 @@ def check_references(skill_names: set[str], errors: list[str]) -> None:
                     errors.append(
                         f"{rel(path)}:{number}: referenced skill does not exist: {name}"
                     )
+
+
+def _link_text(match: re.Match[str]) -> str:
+    """Keep the visible text of a link.
+
+    A link whose text is only identifiers keeps them, so that each one still needs a label.
+    In a descriptive link, the identifiers are part of the label and are not checked.
+    """
+    text = match.group(0)[1 : match.group(0).index("]")]
+    rest = re.sub(r"\b(?:and|or)\b", "", IDENTIFIER.sub("", text))
+    if IDENTIFIER.search(text) and not re.search(r"\w", rest):
+        return text
+    return IDENTIFIER.sub("item", text)
+
+
+def check_identifiers(errors: list[str]) -> None:
+    """Find identifiers in prose that have no label.
+
+    An identifier in a link also needs a label, unless the link text says what the item is.
+    Tables, code blocks, inline code, link definitions and the headings that define an item
+    are not checked.
+    """
+    for path in markdown_files():
+        for number, line in enumerate(
+            prose_lines(path.read_text(encoding="utf-8")), start=1
+        ):
+            stripped = line.strip().lstrip("> ")
+            if stripped.startswith("|") or LINK_DEFINITION.match(stripped):
+                continue
+            heading = HEADING.match(stripped)
+            if heading and IDENTIFIER.match(heading.group(1)):
+                continue
+            plain = EMPHASIS.sub("", INLINE_CODE.sub("code", line))
+            text = MARKDOWN_LINK.sub(_link_text, plain)
+            for match in IDENTIFIER.finditer(text):
+                if LABEL.match(text, match.end()):
+                    continue
+                errors.append(
+                    f"{rel(path)}:{number}: {match.group(1)} has no label. "
+                    'See "Name each item with a label" in .github/copilot-instructions.md'
+                )
 
 
 def check_evals(skill_names: set[str], agent_names: set[str], errors: list[str]) -> int:
@@ -360,6 +420,7 @@ def main() -> int:
     check_instructions(errors)
     check_links(errors)
     check_references(skill_names, errors)
+    check_identifiers(errors)
     eval_count = check_evals(skill_names, agent_names, errors)
 
     for error in errors:

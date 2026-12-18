@@ -185,7 +185,7 @@ The agent will:
 1. Install `mkdocs-material` and scaffold `mkdocs.yml`
 2. Generate pages from existing artefacts — no content is invented:
    - **Home** — project overview from `README.md`
-   - **Architecture** — from `docs/architecture/high-level-design.md`, the ADRs in `docs/adr/` (ADR-001 says what is mocked) and the exported PNG diagrams
+   - **Architecture** — from `docs/architecture/high-level-design.md`, the ADRs in `docs/adr/`, where ADR-001 (dependency strategy) says what is mocked, and the exported PNG diagrams
    - **API Reference** — scanned from `app/routers/` with all endpoints documented
    - **User Guide** — user-facing flows from `discovery/user_journeys/` and `frontend/src/pages/`
    - **Deployment** — from `infra/` and build commands in `AGENTS.md`

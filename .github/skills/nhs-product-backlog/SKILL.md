@@ -166,7 +166,7 @@ Do this step after the user approves `user_stories/backlog.md`, in both delivery
 1. Create each new issue in backlog order with `gh issue create --title "..." --body-file <file> --label "..."`. Create a label first with `gh label create` if it does not exist. Do **not** use `--assignee`.
 1. Record the issue number of each slice in `user_stories/backlog.md`.
 
-Update the issue when a story changes status. If a story is **Not ready**, write the blocking `Q-NNN` in the issue.
+Update the issue when a story changes status. If a story is **Not ready**, write the blocking `Q-NNN` and its label in the issue.
 
 ### Handoff
 

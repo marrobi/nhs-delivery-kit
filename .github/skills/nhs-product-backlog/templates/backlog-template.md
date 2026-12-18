@@ -24,7 +24,7 @@ flowchart LR
 **Status**: Not started / In progress / Complete
 **Issue**: #[number]
 - Story 001 — [title] — Ready
-- Story 002 — [title] — Not ready (Q-003)
+- Story 002 — [title] — Not ready: [Q-003](../discovery/open-questions.md) ([the question in 8 words or fewer])
 
 ## Decisions without an ADR
 

@@ -25,7 +25,7 @@ Ask the questions from Step 1 of the method with the ask questions tool, if it i
 ## Output
 
 1. Write `discovery/scenarios/scenario.md`.
-1. Add each new open question to `discovery/open-questions.md` with the next free `Q-` identifier and the source `scenario`. If the file does not exist, copy `discovery/templates/open-questions.md` first. In the scenario, list only the `Q-` identifiers.
+1. Add each new open question to `discovery/open-questions.md` with the next free `Q-` identifier and the source `scenario`. If the file does not exist, copy `discovery/templates/open-questions.md` first. In the scenario, list only each `Q-` identifier and its label.
 1. Do not copy the assumptions to `discovery/raid-log.md`. The scenario is the only place for their text. The RAID log links to them by `A-` identifier (see "One item, one place" in `.github/instructions/discovery-docs.instructions.md`).
 1. Replace the root `README.md` with a short project README based on the scenario. Include:
    - The service name and a one-sentence summary.

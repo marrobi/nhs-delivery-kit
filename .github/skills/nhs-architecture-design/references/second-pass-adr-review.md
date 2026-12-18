@@ -74,7 +74,7 @@ Each story has a **Build context** section (see the `nhs-product-backlog` skill)
 - **Data model**: the entities and fields that the story reads or writes.
 - **Pages and components**: routes, and the NHS Design System components for each page.
 - **Files to create or change**: the paths, from the project structure in the implementation skill.
-- **External dependencies**: each system, its alpha approach from ADR-001, and the configuration setting for its base URL.
+- **External dependencies**: each system, its alpha approach from ADR-001 (dependency strategy), and the configuration setting for its base URL.
 - **Synthetic data**: the records that the story needs, made with the `nhs-synthetic-data` skill.
 - **Validation commands**: the exact test and lint commands that prove the story is done.
 - **Out of scope**: what the story does not do.
