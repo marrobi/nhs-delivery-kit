@@ -66,7 +66,7 @@ Only one slice build issue is open at a time. A slice build issue has the title 
 
 **The rule:**
 
-- **Before you create a slice issue** (Step 7 of the `nhs-product-backlog` skill) **or start work on one** (the NHS Service Builder agent), run `gh issue list --state open --search "Slice in:title"` and remove the readiness issues. If another slice build issue is open, refuse, unless an exception below applies. Name that issue and the first item in its definition of done that is not met. Do not continue.
+- **Before you create a slice issue** (Step 7 of the `nhs-product-backlog` skill) **or start work on one** (the NHS Service Builder agent), run `gh issue list --state open --limit 200 --search "Slice in:title"` and remove the readiness issues. If another slice build issue is open, refuse, unless an exception below applies. Name that issue and the first item in its definition of done that is not met. Do not continue.
 - **Exception: slice 0 and slice 1.** At the start, Step 7 creates the issues for slice 0 and slice 1 together. Both can be open, but work on slice 1 starts only when the slice 0 issue is closed.
 - **Exception: parallel slices.** A slice that `user_stories/backlog.md` marks as parallel with the open slice can also be open, only when a named person chooses to start it. Record the choice in "Moves".
 - **Close the build issue** when each item in its definition of done is met (the slice issue template in the `nhs-product-backlog` skill). The last item is often the deployment on the live URL, after S10 and the apply when the slice changes Terraform. The agent that meets the last item shows the list to the user and closes the issue after the user confirms. Readiness work (S01–S12) continues after the build issue closes.
@@ -78,7 +78,7 @@ Only one slice build issue is open at a time. A slice build issue has the title 
 1. Read `docs/delivery-state.md`. If it does not exist, the next action is `start-project` (owner: the delivery lead). Stop.
 1. Read `.github/instructions/delivery-mode.instructions.md` for the mode and the playbook.
 1. Read `user_stories/backlog.md` if it exists.
-1. If `gh` is available and signed in, list the open issues and pull requests for the slices: `gh issue list --state open --search "Slice in:title"` and `gh pr list --state open`. For each current build issue, also read the pull requests that link to it, in all states, including merged and closed ones: the `cross-referenced` events in `gh api repos/{owner}/{repo}/issues/N/timeline`. If `gh` is not available, say so and use only the files.
+1. If `gh` is available and signed in, list the open issues and pull requests for the slices: `gh issue list --state open --limit 200 --search "Slice in:title"` and `gh pr list --state open --limit 200`. For each current build issue, also read the pull requests that link to it, in all states, including merged and closed ones: the `cross-referenced` events in `gh api repos/{owner}/{repo}/issues/N/timeline`. If `gh` is not available, say so and use only the files.
 
 ### Step 2 — Check the record against the facts
 
