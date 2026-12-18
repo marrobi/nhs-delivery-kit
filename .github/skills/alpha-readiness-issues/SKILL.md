@@ -110,6 +110,7 @@ S12 closes the slice. It depends on all other issues for the slice. Its acceptan
 - [ ] The audit log review in step 7 of the `azure-nhs-deploy` skill is done for the slice's deployment.
 - [ ] The high-level design, the threat model and the traceability table match the code. Each new decision has a `Draft` ADR or a named person has accepted it.
 - [ ] The backlog (`user_stories/backlog.md`) shows the slice as complete, and moves each story that the slice did not finish (Step 6b of the `nhs-product-backlog` skill).
+- [ ] The "Check for directions that are not applied" in `discovery/prompts/decision.md` finds nothing for the slice's stories and ADRs, or each item that it finds is applied with the `decision` skill in apply mode.
 - [ ] The show and tell for the slice is done, or planned with a date.
 - [ ] The slice's build issue is closed.
 

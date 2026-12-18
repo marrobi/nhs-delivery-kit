@@ -15,6 +15,7 @@ Read these files if they exist:
 
 - `discovery/raid-log.md`
 - `discovery/decision-log.md`
+- `discovery/open-questions.md`, the stories in `user_stories/` and the ADRs in `docs/adr/`, and the apply pull requests and open GitHub issues that the "Check for directions that are not applied" in `discovery/prompts/decision.md` names
 - `discovery/access-tracker.md`
 - `discovery/interface-register.md`
 - The workshop files for this week in `discovery/workshops/`

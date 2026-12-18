@@ -1,0 +1,6 @@
+id: trigger-decision-apply
+kind: trigger
+skill: decision
+prompt: The product owner answered Q-004 in today's stand-up. Apply Q-004 to the stories and ADRs that it blocked.
+should_trigger: true
+reason: Applying a direction to the work that an open question blocked is apply mode of the decision skill.

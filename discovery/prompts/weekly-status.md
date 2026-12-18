@@ -23,6 +23,8 @@ Ask me for these inputs if I did not give them:
 1. The workstreams. If I do not give them, use the default workstreams in the template.
 1. The RAID log from `discovery/raid-log.md`.
 1. The decision log from `discovery/decision-log.md`.
+1. The open questions log from `discovery/open-questions.md`, the status of each story, and the apply pull requests that the check in `discovery/prompts/decision.md` reads.
+1. For the check of directions that are not applied: the text of the "Check for directions that are not applied" section in `discovery/prompts/decision.md`, the description of each apply pull request, each story and ADR that names a `Q-` or a `DEC-`, the interface register from `discovery/interface-register.md`, and the open GitHub issues that name a `Q-` or a `DEC-`.
 1. The access tracker from `discovery/access-tracker.md`.
 1. Optional: the workshop files for this week from `discovery/workshops/`.
 1. Optional: the plan or the checklist for this week.
@@ -40,6 +42,7 @@ Ask me for these inputs if I did not give them:
 1. Find the work that was done this week.
 1. Give each workstream a RAG status and a reason.
 1. Find the open decisions with a date needed in the next 2 weeks, or in the past.
+1. Find the directions that are not applied. Use the "Check for directions that are not applied" in `discovery/prompts/decision.md`.
 1. Find the access requests that are blocked or late.
 1. Find the top 5 risks by impact and likelihood.
 1. Find the open actions from the workshop files.
@@ -76,6 +79,14 @@ Ask me for these inputs if I did not give them:
 
 | ID | Decision | Owner | Date needed |
 |---|---|---|---|
+
+## Directions not applied
+
+| ID | Item | Next step |
+|---|---|---|
+| Q-NNN | [No open or merged pull request in "Applied in", a story still "Not ready", a story or ADR that names the question, does not follow it yet and is not in an apply reference table, or a governance entry still "Pending: run [skill]"] | Apply Q-NNN with the `decision` skill in apply mode. For a "Pending" row, run the named skill on the pull request's branch, then finish the apply |
+
+[If there are none, write "None".]
 
 ## Blocked or late access
 

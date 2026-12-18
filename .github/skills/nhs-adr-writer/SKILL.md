@@ -91,6 +91,7 @@ docs/adr/
 ## References
 
 - [Links to relevant documentation, RFCs, NHS standards]
+- [For each question in `discovery/open-questions.md` that this ADR follows: Q-NNN — the direction in one sentence]
 ```
 
 ## Standard ADRs for NHS Alpha Services

@@ -140,7 +140,7 @@ Agents use task skills for repeatable procedures. Copilot can also load skills w
 | `discovery-plan` | Planning a discovery of several weeks in `discovery/plan.md`, with the weekly rhythm, checklists and the sign-off gate |
 | `workshop-prep` | Preparing a discovery workshop pack |
 | `workshop-to-actions` | Changing workshop notes into decisions, actions, RAID items and open questions |
-| `decision` | Recording a decision or an open decision in `discovery/decision-log.md`, and collating the open questions in `discovery/open-questions.md` |
+| `decision` | Recording a decision or an open decision in `discovery/decision-log.md`, collating the open questions in `discovery/open-questions.md`, and applying each direction to the stories, ADRs and RAID entries that it blocked (apply mode) |
 | `raid-and-traceability` | Keeping the RAID log and the traceability table |
 | `deferred-work-scan` | Listing the shortcuts that the team took on purpose, with a trigger to revisit each, in the RAID log. Part of the slice close-out |
 | `interface-register` | Recording external systems and access lead times |
