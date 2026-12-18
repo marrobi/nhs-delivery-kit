@@ -5,17 +5,27 @@ context: Slice 1's build pull request is merged. Slice 1 has two stories. Story 
   criterion that is not marked. GitHub is not available in this test, so use the files.
 files:
   user_stories/backlog.md: |
-    # Backlog: Book a test
+    # Build Backlog
 
-    | Slice | Title | Stories | Status | Issue |
-    |---|---|---|---|---|
-    | 1 | Book a test slot | story-001, story-002 | In progress | #10 |
-    | 2 | Change or cancel a booking | story-003 | Not started | #11 |
+    ## Slice 1 — Book a test slot
+    **Type**: Thin slice
+    **Depends on**: Slice 0
+    **Status**: In progress
+    **Issue**: #10
+    - Story 001 — Choose a test slot — Ready
+    - Story 002 — Confirm the booking — Ready
+
+    ## Slice 2 — Change or cancel a booking
+    **Type**: Journey slice
+    **Depends on**: Slice 1
+    **Status**: Not started
+    **Issue**: #11
+    - Story 003 — Cancel a booking — Ready
 
     ## Moved stories
 
-    | Story | From slice | To slice | Reason |
-    |---|---|---|---|
+    | Story | From slice | To slice | Reason | Date |
+    |---|---|---|---|---|
   user_stories/story-001-choose-slot.md: |
     # Story 001: Choose a test slot
 
