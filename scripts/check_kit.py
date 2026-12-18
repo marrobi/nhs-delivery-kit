@@ -321,8 +321,12 @@ def _inline_text(children: list[Token], describe: bool = True) -> str:
             out.append("\n")
         elif child.type == "code_inline":
             out.append("code")
-        elif child.type in ("html_inline", "image"):
-            out.append(" ")
+        elif child.type == "html_inline":
+            # Keep the line breaks of multiline HTML, so labels stay on the same line.
+            out.append(" " + "\n" * child.content.count("\n"))
+        elif child.type == "image":
+            # A word, so that no label can match across an image that spans lines.
+            out.append(" image " + "\n" * child.content.count("\n"))
     if link is not None:
         parts.extend(link)
     return "".join(parts)
