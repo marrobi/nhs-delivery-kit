@@ -1,0 +1,6 @@
+id: trigger-next-command
+kind: trigger
+skill: next
+prompt: /next
+should_trigger: true
+reason: /next asks for the one next step from the state record.

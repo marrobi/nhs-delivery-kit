@@ -1,0 +1,97 @@
+---
+name: next
+description: 'Use to get the one next step: /next, what next, next step, where are we. Reads docs/delivery-state.md and the open gates, then gives one action, its owner and the reason. Proposes only. Owns the state record and the slice checkpoints. Not for doing the step: use its skill.'
+---
+
+# Next
+
+Give the team one next action. Keep the work on the current slice. Many small steps that each look useful can take a team away from the slice; this skill and the state record stop that.
+
+This skill **proposes and does not act**. It does not edit files, create or close issues, or change the state record.
+
+## The state record
+
+`docs/delivery-state.md` is the one record of where the work is now. The `start-project` skill creates it from [templates/delivery-state.md](templates/delivery-state.md). It holds:
+
+- the phase: Discovery, Design, Build or Assessment
+- the current slice and its build issue
+- the slices in readiness: the merged slices whose S12 issue is open
+- the current checkpoint
+- the next step and its owner
+- the "Moves" table: each move, its date and who decided
+
+Do not copy the backlog, the stories or the issues into it. They stay in their owner files.
+
+## Slice checkpoints
+
+Each slice moves through these checkpoints in order. Do not skip one.
+
+| # | Checkpoint | The step that moves the slice to it |
+|---|---|---|
+| 1 | Issue created | Step 7 of the `nhs-product-backlog` skill |
+| 2 | Building | "Build a Slice" in the NHS Service Builder agent |
+| 3 | Build pull request merged | A person merges it |
+| 4 | Story gate passed | "Story gate" in the `alpha-readiness-issues` skill |
+| 5 | Readiness issues created | Step 3 of the `alpha-readiness-issues` skill |
+| 6 | Build issue closed | The step that meets the last item of the slice's definition of done (see "One slice at a time") |
+| 7 | Slice complete | S12 is closed (`references/issues.md` in the `alpha-readiness-issues` skill) |
+
+In the Discovery and Design phases, the checkpoint is the last playbook step that is done, for example "Journeys agreed" or "Backlog approved".
+
+## Update the state record
+
+Each step in the table above updates `docs/delivery-state.md` when it moves the work: it changes the current slice, the checkpoint, the next step and its owner, and adds a row to "Moves" with the date and who decided. The `start-project` skill adds the first row. Ask who decided. Do not assume that it is the user. If the record does not exist, the step tells the user to run `start-project` first.
+
+## One slice at a time
+
+Only one slice build issue is open at a time. A slice build issue has the title `Slice N — [title]`. A readiness issue (`Slice N — S..`) is not a build issue.
+
+- **Before you create a slice issue** (Step 7 of the `nhs-product-backlog` skill) **or start work on one** (the NHS Service Builder agent), run `gh issue list --state open --search "Slice in:title"` and remove the readiness issues. If another slice build issue is open, refuse. Name that issue and the first item in its definition of done that is not met. Do not continue.
+- At the start, Step 7 creates the issues for slice 0 and slice 1 together. Work on slice 1 starts only when the slice 0 issue is closed.
+- **Exception: parallel slices.** A slice that `user_stories/backlog.md` marks as parallel with the open slice can also be open, only when a named person chooses to start it. Record the choice in "Moves".
+- **Close the build issue** when each item in its definition of done is met (the slice issue template in the `nhs-product-backlog` skill). The last item is often the deployment on the live URL, after S10 and the apply when the slice changes Terraform. The agent that meets the last item shows the list to the user and closes the issue after the user confirms. Readiness work (S01–S12) continues after the build issue closes.
+
+## Workflow
+
+### Step 1 — Read the state
+
+1. Read `docs/delivery-state.md`. If it does not exist, the next action is `start-project` (owner: the delivery lead). Stop.
+1. Read `.github/instructions/delivery-mode.instructions.md` for the mode and the playbook.
+1. Read `user_stories/backlog.md` if it exists.
+1. If `gh` is available and signed in, list the open issues and pull requests for the slices: `gh issue list --state open --search "Slice in:title"` and `gh pr list --state open`. If `gh` is not available, say so and use only the files.
+
+### Step 2 — Check the record against the facts
+
+Compare the state record with the backlog, the issues and the pull requests. If they do not agree (for example, the record says "Building" but the build pull request is merged), report each difference. The next action is then to correct the record, with the step that owns the move. Do not correct it yourself.
+
+### Step 3 — Find the open gate
+
+Find the first gate that is not passed for the current slice, in this order:
+
+1. More than one slice build issue is open without a recorded parallel choice.
+1. A story in the slice is `Not ready` because of an open question.
+1. A pull request waits for CI, a review or a person to merge it.
+1. The "Story gate" is not passed.
+1. A triggered S10 or S11 is not merged, or the apply is not done.
+1. An item in the build issue's definition of done is not met.
+1. An S-issue or S12 for a slice in readiness is open.
+
+If no gate is open for the current slice, the next action is to plan the next slice with Step 7 of the `nhs-product-backlog` skill. If no slice remains, it is the assessment work in the playbook.
+
+### Step 4 — Give one action
+
+Reply with:
+
+- **Next action**: one action, and the skill or agent that does it
+- **Owner**: the role (and the name, if the state record has it)
+- **Reason**: the gate or the checkpoint that needs it
+- **Not now**: requests or ideas outside the current slice, recorded as "Record each follow-up where it is owned" in `.github/copilot-instructions.md` says
+
+Do not give a list of options. If a person must decide first, the next action is that decision, and its owner is that person.
+
+## Rules
+
+- **Propose only** — do not do the action, and do not change the state record.
+- **One action** — give the single next action, not a plan.
+- **Facts first** — use the files and the issues, not memory of the chat.
+- **Never claim a gate passed** that no record shows.

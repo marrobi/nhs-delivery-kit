@@ -51,6 +51,7 @@ S12 closes the slice. It depends on all other issues for the slice. Its acceptan
 - [ ] The backlog (`user_stories/backlog.md`) shows the slice as `Complete` (Step 6b of the `nhs-product-backlog` skill). Each story that the "Story gate" in the skill moved or split is in its new slice.
 - [ ] The show and tell for the slice is done, or planned with a date.
 - [ ] The slice's build issue is closed.
+- [ ] `docs/delivery-state.md` shows the slice as complete (checkpoint 7 in the `next` skill), with a row in "Moves" for who closed S12.
 
 ## Issue F02 — Alerting & Azure SRE Agent (optional)
 

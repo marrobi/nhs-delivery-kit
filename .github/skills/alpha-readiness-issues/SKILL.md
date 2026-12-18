@@ -52,7 +52,7 @@ Do not write or create the slice issues until each story in slice N is resolved:
 1. List each story in slice N (from `user_stories/backlog.md`) with its state: done, partly done or not started. At this point, a story is done when each acceptance criterion in its file is marked `[x]` and its code is in the slice's merged pull request. The other items in the slice's definition of done (see Step 6b of the `nhs-product-backlog` skill) can come after the readiness issues, for example the deployment after S10.
 1. For each story that is not done, stop. Follow "Complete a Slice or Move Its Stories" (Step 6b) to move it or split it. The user chooses the later slice.
 1. Continue only when each story that remains in slice N is done. Do not mark slice N `Complete` here: that happens when its whole definition of done is met.
-1. When the gate passes, tell the user that the next slice can now get its GitHub issue: the NHS Product Owner refines it and creates it with Step 7 of the `nhs-product-backlog` skill. Do not create it yourself.
+1. When the gate passes, update `docs/delivery-state.md` to "Story gate passed" (see "Update the state record" in the `next` skill). Tell the user that the next slice gets its GitHub issue when this slice's build issue is closed (see "One slice at a time" in the `next` skill): the NHS Product Owner refines it and creates it with Step 7 of the `nhs-product-backlog` skill. Do not create it yourself.
 
 ### Order of the slice issues
 
@@ -103,7 +103,7 @@ Present the issue titles and role agent/skill assignments. In `multi-week` mode,
 
 Use `gh issue create --title "..." --body-file <file> --label "..."` for each issue. Create the foundation issues in the table order in [references/issues.md](references/issues.md), and the slice issues in "Order of the slice issues". Prefix slice issue titles with the slice, for example `Slice 1 — S03 Security Review`. Do **not** use `--assignee` — the user will assign Copilot with the listed role agent on GitHub.
 
-Add a link to each new slice issue in the slice's build issue, so the slice issue shows its readiness work. Add the list of the other slice issues to S12, so that it shows what must close first.
+Add a link to each new slice issue in the slice's build issue, so the slice issue shows its readiness work. Add the list of the other slice issues to S12, so that it shows what must close first. Then update `docs/delivery-state.md` to "Readiness issues created", with the S12 issue in "Slices in readiness" (see "Update the state record" in the `next` skill). If this was the last open item in the build issue's definition of done, show the list to the user and close the build issue after the user confirms.
 
 **Assign before work starts.** The agent assigns the issue before it starts work (see "Assign the issue before work starts" in `.github/copilot-instructions.md`). To give an issue to the Copilot coding agent instead, the user assigns Copilot with the listed role agent on GitHub. In `one-per-issue`, work on one issue at a time for each assignee. In `one-per-slice`, the coordinator assigns all the slice issues before it starts, and works on one slice branch at a time.
 

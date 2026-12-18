@@ -80,7 +80,7 @@ Add S10 when the slice changes infrastructure, identity, networking or deployed 
 
 The slice's definition of done already covers unit tests, E2E tests with axe, CI and the engineering review. The loop looks for gaps. If an issue has nothing to add for the slice, close it with a short reason. Owners can approve the hazard log, the DPIA and accepted risks offline after merge, so a pending approval does not stop S12 from closing.
 
-**If slice 1 is complete and there is time**, create the next slice's issue with Step 7 of the `nhs-product-backlog` skill (NHS Product Owner). Slice 1 has passed its story gate, so the agent refines slice 2 from what you learned, and you confirm its contents. Then build it with the Day 1 [Phase 6](day1-guide.md#phase-6--build-slices-35-hours) cycle, and run its loop.
+**If slice 1's build issue is closed and there is time**, create the next slice's issue with Step 7 of the `nhs-product-backlog` skill (NHS Product Owner). Slice 1 has passed its story gate, so the agent refines slice 2 from what you learned, and you confirm its contents. Then build it with the Day 1 [Phase 6](day1-guide.md#phase-6--build-slices-35-hours) cycle, and run its loop. Run `/next` if you are not sure what comes next.
 
 ## Working Through Issues
 

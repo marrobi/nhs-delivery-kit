@@ -45,6 +45,7 @@ If the user does not know an answer, use the default from the file. Write "Owner
    - **Governance records required**: optional in `workshop-2-day` mode. Required in `multi-week` mode.
    - **Owners**: the answers.
    - **Playbook**: a link to the playbook for the mode.
+1. Create `docs/delivery-state.md` from the template in the `next` skill (`.github/skills/next/templates/delivery-state.md`), if it does not exist. Set the phase to Discovery, the current slice to "None", the next step to the first skill below and its owner. Add the first row to "Moves" with who decided to start. If the file exists, do not overwrite it.
 1. Remove the files that check the kit itself. They test the kit, not the service, and the service's own CI comes from slice 0. Do this only in a repository made from the template. Run `gh repo view --json isTemplate,isFork`:
    - If the command fails, delete nothing. Show the user the error and the fix that matches it, for example `gh auth login` or `gh repo set-default <owner>/<repo>`. Do this step again only after the fix, or leave the files if the user chooses.
    - If `isTemplate` or `isFork` is `true`, this is the kit or a fork of it. Delete nothing.
@@ -69,5 +70,6 @@ If the user does not know an answer, use the default from the file. Write "Owner
 - Make sure that the file has the frontmatter `applyTo: "**"`.
 - Make sure that each setting in the table has a value.
 - Make sure that the playbook link goes to a file that exists.
+- Make sure that `docs/delivery-state.md` exists and has a row in "Moves".
 - Make sure that the file has no real patient data, secrets or tenant IDs.
 - In a repository made from the template, make sure that no file links to a kit check file that you removed.
