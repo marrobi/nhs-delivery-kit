@@ -45,14 +45,14 @@ IDENTIFIER = re.compile(
     r"|(?i:story)[- ]\d{3}|#\d{1,5}(?![\d;]))"
     r"(?![\w-])(?!\.\w)"
 )
-# A label in brackets, or after a colon or a dash, follows the identifier.
-LABEL = re.compile(r"\s*\(\s*[^)\s]|:\s+\S|\s+[—–-]\s+\S")
+# A label in brackets, or after a colon or a dash, follows the identifier on the same line.
+LABEL = re.compile(r"[ \t]*\([ \t]*[^)\s]|:[ \t]+\S|[ \t]+[—–-][ \t]+\S")
 # The parser for the identifier check: CommonMark with GitHub tables.
 MARKDOWN = MarkdownIt("commonmark").enable("table")
-# An identifier in link text that descriptive words follow, as in "[ADR-001 dependency strategy]".
+# An identifier in link text that descriptive words follow on the same line, as in "[ADR-001 dependency strategy]".
 DESCRIBED_IDENTIFIER = re.compile(
     IDENTIFIER.pattern
-    + r"(?=\s+(?!(?:and|or)\b)(?!"
+    + r"(?=[ \t]+(?!(?:and|or)\b)(?!"
     + IDENTIFIER.pattern
     + r")[A-Za-z])"
 )
@@ -299,11 +299,11 @@ def _without_frontmatter(text: str) -> str:
     return "\n".join(lines)
 
 
-def _inline_text(children: list[Token]) -> str:
+def _inline_text(children: list[Token], describe: bool = True) -> str:
     """Return the visible text of an inline token, with code and HTML replaced.
 
-    An identifier in the link text that descriptive words follow is labelled by them.
-    Each other identifier stays, so that it still needs a label.
+    If describe is true, an identifier in the link text that descriptive words follow is
+    labelled by them. Each other identifier stays, so that it still needs a label.
     """
     parts: list[str] = []
     link: list[str] | None = None
@@ -312,7 +312,8 @@ def _inline_text(children: list[Token]) -> str:
         if child.type == "link_open":
             link = []
         elif child.type == "link_close" and link is not None:
-            parts.append(DESCRIBED_IDENTIFIER.sub("item", "".join(link)))
+            text = "".join(link)
+            parts.append(DESCRIBED_IDENTIFIER.sub("item", text) if describe else text)
             link = None
         elif child.type == "text":
             out.append(child.content)
@@ -343,7 +344,9 @@ def _owned_identifiers(path: Path, tokens: list[Token]) -> set[str]:
         ].type == ("tr_open")
         heading = token.type == "heading_open"
         if (first_cell or heading) and index + 1 < len(tokens):
-            text = _inline_text(tokens[index + 1].children or []).strip()
+            text = _inline_text(
+                tokens[index + 1].children or [], describe=False
+            ).strip()
             if match := IDENTIFIER.match(text):
                 owned.add(match.group(1))
     return owned
