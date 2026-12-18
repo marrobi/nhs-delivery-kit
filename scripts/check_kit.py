@@ -25,7 +25,14 @@ SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SKIPPED_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
-INLINE_CODE = re.compile(r"`[^`]*`")
+INLINE_CODE = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
+INLINE_CODE_SPAN = re.compile(INLINE_CODE.pattern, re.DOTALL)
+# An indented code block starts after a blank line that does not follow a list item.
+INDENTED_CODE = re.compile(r"^(?: {4}|\t)\s*\S")
+LIST_CONTEXT = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s|^(?: {2,}|\t)")
+LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
+QUOTE = re.compile(r"^\s*(?:>\s?)+")
+TABLE_DELIMITER = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 PATH_REF = re.compile(r"`((?:\.github|evals)/[A-Za-z0-9_./-]*[A-Za-z0-9_])`")
@@ -35,14 +42,23 @@ PLACEHOLDER = re.compile(r"NNN|YYYY|<|>|\*|\{|\}")
 # a label" in .github/copilot-instructions.md.
 IDENTIFIER = re.compile(
     r"(?<![\w/#&-])"
-    r"((?:Q|DEC|HAZ|R|A|I|D|ADR|TH|UC|IF|RA|AR|FR|NFR|ACT)-\d{2,4}"
+    r"((?:Q|DEC|HAZ|R|A|I|D|P|C|ADR|TH|UC|IF|RA|AR|FR|NFR|ACT)-\d{2,4}"
     r"|(?i:story)[- ]\d{3}|#\d{1,5}(?![\d;]))"
     r"(?![\w-])(?!\.\w)"
 )
 # A label in brackets, or after a colon or a dash, follows the identifier.
 LABEL = re.compile(r"\s*\(\s*[^)\s]|:\s+\S|\s+[—–-]\s+\S")
-MARKDOWN_LINK = re.compile(r"\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\]|(?![(\[:]))")
+MARKDOWN_LINK = re.compile(
+    r"\[[^\]]*\]"
+    r"(?:\(\s*(?:<[^>]*>|[^)\s]*)(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*\)"
+    r"|\[[^\]]*\]|(?![(\[:]))"
+)
+# An identifier in link text that descriptive words follow, as in "[ADR-001 dependency strategy]".
+DESCRIBED_IDENTIFIER = re.compile(
+    IDENTIFIER.pattern + r"(?=\s+(?!(?:and|or)\b)[A-Za-z])"
+)
 EMPHASIS = re.compile(r"\*+|(?<!\w)_+|_+(?!\w)")
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 LINK_DEFINITION = re.compile(r"\[[^\]]+\]:\s")
 
 # Files that the kit's skills generate in a service repository. They do not exist in the kit.
@@ -148,18 +164,38 @@ def markdown_files() -> list[Path]:
 
 
 def prose_lines(text: str) -> list[str]:
-    """Return the lines of a Markdown file, with fenced code blocks blanked out."""
+    """Return the lines of a Markdown file, with fenced and indented code blanked out."""
     lines: list[str] = []
     fence = ""
+    indented = False
+    previous = ""
+    last_text = ""
     for line in text.splitlines():
-        match = FENCE.match(line)
+        inner = QUOTE.sub("", line)
+        match = FENCE.match(inner)
         marker = match.group(1) if match else ""
+        closing = (
+            marker
+            and fence
+            and marker[0] == fence[0]
+            and len(marker) >= len(fence)
+            and not inner[match.end() :].strip()
+        )
         if marker and not fence:
             fence = marker
-        elif marker and marker[0] == fence[0] and len(marker) >= len(fence):
+        elif closing:
             fence = ""
         else:
-            lines.append("" if fence else line)
+            code = (
+                not fence
+                and INDENTED_CODE.match(line)
+                and (indented or (previous == "" and not LIST_CONTEXT.match(last_text)))
+            )
+            indented = bool(code) or (indented and not line.strip())
+            if line.strip():
+                last_text = line if not code else last_text
+            previous = line.strip()
+            lines.append("" if fence or code else line)
             continue
         lines.append("")
     return lines
@@ -246,37 +282,110 @@ def check_references(skill_names: set[str], errors: list[str]) -> None:
 def _link_text(match: re.Match[str]) -> str:
     """Keep the visible text of a link.
 
-    A link whose text is only identifiers keeps them, so that each one still needs a label.
-    In a descriptive link, the identifiers are part of the label and are not checked.
+    An identifier in the link text that is followed by descriptive words is labelled by
+    them. Each other identifier stays, so that it still needs a label.
     """
     text = match.group(0)[1 : match.group(0).index("]")]
-    rest = re.sub(r"\b(?:and|or)\b", "", IDENTIFIER.sub("", text))
-    if IDENTIFIER.search(text) and not re.search(r"\w", rest):
-        return text
-    return IDENTIFIER.sub("item", text)
+    return DESCRIBED_IDENTIFIER.sub("item", text)
+
+
+def _table_lines(lines: list[str]) -> set[int]:
+    """Return the indexes of table lines, also of tables with no outer pipes."""
+    table: set[int] = set()
+    for index, line in enumerate(lines):
+        if not TABLE_DELIMITER.match(QUOTE.sub("", line)) or index == 0:
+            continue
+        table.update({index - 1, index})
+        for after in range(index + 1, len(lines)):
+            if "|" not in lines[after]:
+                break
+            table.add(after)
+    return table
+
+
+def _owned_identifiers(path: Path, lines: list[str], table: set[int]) -> set[str]:
+    """Return the identifiers that this file defines: it is their owner file."""
+    owned: set[str] = set()
+    adr = re.match(r"(\d{3})-", path.name)
+    if adr and path.parent.name == "adr":
+        owned.add(f"ADR-{adr.group(1)}")
+    for index, line in enumerate(lines):
+        stripped = QUOTE.sub("", line).strip()
+        heading = HEADING.match(stripped)
+        if heading and (match := IDENTIFIER.match(heading.group(1))):
+            owned.add(match.group(1))
+        if index in table and (match := IDENTIFIER.match(stripped.lstrip("| "))):
+            owned.add(match.group(1))
+    return owned
+
+
+def _paragraphs(lines: list[str], table: set[int]) -> list[tuple[int, int]]:
+    """Return the (start, end) line ranges of the paragraphs, list items and headings."""
+    blocks: list[tuple[int, int]] = []
+    start = None
+    for index, line in enumerate(lines + [""]):
+        inner = QUOTE.sub("", line)
+        separator = not inner.strip() or index in table
+        heading = bool(HEADING.match(inner.strip()))
+        if start is not None and (separator or heading or LIST_ITEM.match(inner)):
+            blocks.append((start, index))
+            start = None
+        if heading:
+            blocks.append((index, index + 1))
+        elif not separator and start is None:
+            start = index
+    return blocks
+
+
+def _mask_code_spans(lines: list[str], table: set[int]) -> list[str]:
+    """Replace inline code with "code", also a span that goes across lines.
+
+    A span stays in one paragraph, list item or heading, so each of them is masked as one
+    block. The line count does not change.
+    """
+    masked = [
+        INLINE_CODE.sub("code", line) if index in table else line
+        for index, line in enumerate(lines)
+    ]
+    for start, end in _paragraphs(lines, table):
+        block = INLINE_CODE_SPAN.sub(
+            lambda m: "code" + "\n" * m.group(0).count("\n"),
+            "\n".join(lines[start:end]),
+        )
+        masked[start:end] = block.split("\n")
+    return masked
 
 
 def check_identifiers(errors: list[str]) -> None:
     """Find identifiers in prose that have no label.
 
     An identifier in a link also needs a label, unless the link text says what the item is.
-    Tables, code blocks, inline code, link definitions and the headings that define an item
-    are not checked.
+    Tables, code blocks, inline code, HTML comments, link definitions, the headings that
+    define an item and the identifiers that the file itself defines are not checked.
     """
     for path in markdown_files():
-        for number, line in enumerate(
-            prose_lines(path.read_text(encoding="utf-8")), start=1
-        ):
-            stripped = line.strip().lstrip("> ")
-            if stripped.startswith("|") or LINK_DEFINITION.match(stripped):
+        lines = prose_lines(path.read_text(encoding="utf-8"))
+        table = _table_lines(lines)
+        owned = _owned_identifiers(path, lines, table)
+        code_free = HTML_COMMENT.sub(
+            lambda m: " " + "\n" * m.group(0).count("\n"),
+            "\n".join(_mask_code_spans(lines, table)),
+        ).split("\n")
+        for number, line in enumerate(lines, start=1):
+            stripped = QUOTE.sub("", line).strip()
+            if (
+                number - 1 in table
+                or stripped.startswith("|")
+                or LINK_DEFINITION.match(stripped)
+            ):
                 continue
             heading = HEADING.match(stripped)
             if heading and IDENTIFIER.match(heading.group(1)):
                 continue
-            plain = EMPHASIS.sub("", INLINE_CODE.sub("code", line))
+            plain = EMPHASIS.sub("", code_free[number - 1])
             text = MARKDOWN_LINK.sub(_link_text, plain)
             for match in IDENTIFIER.finditer(text):
-                if LABEL.match(text, match.end()):
+                if match.group(1) in owned or LABEL.match(text, match.end()):
                     continue
                 errors.append(
                     f"{rel(path)}:{number}: {match.group(1)} has no label. "
