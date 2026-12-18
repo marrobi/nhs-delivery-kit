@@ -118,7 +118,7 @@ Ask me for these inputs if I did not give them:
 
 - Apply only a direction that has a named person in "Decided by". If there is no name, stop and tell me.
 - Do not change the direction. If a reference shows that the direction is wrong or not complete, add a new question. Do not change the old one. The one exception is when a named person gives the answer to an "Assumed" question (see the first step of the method).
-- Change the text of a `Draft` ADR only, and keep it `Draft`. For a `Proposed` or `Accepted` ADR, draft a new ADR that supersedes it with the `nhs-adr-writer` skill.
+- Change the text of a `Draft` ADR only, and keep it `Draft`. For a `Proposed` or `Accepted` ADR, draft a new ADR that supersedes it with the `nhs-adr-writer` skill. In the reference table, give the old ADR the status "Superseded by ADR-MMM, acceptance pending", and the new ADR its own "Applied" row.
 - Do not change the hazard log, the DPIA or the threat model in apply mode, and do not run their owning skills in the same run, also when I ask you to update everything. Tell me to run the owning skill on the same branch as a separate step. The owning skills draft the change, and their owners approve offline (see `.github/instructions/governance-records.instructions.md`).
 - Do not close a GitHub issue or a pull request, also when I ask you to. For each one, write "I propose to close #N when the pull request merges." Do not offer to close it yourself or to change a governance record directly.
 
@@ -139,8 +139,8 @@ Ask me for these inputs if I did not give them:
 1. List each hazard, DPIA entry and threat that the direction changes, with the reason and the owner role that approves it. Tell me to run the `dcb0129-hazard-log`, `nhs-dpia` or `threat-model` skill on the same branch, so that the draft change is in the same pull request. Until the skill has drafted the change, its row in the reference table has the status "Pending: run [skill]". That skill keeps the entry "Open risk — acceptance pending", or at its first status, until the owner approves it offline.
 1. For each GitHub issue that waits only for the direction, write a comment with the direction, who gave it and the pull request. Propose to close the issue.
 1. Put all the changes in one pull request with the title "Apply Q-NNN: [short title]". Its description names the source of the direction (a meeting, a chat or an issue) and the person who gave it, and has a table with each reference that you found, also the references that need no change, and each record that this apply adds, for example a new `A-` row.
-1. Write the pull request in "Applied in". If no reference needs a change, write the pull request and "(nothing to apply)". Change the status to "Closed" when each reference in the table is applied, has the reason that it needs no change, or is an issue with the status "Proposed". A row with "Pending: run [skill]" keeps the status "Direction given". An "Assumed" question keeps the status "Assumed" after the apply, until a named person gives the answer. Then apply the answer (see the first step).
-1. Do not merge the pull request while a row has "Pending: run [skill]". To finish the apply of an open pull request, work on its branch. Do not search again or open a new pull request. Do each step above that is not done: the issue comments, the pull request in "Applied in" and the status. For each "Pending" row, after the owning skill finishes on that branch, check that the entry is drafted, change the row to "Applied, owner approval pending", and, for a "Direction given" question, change the status to "Closed" if no "Pending" row is left. An owner approval that is not yet given does not keep the question open: the governance review tracks it.
+1. Write the pull request in "Applied in". If no reference needs a change, write the pull request and "(nothing to apply)". Change the status to "Closed" when each reference in the table is applied, has the reason that it needs no change, is an old ADR with the status "Superseded by ADR-MMM, acceptance pending", or is an issue with the status "Proposed". The ADR lifecycle in the `nhs-adr-writer` skill tracks the acceptance of the new ADR. A row with "Pending: run [skill]" keeps the status "Direction given". An "Assumed" question keeps the status "Assumed" after the apply, until a named person gives the answer. Then apply the answer (see the first step).
+1. Do not merge the pull request while a row has "Pending: run [skill]". To finish the apply of an open pull request, work on its branch. Do not search again or open a new pull request. If the "Check for directions that are not applied" names a reference that is not in the table, draft its change on the same branch and add it to the table. Do each step above that is not done: the issue comments, the pull request in "Applied in" and the status. For each "Pending" row, after the owning skill finishes on that branch, check that the entry is drafted, change the row to "Applied, owner approval pending", and, for a "Direction given" question, change the status to "Closed" if no "Pending" row is left. An owner approval that is not yet given does not keep the question open: the governance review tracks it.
 
 ### Output template for apply mode
 
@@ -154,7 +154,9 @@ Ask me for these inputs if I did not give them:
 | Reference | Change | Status |
 |---|---|---|
 | story-NNN | [acceptance criteria changed; Not ready -> Ready] | Applied |
-| ADR-NNN | [Draft ADR text changed, or new ADR that supersedes it] | Applied |
+| ADR-NNN | [Draft ADR text changed] | Applied |
+| ADR-NNN | [Proposed or Accepted ADR, not changed: the new Draft ADR-MMM supersedes it] | Superseded by ADR-MMM, acceptance pending |
+| ADR-MMM | [new Draft ADR that supersedes ADR-NNN] | Applied |
 | A-NNN | [closed: answered by Q-NNN] | Applied |
 | HAZ-NNN | [why it changes] | Pending: run dcb0129-hazard-log. Then: Applied, owner approval pending: Clinical Safety Officer |
 | story-NNN | [names the question, but needs no change, and why] | No change |
@@ -177,7 +179,7 @@ Use this check in the weekly status report, in the slice close-out and after eac
 
 1. A question with the status "Direction given" or "Assumed", an empty "Applied in", and no open pull request with the title "Apply Q-NNN".
 1. A story that is still "Not ready" because of a question that has a direction, and is not in the reference table of a pull request in "Applied in", or of an open pull request with the title "Apply Q-NNN".
-1. A story or an ADR that names a question with a direction, or one of its `DEC-` identifiers, but has not changed since the date in "Decided by", and is not in the reference table of a pull request in "Applied in", or of an open pull request with the title "Apply Q-NNN".
+1. A story or an ADR that names a question with a direction, or one of its `DEC-` identifiers, and is not in the reference table of a pull request in "Applied in", or of an open pull request with the title "Apply Q-NNN". Show it also if it changed after the date in "Decided by": that change can be about something else. Do not show a story that lists the `Q-` in "Answered questions", or an ADR that was first added on or after the date in "Decided by" (`git log --diff-filter=A --format=%cs -- <file>`). These were written to follow the direction.
 1. A row in the RAID log or the interface register, or an open GitHub issue, that names a question with a direction, or one of its `DEC-` identifiers, and is not in the reference table of a pull request in "Applied in", or of an open pull request with the title "Apply Q-NNN". Search the open issues with `gh issue list --state open --search "Q-NNN"`, and repeat for each `DEC-`. Do not count the issue that an apply pull request names with `Closes #N` or `Part of #N`.
 1. A row with the status "Pending: run [skill]" in the reference table of a pull request in "Applied in", or of an open pull request with the title "Apply Q-NNN".
 

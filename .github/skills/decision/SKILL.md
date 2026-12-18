@@ -32,7 +32,7 @@ Ask for the missing facts with the ask questions tool, if it is available. Other
 - Make sure that a decision with the status "Decided" has a named person in "Decided by".
 - In collate mode, make sure that each question with a direction has a named person in "Decided by", and that each linked decision links both ways.
 - Make sure that the table still has the same columns as the template.
-- After a collate or an apply, run the "Check for directions that are not applied" in the prompt file on `discovery/open-questions.md`, `discovery/decision-log.md`, `user_stories/`, `docs/adr/`, `discovery/raid-log.md`, `discovery/interface-register.md`, the open GitHub issues and the apply pull requests that the check names. Use `git log -1 --format=%cs -- <file>` for the date that a story or an ADR last changed. Show each item that you find.
+- After a collate or an apply, run the "Check for directions that are not applied" in the prompt file on `discovery/open-questions.md`, `discovery/decision-log.md`, `user_stories/`, `docs/adr/`, `discovery/raid-log.md`, `discovery/interface-register.md`, the open GitHub issues and the apply pull requests that the check names. Show each item that you find.
 
 ## Collate mode
 
@@ -63,4 +63,4 @@ Use apply mode straight after a question gets the status "Direction given" or "A
 1. Commit the changes. Open one pull request with the title "Apply Q-NNN: [short title]", and name the issue as `.github/copilot-instructions.md` says. Its description has the apply output from the prompt file. Its reference table also lists each record that this apply adds, for example a new `A-` row.
 1. For each GitHub issue that waits only for the direction, add a comment with `gh issue comment` that links the pull request. Do not close it.
 1. Commit the pull request link in "Applied in", and the status, to the same branch.
-1. If a row is "Pending: run [skill]", do not merge the pull request. To finish the apply of an open pull request, check out its branch and do each step above that is not done: the issue comments, the link in "Applied in" and the status. For each "Pending" row, after the user runs that skill on the branch, check the entry, update the row in the pull request description with `gh pr edit`, and commit the new status. Do not search again or open a new pull request.
+1. If a row is "Pending: run [skill]", do not merge the pull request. To finish the apply of an open pull request, check out its branch and do each step above that is not done: the issue comments, the link in "Applied in" and the status. For each "Pending" row, after the user runs that skill on the branch, check the entry, update the row in the pull request description with `gh pr edit`, and commit the new status. Do not search again or open a new pull request. If the "Check for directions that are not applied" names a reference that is not in the table, draft its change on the same branch and add it to the table.

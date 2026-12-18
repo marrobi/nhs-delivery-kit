@@ -24,7 +24,7 @@ Ask me for these inputs if I did not give them:
 1. The RAID log from `discovery/raid-log.md`.
 1. The decision log from `discovery/decision-log.md`.
 1. The open questions log from `discovery/open-questions.md`, the status of each story, and the apply pull requests that the check in `discovery/prompts/decision.md` reads.
-1. For the check of directions that are not applied: the text of the "Check for directions that are not applied" section in `discovery/prompts/decision.md`, the description of each apply pull request, each story and ADR that names a `Q-` or a `DEC-`, with the date of its last change (for example from `git log -1 --format=%cs -- <file>`), the interface register from `discovery/interface-register.md`, and the open GitHub issues that name a `Q-` or a `DEC-`.
+1. For the check of directions that are not applied: the text of the "Check for directions that are not applied" section in `discovery/prompts/decision.md`, the description of each apply pull request, each story and ADR that names a `Q-` or a `DEC-`, with the date that each ADR was first added (from `git log --diff-filter=A --format=%cs -- <file>`), the interface register from `discovery/interface-register.md`, and the open GitHub issues that name a `Q-` or a `DEC-`.
 1. The access tracker from `discovery/access-tracker.md`.
 1. Optional: the workshop files for this week from `discovery/workshops/`.
 1. Optional: the plan or the checklist for this week.
@@ -84,7 +84,7 @@ Ask me for these inputs if I did not give them:
 
 | ID | Item | Next step |
 |---|---|---|
-| Q-NNN | [Empty "Applied in", a story still "Not ready", a story or ADR not changed since the direction, or a governance entry still "Pending: run [skill]"] | Apply Q-NNN with the `decision` skill in apply mode. For a "Pending" row, run the named skill on the pull request's branch, then finish the apply |
+| Q-NNN | [Empty "Applied in", a story still "Not ready", a story or ADR that names the question, does not follow it yet and is not in an apply reference table, or a governance entry still "Pending: run [skill]"] | Apply Q-NNN with the `decision` skill in apply mode. For a "Pending" row, run the named skill on the pull request's branch, then finish the apply |
 
 [If there are none, write "None".]
 
