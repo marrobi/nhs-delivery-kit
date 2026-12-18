@@ -24,6 +24,7 @@ Ask me for these inputs if I did not give them:
 1. The RAID log from `discovery/raid-log.md`.
 1. The decision log from `discovery/decision-log.md`.
 1. The open questions log from `discovery/open-questions.md`, the status of each story, and the apply pull requests that the check in `discovery/prompts/decision.md` reads.
+1. For the check of directions that are not applied: the text of the "Check for directions that are not applied" section in `discovery/prompts/decision.md`, the description of each apply pull request, and each story and ADR that names a `Q-`, with the date of its last change (for example from `git log -1 --format=%cs -- <file>`).
 1. The access tracker from `discovery/access-tracker.md`.
 1. Optional: the workshop files for this week from `discovery/workshops/`.
 1. Optional: the plan or the checklist for this week.

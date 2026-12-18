@@ -27,7 +27,7 @@ This file is the only list of open questions. The collate method in `discovery/p
 | Date needed | The date that we need the direction. Write "Date needed" if it is not known |
 | Direction | The answer, or the direction that the team gives. Write `Assumption:` before an assumption that the team agrees to use until the answer is known |
 | Decided by | The named person who gave the direction, and the date |
-| Linked decision | The `DEC-` identifier, if the direction is a decision for the decision log |
+| Linked decision | The `DEC-` identifier, if the direction is a decision for the decision log. If a later answer supersedes it, keep the old identifier and add the new one, for example "DEC-003 (superseded), DEC-007" |
 | Applied in | The pull request that applies the direction to the work that it blocked, with "(nothing to apply)" if no reference needed a change. Leave it empty until apply mode runs |
 | Status | Open, Direction given, Assumed or Closed |
 
