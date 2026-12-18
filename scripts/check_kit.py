@@ -25,7 +25,10 @@ SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SKIPPED_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
-INLINE_CODE = re.compile(r"`[^`]*`")
+INLINE_CODE = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
+# An indented code block starts after a blank line that does not follow a list item.
+INDENTED_CODE = re.compile(r"^(?: {4}|\t)\s*\S")
+LIST_CONTEXT = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s|^(?: {2,}|\t)")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
 PATH_REF = re.compile(r"`((?:\.github|evals)/[A-Za-z0-9_./-]*[A-Za-z0-9_])`")
@@ -148,9 +151,12 @@ def markdown_files() -> list[Path]:
 
 
 def prose_lines(text: str) -> list[str]:
-    """Return the lines of a Markdown file, with fenced code blocks blanked out."""
+    """Return the lines of a Markdown file, with fenced and indented code blanked out."""
     lines: list[str] = []
     fence = ""
+    indented = False
+    previous = ""
+    last_text = ""
     for line in text.splitlines():
         match = FENCE.match(line)
         marker = match.group(1) if match else ""
@@ -159,7 +165,16 @@ def prose_lines(text: str) -> list[str]:
         elif marker and marker[0] == fence[0] and len(marker) >= len(fence):
             fence = ""
         else:
-            lines.append("" if fence else line)
+            code = (
+                not fence
+                and INDENTED_CODE.match(line)
+                and (indented or (previous == "" and not LIST_CONTEXT.match(last_text)))
+            )
+            indented = bool(code) or (indented and not line.strip())
+            if line.strip():
+                last_text = line if not code else last_text
+            previous = line.strip()
+            lines.append("" if fence or code else line)
             continue
         lines.append("")
     return lines
