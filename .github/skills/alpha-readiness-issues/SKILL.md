@@ -1,6 +1,6 @@
 ---
 name: alpha-readiness-issues
-description: 'Use after a slice is built to plan readiness issues. Foundation: CI/CD hardening, alerting and SRE Agent, infra review, runbook. Slice: tests, quality, security, threat model, accessibility, performance, content, clinical safety, DPIA, GDS, close-out. Not for issue work: use its agent and skill.'
+description: 'Use after a slice is built and its stories are done or moved, to plan readiness issues. Foundation: CI/CD, alerting, SRE Agent, infra review, runbook. Slice: tests, quality, security, threat model, accessibility, performance, content, clinical safety, DPIA, GDS, close-out. Not for issue work: use its agent and skill.'
 ---
 
 # Alpha Readiness Issues
@@ -45,6 +45,14 @@ Read `.github/instructions/delivery-mode.instructions.md`.
 
 Scope each issue to slice N: its stories, its pages and endpoints, its external dependencies, and its commit range (from the merged pull request). Do not review or rewrite the rest of the service, except where slice N changed it.
 
+### Story gate
+
+Do not write or create the slice issues until each story in slice N is resolved:
+
+1. List each story in slice N (from `user_stories/backlog.md`) with its state: done, partly done or not started. At this point, a story is done when each acceptance criterion in its file is marked `[x]` and its code is in the slice's merged pull request. The other items in the slice's definition of done (see Step 6b of the `nhs-product-backlog` skill) can come after the readiness issues, for example the deployment after S10.
+1. For each story that is not done, stop. Follow "Complete a Slice or Move Its Stories" (Step 6b) to move it or split it. The user chooses the later slice.
+1. Continue only when each story that remains in slice N is done. Do not mark slice N `Complete` here: that happens when its whole definition of done is met.
+
 ### Order of the slice issues
 
 Create and deliver the slice issues in this order:
@@ -80,7 +88,7 @@ If subagents are not available, use a new session for each issue, on the same br
 
 ### Step 1 — Read the Codebase
 
-Read `tech-stack.instructions.md`, `org-standards.instructions.md`, the ADRs, the backlog, the user stories, and scan actual code (routers, pages, config). In slice mode, read the slice issue, its stories and the actual patch of its merged pull request with `gh pr diff <number>`. Also use `gh pr view <number> --json files,commits,mergeCommit` for file and commit metadata; metadata is not a substitute for the patch. Summarise findings and **wait for user confirmation** before proceeding.
+Read `tech-stack.instructions.md`, `org-standards.instructions.md`, the ADRs, the backlog, the user stories, and scan actual code (routers, pages, config). In slice mode, read the slice issue, its stories and the actual patch of its merged pull request with `gh pr diff <number>`. Also use `gh pr view <number> --json files,commits,mergeCommit` for file and commit metadata; metadata is not a substitute for the patch. Then run the "Story gate". Summarise findings and **wait for user confirmation** before proceeding.
 
 ### Step 2 — Generate Issues
 

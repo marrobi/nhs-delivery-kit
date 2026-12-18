@@ -48,7 +48,7 @@ S12 closes the slice. It depends on all other issues for the slice. Its acceptan
 - [ ] The `deferred-work-scan` skill has run on the slice's changes. Each shortcut that the team confirms is in the RAID log with an owner and a trigger to revisit it. Each gap in clinical safety, security, data protection or accessibility is an open finding in its owner record, not deferred work.
 - [ ] The audit log review in step 7 of the `azure-nhs-deploy` skill is done for the slice's deployment.
 - [ ] The high-level design, the threat model and the traceability table match the code. Each new decision has a `Draft` ADR or a named person has accepted it.
-- [ ] The backlog (`user_stories/backlog.md`) shows the slice as complete, and moves each story that the slice did not finish (Step 6b of the `nhs-product-backlog` skill).
+- [ ] The backlog (`user_stories/backlog.md`) shows the slice as `Complete` (Step 6b of the `nhs-product-backlog` skill). Each story that the "Story gate" in the skill moved or split is in its new slice.
 - [ ] The show and tell for the slice is done, or planned with a date.
 - [ ] The slice's build issue is closed.
 

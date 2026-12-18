@@ -57,7 +57,7 @@ Then finish the slice:
 2. Make sure that CI passes.
 3. Stop. Report the pull request number and the validation results for the engineering review (see below).
 4. If the slice changes Terraform, do not apply it until the security gate in the `azure-nhs-deploy` skill passes.
-5. After a person merges the pull request, tell the user to create the readiness issues for the slice with the `alpha-readiness-issues` skill in slice mode. If the slice changes Terraform, its readiness issue S10 must pass before the apply.
+5. After a person merges the pull request, tell the user to create the readiness issues for the slice with the `alpha-readiness-issues` skill in slice mode. Its "Story gate" runs first: each story in the slice must be done or moved. If the slice changes Terraform, its readiness issue S10 must pass before the apply.
 6. After the deployment, check that the deploy workflow passes and the slice works end to end on the live URL.
 7. Close the slice issue and mark the slice `Complete` in `user_stories/backlog.md` only when every item in the issue's definition of done is met, for each story in the slice.
 
