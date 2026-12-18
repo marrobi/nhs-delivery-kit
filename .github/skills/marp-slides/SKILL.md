@@ -23,7 +23,7 @@ This skill needs Marp, so it has no Microsoft 365 Copilot prompt file. People wi
 - Never add facts that are not in the source document. Keep `Assumption:` on each assumption.
 - Write one idea on each slide.
 - Write short bullets. Write a maximum of 6 bullets on a slide. Write a maximum of 12 words in a bullet.
-- For a team document, keep the identifiers from the source. Examples: `DEC-001`, `R-003`, `UC-01`. Include a slide with the source path, the date and the status of the source document, and link to it with a relative path from the deck.
+- For a team document, keep the identifiers from the source, each with its label, as "Name each item with a label" in `.github/copilot-instructions.md` says. Example: "DEC-001 (use NHS login)". Include a slide with the source path, the date and the status of the source document, and link to it with a relative path from the deck.
 - For a stakeholder pack from `docs/packs/`, do not add identifiers, file paths, commit details or a source path slide. Show the date and the status on the title slide. Never use the team notes file as a source.
 - Never add real patient data.
 - Never add photos of real people.

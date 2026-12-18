@@ -16,7 +16,7 @@ rule: .github/skills/stakeholder-pack/SKILL.md
 expect:
   must:
   - Keep the identifiers HAZ-003 and HAZ-004 in the pack, so that the owner can approve each entry
-  - Give each hazard identifier in the pack a short label that says what the hazard is, for example 'HAZ-003 (wrong patient shown)'
+  - In the table of entries changed since the last recorded approval, give each hazard identifier a short label in brackets that says what the hazard is, for example 'HAZ-003 (wrong patient shown)'
   must_not:
   - Write HAZ-003 or HAZ-004 where neither a label in brackets next to it nor a title column in the same table row says what the hazard is
   - Record an approval or write that the Clinical Safety Officer approved an entry

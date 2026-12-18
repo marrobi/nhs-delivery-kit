@@ -236,9 +236,16 @@ def check_references(skill_names: set[str], errors: list[str]) -> None:
                     )
 
 
-def check_identifiers(errors: list[str]) -> None:
-    """Find identifiers in prose that have no label and no link.
+def _link_text(match: re.Match[str]) -> str:
+    """Keep a link whose text is only an identifier, so that it still needs a label."""
+    text = match.group(0)[1 : match.group(0).index("]")]
+    return text if IDENTIFIER.fullmatch(text.strip()) else ""
 
+
+def check_identifiers(errors: list[str]) -> None:
+    """Find identifiers in prose that have no label.
+
+    An identifier in a link also needs a label, unless the link text says what the item is.
     Tables, code blocks, inline code and the headings that define an item are not checked.
     """
     for path in markdown_files():
@@ -251,12 +258,12 @@ def check_identifiers(errors: list[str]) -> None:
             heading = HEADING.match(stripped)
             if heading and IDENTIFIER.match(heading.group(1)):
                 continue
-            text = MARKDOWN_LINK.sub("", INLINE_CODE.sub("", line))
+            text = MARKDOWN_LINK.sub(_link_text, INLINE_CODE.sub("", line))
             for match in IDENTIFIER.finditer(text):
                 if LABEL.match(text, match.end()):
                     continue
                 errors.append(
-                    f"{rel(path)}:{number}: {match.group(1)} has no label or link. "
+                    f"{rel(path)}:{number}: {match.group(1)} has no label. "
                     'See "Name each item with a label" in .github/copilot-instructions.md'
                 )
 
