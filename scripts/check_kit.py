@@ -47,6 +47,10 @@ IDENTIFIER = re.compile(
 # A label in brackets, or after a colon or a dash, follows the identifier.
 LABEL = re.compile(r"\s*\(\s*[^)\s]|:\s+\S|\s+[—–-]\s+\S")
 MARKDOWN_LINK = re.compile(r"\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\]|(?![(\[:]))")
+# An identifier in link text that descriptive words follow, as in "[ADR-001 dependency strategy]".
+DESCRIBED_IDENTIFIER = re.compile(
+    IDENTIFIER.pattern + r"(?=\s+(?!(?:and|or)\b)[A-Za-z])"
+)
 EMPHASIS = re.compile(r"\*+|(?<!\w)_+|_+(?!\w)")
 LINK_DEFINITION = re.compile(r"\[[^\]]+\]:\s")
 
@@ -263,14 +267,11 @@ def check_references(skill_names: set[str], errors: list[str]) -> None:
 def _link_text(match: re.Match[str]) -> str:
     """Keep the visible text of a link.
 
-    A link whose text is only identifiers keeps them, so that each one still needs a label.
-    In a descriptive link, the identifiers are part of the label and are not checked.
+    An identifier in the link text that is followed by descriptive words is labelled by
+    them. Each other identifier stays, so that it still needs a label.
     """
     text = match.group(0)[1 : match.group(0).index("]")]
-    rest = re.sub(r"\b(?:and|or)\b", "", IDENTIFIER.sub("", text))
-    if IDENTIFIER.search(text) and not re.search(r"\w", rest):
-        return text
-    return IDENTIFIER.sub("item", text)
+    return DESCRIBED_IDENTIFIER.sub("item", text)
 
 
 def _table_lines(lines: list[str]) -> set[int]:
