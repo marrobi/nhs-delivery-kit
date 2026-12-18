@@ -24,7 +24,7 @@ MAX_DESCRIPTION_LENGTH = 1024
 SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 SKIPPED_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 
-FENCE = re.compile(r"^\s*(```|~~~)")
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 INLINE_CODE = re.compile(r"`[^`]*`")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
@@ -41,7 +41,7 @@ IDENTIFIER = re.compile(
 )
 # A label in brackets, or after a colon or a dash, follows the identifier.
 LABEL = re.compile(r"\s*\(\s*[^)\s]|:\s+\S|\s+[—–-]\s+\S")
-MARKDOWN_LINK = re.compile(r"\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])")
+MARKDOWN_LINK = re.compile(r"\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\]|(?![(\[:]))")
 EMPHASIS = re.compile(r"\*+|(?<!\w)_+|_+(?!\w)")
 LINK_DEFINITION = re.compile(r"\[[^\]]+\]:\s")
 
@@ -150,13 +150,18 @@ def markdown_files() -> list[Path]:
 def prose_lines(text: str) -> list[str]:
     """Return the lines of a Markdown file, with fenced code blocks blanked out."""
     lines: list[str] = []
-    in_fence = False
+    fence = ""
     for line in text.splitlines():
-        if FENCE.match(line):
-            in_fence = not in_fence
-            lines.append("")
+        match = FENCE.match(line)
+        marker = match.group(1) if match else ""
+        if marker and not fence:
+            fence = marker
+        elif marker and marker[0] == fence[0] and len(marker) >= len(fence):
+            fence = ""
+        else:
+            lines.append("" if fence else line)
             continue
-        lines.append("" if in_fence else line)
+        lines.append("")
     return lines
 
 
