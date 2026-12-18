@@ -51,7 +51,7 @@ Each slice moves through these checkpoints in order. Do not skip one. Slice 0 ha
 
 ## Update the state record
 
-Each step in the tables above updates `docs/delivery-state.md` when it moves the work: it changes the phase or the current slice, the checkpoint, the next step and its owner, and adds a row to "Moves" with the date and who decided. At checkpoint 6, the slice moves from "Current slice" to "Slices in readiness". At checkpoint 7, it leaves "Slices in readiness". The `start-project` skill adds the first row. Ask who decided. Do not assume that it is the user. If the record does not exist, the step tells the user to run `start-project` first.
+Each step in the tables above updates `docs/delivery-state.md` when it moves the work: it changes the phase or the current slice, the checkpoint, the next step and its owner, and adds a row to "Moves" with the date and who decided. At checkpoint 6, the slice moves from "Current slice" to "Slices in readiness". At checkpoint 7, it leaves "Slices in readiness". Slice 0 has no readiness issues: at checkpoint 6 it leaves "Current slice" directly, and slice 1 becomes the current slice at "Issue created". The `start-project` skill adds the first row. Ask who decided. Do not assume that it is the user. If the record does not exist, the step tells the user to run `start-project` first.
 
 ## One slice at a time
 
