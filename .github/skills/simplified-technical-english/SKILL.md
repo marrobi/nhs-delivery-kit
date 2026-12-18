@@ -32,7 +32,7 @@ User-facing pages in the service follow the [NHS content style guide](https://se
 Stakeholders do not use the repository. When you write for stakeholders:
 
 1. Do not write file paths, branch names, commit SHAs, pull request numbers or command names.
-1. Do not write a bare identifier such as `DEC-`, `R-`, `Q-`, `UC-` or `ADR-NNN`. Write what the item says. Only a `governance-review` pack keeps identifiers, so that the owner can approve each entry, and it gives each one with its label, as "Name each item with a label" in `.github/copilot-instructions.md` says. Put the other identifiers in a separate notes file for the team, if the team needs them.
+1. In a stakeholder pack, do not write an identifier such as `DEC-`, `R-`, `Q-`, `UC-` or `ADR-NNN`. Write what the item says. Only a `governance-review` pack keeps identifiers, so that the owner can approve each entry. Put the other identifiers in a separate notes file for the team, if the team needs them. In other stakeholder documents, for example the weekly status report, and in a `governance-review` pack, give each identifier with its label, as "Name each item with a label" in `.github/copilot-instructions.md` says.
 1. Write the full term for each acronym the first time.
 1. Say what each technical item does for the user or the service. Example: change "Private endpoints on the database" to "The database is not open to the internet. Only the service can connect to it."
 1. Say who did each action. Do not write "it was agreed". Write "The product owner agreed".

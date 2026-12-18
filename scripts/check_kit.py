@@ -26,9 +26,11 @@ SKIPPED_DIRS = {".git", "node_modules", ".venv", "venv", "__pycache__"}
 
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
 INLINE_CODE = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
+INLINE_CODE_SPAN = re.compile(INLINE_CODE.pattern, re.DOTALL)
 # An indented code block starts after a blank line that does not follow a list item.
 INDENTED_CODE = re.compile(r"^(?: {4}|\t)\s*\S")
 LIST_CONTEXT = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s|^(?: {2,}|\t)")
+LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
 QUOTE = re.compile(r"^\s*(?:>\s?)+")
 TABLE_DELIMITER = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$")
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -304,6 +306,40 @@ def _owned_identifiers(path: Path, lines: list[str], table: set[int]) -> set[str
     return owned
 
 
+def _paragraphs(lines: list[str], table: set[int]) -> list[tuple[int, int]]:
+    """Return the (start, end) line ranges of the paragraphs, list items and headings."""
+    blocks: list[tuple[int, int]] = []
+    start = None
+    for index, line in enumerate(lines + [""]):
+        inner = QUOTE.sub("", line)
+        separator = not inner.strip() or index in table
+        heading = bool(HEADING.match(inner.strip()))
+        if start is not None and (separator or heading or LIST_ITEM.match(inner)):
+            blocks.append((start, index))
+            start = None
+        if heading:
+            blocks.append((index, index + 1))
+        elif not separator and start is None:
+            start = index
+    return blocks
+
+
+def _mask_code_spans(lines: list[str], table: set[int]) -> list[str]:
+    """Replace inline code with "code", also a span that goes across lines.
+
+    A span stays in one paragraph, list item or heading, so each of them is masked as one
+    block. The line count does not change.
+    """
+    masked = list(lines)
+    for start, end in _paragraphs(lines, table):
+        block = INLINE_CODE_SPAN.sub(
+            lambda m: "code" + "\n" * m.group(0).count("\n"),
+            "\n".join(lines[start:end]),
+        )
+        masked[start:end] = block.split("\n")
+    return masked
+
+
 def check_identifiers(errors: list[str]) -> None:
     """Find identifiers in prose that have no label.
 
@@ -315,6 +351,7 @@ def check_identifiers(errors: list[str]) -> None:
         lines = prose_lines(path.read_text(encoding="utf-8"))
         table = _table_lines(lines)
         owned = _owned_identifiers(path, lines, table)
+        code_free = _mask_code_spans(lines, table)
         for number, line in enumerate(lines, start=1):
             stripped = QUOTE.sub("", line).strip()
             if (
@@ -326,7 +363,7 @@ def check_identifiers(errors: list[str]) -> None:
             heading = HEADING.match(stripped)
             if heading and IDENTIFIER.match(heading.group(1)):
                 continue
-            plain = EMPHASIS.sub("", INLINE_CODE.sub("code", line))
+            plain = EMPHASIS.sub("", code_free[number - 1])
             text = MARKDOWN_LINK.sub(_link_text, plain)
             for match in IDENTIFIER.finditer(text):
                 if match.group(1) in owned or LABEL.match(text, match.end()):
