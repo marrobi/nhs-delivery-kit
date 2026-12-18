@@ -81,7 +81,7 @@ Review [`.github/instructions/org-principles.instructions.md`](../.github/instru
 |---|---|
 | **NHS Discovery Analyst** | Scenario and problem definition, M365 Researcher persona handoff, and user journeys |
 | **NHS Architect** | Architecture options and comparisons, the dependency strategy (what is real and what is mocked), diagrams exported to PNG, draft ADRs, and the build context in each story. Leads multi-model Decide mode during architecture work |
-| **NHS Product Owner** | User stories, acceptance criteria, end-to-end journey coverage, recommended slices with their dependencies, and one GitHub issue for each slice |
+| **NHS Product Owner** | User stories, acceptance criteria, end-to-end journey coverage, the slice plan with its dependencies, and the GitHub issue for the next slice only |
 | **NHS Service Builder** | Scaffolds, builds, tests, and deploys the service using the selected stack, including alerting and the Azure SRE Agent. The only agent that implements stories. Leads Decide mode for hard design questions during the build |
 | **NHS Delivery Lead** | Project set-up, discovery plan, delivery records, the alpha readiness loop (foundation and slice issues) and delivery sequencing |
 | **NHS Quality Engineer** | Selects the relevant testing, review, accessibility, performance, security, and GDS skills. Leads multi-model Review mode after each slice. The slice is the unit of review |
@@ -110,7 +110,7 @@ Agents use task skills for repeatable procedures. Copilot can also load skills w
 | `m365-researcher-personas` | Following the external M365 Copilot Researcher steps for persona research |
 | `nhs-architecture-design` | Turning discovery evidence into the high-level design, architecture options, comparisons of candidate architectures, the dependency strategy (ADR-001), diagrams with Azure icons exported to PNG, and the build context in each story |
 | `nhs-adr-writer` | Recording proposed architectural decisions, one decision in each ADR |
-| `nhs-product-backlog` | Decomposing journeys, recommending slices with their dependencies, and creating one GitHub issue for each slice |
+| `nhs-product-backlog` | Decomposing journeys, planning slices with their dependencies, and creating each slice's GitHub issue just in time (slice 0 and slice 1 first, then each slice when the slices it depends on are resolved) |
 | `nhs-user-stories` | Writing user stories and acceptance criteria |
 | `fastapi-react-azure` | Scaffolding or building with the default tech stack |
 | `azure-nhs-deploy` | Deploying to Azure and configuring Terraform |

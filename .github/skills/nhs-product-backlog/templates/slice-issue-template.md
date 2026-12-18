@@ -1,9 +1,13 @@
 ## Slice N — [title]
 
 **Type**: Thin slice / Journey slice
+**Goal**: [what a user can do when the slice is built]
 **Tests the assumption**: [assumption]
 **Depends on**: [Slice N (#issue), or none]
 **Can run in parallel with**: [Slice N, or none]
+
+### Changes from the plan
+[For slice 0 and slice 1 at the start: "None". For a later slice: the stories moved or split into it, new work, answered questions and new hazards since the plan, with the reason for each change. The user confirmed these contents.]
 
 ### Read first
 - Backlog: `user_stories/backlog.md`

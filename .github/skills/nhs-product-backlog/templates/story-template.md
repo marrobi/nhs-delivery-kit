@@ -4,6 +4,7 @@
 **Priority**: [number from the journey priority in the high-level design]
 **Slice**: [slice number, added in Step 6]
 **Status**: Not ready — build context incomplete
+**Source**: [for a story added or moved after the plan: the pull request that found it. Otherwise "Plan"]
 
 ## User Story
 

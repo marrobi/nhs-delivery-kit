@@ -15,7 +15,7 @@ Read `.github/instructions/tech-stack.instructions.md` for the current technolog
 
 Before using this agent, the architecture must be designed, user stories must be written, and ADRs must be created. Run these agents first:
 1. **NHS Architect** (first pass) — produces `docs/architecture/high-level-design.md` with the tech stack, API endpoints, data models, frontend pages and the Components table of Azure resources, one ADR for each decision in `docs/adr/`, and `docs/adr/001-dependency-strategy.md` with what is real, sandbox or mock
-2. **NHS Product Owner** — produces `user_stories/story-*.md`, the slices in `user_stories/backlog.md`, and one GitHub issue for each slice
+2. **NHS Product Owner** — produces `user_stories/story-*.md`, the slice plan in `user_stories/backlog.md`, and the GitHub issues for slice 0 and slice 1. Each later slice gets its issue just in time (Step 7 of the `nhs-product-backlog` skill)
 3. **NHS Architect** (second pass) — creates additional ADRs in `docs/adr/` and completes the **Build context** section in each story
 
 ## Build Sequence
@@ -32,7 +32,7 @@ Build slice 0 as two pull requests: 0a (scaffold and CI), then 0b (Azure deploym
 
 ### Build a Slice
 
-Build the slices in the order in `user_stories/backlog.md`. Each slice has a GitHub issue. Before you start, assign the issue (see "Assign the issue before work starts" in `.github/copilot-instructions.md`). Read the issue, then each story file that it lists. Build only stories with the status `Ready`. If a story is `Not ready`, stop and tell the user which open question blocks it.
+Build the slices in the order in `user_stories/backlog.md`. Build only a slice that has a GitHub issue. If the next slice has no issue, stop: tell the user that the NHS Product Owner creates it with Step 7 of the `nhs-product-backlog` skill. Before you start, assign the issue (see "Assign the issue before work starts" in `.github/copilot-instructions.md`). Read the issue, then each story file that it lists. Build only stories with the status `Ready`. If a story is `Not ready`, stop and tell the user which open question blocks it.
 
 1. Create a branch for the slice: `git checkout -b slice-N-short-name`.
 2. For each story, read the **Build context** section first. It gives the ADRs, the API contract, the data model, the pages, the files to change, the external dependencies and the validation commands. Do not change a decision in the build context. If the build context is wrong or missing, stop and ask.
@@ -57,7 +57,7 @@ Then finish the slice:
 2. Make sure that CI passes.
 3. Stop. Report the pull request number and the validation results for the engineering review (see below).
 4. If the slice changes Terraform, do not apply it until the security gate in the `azure-nhs-deploy` skill passes.
-5. After a person merges the pull request, tell the user to create the readiness issues for the slice with the `alpha-readiness-issues` skill in slice mode. Its "Story gate" runs first: each story in the slice must be done or moved. If the slice changes Terraform, its readiness issue S10 must pass before the apply.
+5. After a person merges the pull request, tell the user to create the readiness issues for the slice with the `alpha-readiness-issues` skill in slice mode. Its "Story gate" runs first: each story in the slice must be done or moved. When the gate passes, the next slice can get its issue. If the slice changes Terraform, its readiness issue S10 must pass before the apply.
 6. After the deployment, check that the deploy workflow passes and the slice works end to end on the live URL.
 7. Close the slice issue and mark the slice `Complete` in `user_stories/backlog.md` only when every item in the issue's definition of done is met, for each story in the slice.
 

@@ -52,6 +52,7 @@ Do not write or create the slice issues until each story in slice N is resolved:
 1. List each story in slice N (from `user_stories/backlog.md`) with its state: done, partly done or not started. At this point, a story is done when each acceptance criterion in its file is marked `[x]` and its code is in the slice's merged pull request. The other items in the slice's definition of done (see Step 6b of the `nhs-product-backlog` skill) can come after the readiness issues, for example the deployment after S10.
 1. For each story that is not done, stop. Follow "Complete a Slice or Move Its Stories" (Step 6b) to move it or split it. The user chooses the later slice.
 1. Continue only when each story that remains in slice N is done. Do not mark slice N `Complete` here: that happens when its whole definition of done is met.
+1. When the gate passes, tell the user that the next slice can now get its GitHub issue: the NHS Product Owner refines it and creates it with Step 7 of the `nhs-product-backlog` skill. Do not create it yourself.
 
 ### Order of the slice issues
 
