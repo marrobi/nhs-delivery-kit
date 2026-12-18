@@ -24,7 +24,7 @@ This skill needs Marp, so it has no Microsoft 365 Copilot prompt file. People wi
 - Write one idea on each slide.
 - Write short bullets. Write a maximum of 6 bullets on a slide. Write a maximum of 12 words in a bullet.
 - For a team document, keep the identifiers from the source, each with its label, as "Name each item with a label" in `.github/copilot-instructions.md` says. Example: "DEC-001 (use NHS login)". Include a slide with the source path, the date and the status of the source document, and link to it with a relative path from the deck.
-- For a stakeholder pack from `docs/packs/`, do not add identifiers, file paths, commit details or a source path slide. Show the date and the status on the title slide. Never use the team notes file as a source.
+- For a stakeholder pack from `docs/packs/`, do not add identifiers, file paths, commit details or a source path slide. A `governance-review` pack keeps its identifiers, each with its label. Show the date and the status on the title slide. Never use the team notes file as a source.
 - Never add real patient data.
 - Never add photos of real people.
 - Write in Simplified Technical English (see the `simplified-technical-english` skill).
@@ -107,5 +107,5 @@ For a stakeholder pack, leave out the source slide, and write the pack title in 
 
 - Make sure that each fact on a slide is in the source document.
 - Make sure that the deck has a title slide. For a team document, make sure that it has a source slide, and that the link to the source goes to a file that exists.
-- For a stakeholder pack, make sure that the deck has no file paths, identifiers or commit details.
+- For a stakeholder pack, make sure that the deck has no file paths, identifiers or commit details. A deck from a `governance-review` pack keeps each identifier with its label.
 - Tell the user to check each slide before they use the deck.

@@ -81,7 +81,7 @@ Ask me for the inputs that I did not give. Use only the inputs for the pack type
 1. Write each section of the template for the pack type. If an input is missing, write "Not available" in the section and add it to the gaps.
 1. Write the team notes file: the sources for each section, with identifiers and paths.
 1. Find the gaps that can stop the stakeholders from deciding or signing off.
-1. Check the pack against the rules. Remove each file path and identifier from the pack.
+1. Check the pack against the rules. Remove each file path and identifier from the pack, except the labelled identifiers in a `governance-review` pack.
 1. Ask for a reader test of the pack (see "Reader test" below). Change the pack to fix each problem that the reader finds.
 
 ## Output template: discovery-playback
