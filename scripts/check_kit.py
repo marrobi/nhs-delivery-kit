@@ -42,13 +42,17 @@ PLACEHOLDER = re.compile(r"NNN|YYYY|<|>|\*|\{|\}")
 # a label" in .github/copilot-instructions.md.
 IDENTIFIER = re.compile(
     r"(?<![\w/#&-])"
-    r"((?:Q|DEC|HAZ|R|A|I|D|ADR|TH|UC|IF|RA|AR|FR|NFR|ACT)-\d{2,4}"
+    r"((?:Q|DEC|HAZ|R|A|I|D|P|C|ADR|TH|UC|IF|RA|AR|FR|NFR|ACT)-\d{2,4}"
     r"|(?i:story)[- ]\d{3}|#\d{1,5}(?![\d;]))"
     r"(?![\w-])(?!\.\w)"
 )
 # A label in brackets, or after a colon or a dash, follows the identifier.
 LABEL = re.compile(r"\s*\(\s*[^)\s]|:\s+\S|\s+[—–-]\s+\S")
-MARKDOWN_LINK = re.compile(r"\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\]|(?![(\[:]))")
+MARKDOWN_LINK = re.compile(
+    r"\[[^\]]*\]"
+    r"(?:\(\s*[^)\s]*(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*\)"
+    r"|\[[^\]]*\]|(?![(\[:]))"
+)
 # An identifier in link text that descriptive words follow, as in "[ADR-001 dependency strategy]".
 DESCRIBED_IDENTIFIER = re.compile(
     IDENTIFIER.pattern + r"(?=\s+(?!(?:and|or)\b)[A-Za-z])"
@@ -166,11 +170,19 @@ def prose_lines(text: str) -> list[str]:
     previous = ""
     last_text = ""
     for line in text.splitlines():
-        match = FENCE.match(QUOTE.sub("", line))
+        inner = QUOTE.sub("", line)
+        match = FENCE.match(inner)
         marker = match.group(1) if match else ""
+        closing = (
+            marker
+            and fence
+            and marker[0] == fence[0]
+            and len(marker) >= len(fence)
+            and not inner[match.end() :].strip()
+        )
         if marker and not fence:
             fence = marker
-        elif marker and marker[0] == fence[0] and len(marker) >= len(fence):
+        elif closing:
             fence = ""
         else:
             code = (
