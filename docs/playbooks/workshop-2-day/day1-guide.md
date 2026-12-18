@@ -140,7 +140,7 @@ A **slice** is a set of stories that you build, review and show together. You ch
 
 In a 2-day workshop, aim to build 1 slice after slice 0. A thin slice tests the riskiest assumption sooner.
 
-**What this creates**: `user_stories/backlog.md` with the slice plan: the slices, their goals, their order and their dependencies. It also creates the GitHub issues for slice 0 and slice 1 only. A later slice gets its issue when the slice before it passes the story gate, so that the issue includes what the team learned. The agent checks `gh auth status` first.
+**What this creates**: `user_stories/backlog.md` with the slice plan: the slices, their goals, their order and their dependencies. It also creates the GitHub issues for slice 0 and slice 1. A later slice gets its issue just in time, so that the issue includes what the team learned. The agent checks `gh auth status` first.
 
 The agent will:
 
@@ -308,7 +308,7 @@ For each slice:
 
 9. **Complete the slice, or move its stories** — follow "Complete a Slice or Move Its Stories" (Step 6b of the `nhs-product-backlog` skill) with the **NHS Product Owner**. Do not mark the slice complete because time ran out.
 
-10. **Repeat** — move to the next slice in the backlog, only when this slice is complete. Its readiness story gate passes first, then the NHS Product Owner creates the next slice's issue (Step 7 of the `nhs-product-backlog` skill). Slice 1 already has its issue from Phase 3.
+10. **Repeat** — move to the next slice in the backlog, only when this slice is complete or its unfinished stories are moved (step 9). If the next slice has no issue, the NHS Product Owner creates it with Step 7 of the `nhs-product-backlog` skill. You do not need to run the Day 2 readiness loop first.
 
 ### Parallel Work
 

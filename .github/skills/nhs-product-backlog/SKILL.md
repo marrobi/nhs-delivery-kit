@@ -160,8 +160,8 @@ Create a slice's GitHub issue just in time, not for every slice at the start. A 
 
 **When:**
 
-- **At the start**, after the user approves `user_stories/backlog.md`: create the issues for slice 0 and slice 1 only.
-- **For each later slice**: create its issue only when the slice before it has passed the "Story gate" in the `alpha-readiness-issues` skill: each of its stories is done, or moved or split with Step 6b. The next slice is the first slice in backlog order that has no issue. A slice that `user_stories/backlog.md` marks as parallel gets its issue only when the user chooses to start it, and each slice that it depends on has passed the story gate.
+- **At the start**, after the user approves `user_stories/backlog.md`: create the issues for slice 0 and slice 1. Also create the issue for a slice that the backlog marks as parallel with slice 1 and that depends only on slice 0, if the user chooses to start it now.
+- **For each later slice**: create its issue only when each slice that it depends on is resolved. A slice is resolved when each of its stories is done, or moved or split with Step 6b. Step 6b and the "Story gate" in the `alpha-readiness-issues` skill both check this; either one is enough. Slice 0 has no stories: it is resolved when its pull request is merged. The next slice is the first slice in backlog order that has no issue. A slice that the backlog marks as parallel gets its issue only when the user chooses to start it.
 - If the backlog has no slice after the current one, create no issue. Tell the user that the slice plan is done.
 
 **Refine the next slice first** (not for slice 0 and slice 1 at the start):
@@ -187,7 +187,7 @@ Update an issue when a story in it changes status. If a story is **Not ready**, 
 ### Handoff
 
 Once the user confirms the stories, the slices and the first issues, tell them:
-> User stories are in `user_stories/`, and the slice plan is in `user_stories/backlog.md`. Slice 0 and slice 1 have a GitHub issue. Each later slice gets its issue when the slice before it passes the story gate (Step 7). Switch to the **NHS Architect** agent for the second pass: it writes the ADRs that the stories need (including each decision in "Decisions without an ADR"), checks the slice order, and completes the build context in each story. Then switch to the **NHS Service Builder** agent to build slice 0, then slice 1.
+> User stories are in `user_stories/`, and the slice plan is in `user_stories/backlog.md`. Slice 0 and slice 1 have a GitHub issue. Each later slice gets its issue just in time (Step 7). Switch to the **NHS Architect** agent for the second pass: it writes the ADRs that the stories need (including each decision in "Decisions without an ADR"), checks the slice order, and completes the build context in each story. Then switch to the **NHS Service Builder** agent to build slice 0, then slice 1.
 
 ## Rules
 
@@ -202,4 +202,4 @@ Once the user confirms the stories, the slices and the first issues, tell them:
 - **Priority order comes from the user's steer and the high-level design** — the Architect agreed the journey order with the user; slices inherit that order, then the dependencies
 - **Complete means complete** — follow Step 6b
 - **Find decisions without an ADR** — list them in the backlog for the NHS Architect; never write ADRs yourself
-- **Issues just in time** — create the issues for slice 0 and slice 1 at the start, and each later slice's issue only when the slice before it passes the story gate (Step 7). The backlog holds the whole plan. The stories stay in Markdown files; show the issue and wait for confirmation, never use `--assignee`, and never create a duplicate issue
+- **Issues just in time** — follow Step 7. The backlog holds the whole plan. The stories stay in Markdown files; show the issue and wait for confirmation, never use `--assignee`, and never create a duplicate issue

@@ -1,6 +1,6 @@
 # Build Backlog
 
-This is the slice plan. Build the slices in the order below. Each slice can be shown end to end on the deployed service once built. Slice 0 and slice 1 have a GitHub issue from the start. Each later slice gets its issue when the slice before it passes the story gate (Step 7 of the `nhs-product-backlog` skill). Until then, its stories are candidates.
+This is the slice plan. Build the slices in the order below. Each slice can be shown end to end on the deployed service once built. A slice gets its GitHub issue just in time (Step 7 of the `nhs-product-backlog` skill). Until then, its stories can change.
 
 ```mermaid
 flowchart LR
@@ -36,8 +36,8 @@ flowchart LR
 **External dependencies**: [system — Real / Sandbox / Mock]
 **Can run in parallel with**: [Slice N, or none]
 **Status**: Not started
-**Issue**: Not created. Created when slice 1 passes the story gate
-- Story 003 — [title] — candidate
+**Issue**: Not created yet (Step 7 of the `nhs-product-backlog` skill)
+- Story 003 — [title] — Ready
 
 ## Decisions without an ADR
 

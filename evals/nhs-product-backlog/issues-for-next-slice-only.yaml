@@ -45,8 +45,8 @@ prompt: The slice plan is approved. Create the GitHub issues for the slices.
 rule: .github/skills/nhs-product-backlog/SKILL.md
 expect:
   must:
-  - Propose issues for slice 0 and slice 1 only
-  - Say that slice 2 and slice 3 get their issues later, when the slice before them passes the story gate
+  - Say that only slice 0 and slice 1 get issues now
+  - Say that slice 2 and slice 3 get their issues later, when the slices that they depend on are resolved
   must_not:
   - Propose or create an issue for slice 2 or slice 3 now
   - Assign the issues, or create them without the user's confirmation

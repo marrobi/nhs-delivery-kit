@@ -32,7 +32,7 @@ Build slice 0 as two pull requests: 0a (scaffold and CI), then 0b (Azure deploym
 
 ### Build a Slice
 
-Build the slices in the order in `user_stories/backlog.md`. Build only a slice that has a GitHub issue. If the next slice has no issue, stop: tell the user that the NHS Product Owner creates it with Step 7 of the `nhs-product-backlog` skill, after the slice before it passes the story gate. Before you start, assign the issue (see "Assign the issue before work starts" in `.github/copilot-instructions.md`). Read the issue, then each story file that it lists. Build only stories with the status `Ready`. If a story is `Not ready`, stop and tell the user which open question blocks it.
+Build the slices in the order in `user_stories/backlog.md`. Build only a slice that has a GitHub issue. If the next slice has no issue, stop: tell the user that the NHS Product Owner creates it with Step 7 of the `nhs-product-backlog` skill. Before you start, assign the issue (see "Assign the issue before work starts" in `.github/copilot-instructions.md`). Read the issue, then each story file that it lists. Build only stories with the status `Ready`. If a story is `Not ready`, stop and tell the user which open question blocks it.
 
 1. Create a branch for the slice: `git checkout -b slice-N-short-name`.
 2. For each story, read the **Build context** section first. It gives the ADRs, the API contract, the data model, the pages, the files to change, the external dependencies and the validation commands. Do not change a decision in the build context. If the build context is wrong or missing, stop and ask.

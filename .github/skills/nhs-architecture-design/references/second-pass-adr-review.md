@@ -89,4 +89,4 @@ Update the status of each story in `user_stories/backlog.md`, and in the slice's
 ## Handoff (Second Pass)
 
 Once the ADRs and the build context are complete, tell the user:
-> ADRs are ready in `docs/adr/`, and each ready story has its build context. Switch to the **NHS Service Builder** agent to build slice 0: the scaffold and the CI pipeline, in one pull request. Then build the slices in `user_stories/backlog.md` in order. Each slice after slice 1 gets its GitHub issue when the slice before it passes the story gate (Step 7 of the `nhs-product-backlog` skill).
+> ADRs are ready in `docs/adr/`, and each ready story has its build context. Switch to the **NHS Service Builder** agent to build slice 0: the scaffold and the CI pipeline, in one pull request. Then build the slices in `user_stories/backlog.md` in order. Each slice after slice 1 gets its GitHub issue just in time (Step 7 of the `nhs-product-backlog` skill).
