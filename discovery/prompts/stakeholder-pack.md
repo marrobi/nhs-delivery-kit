@@ -281,7 +281,7 @@ Include each entry that changed since the last recorded approval, and each entry
 
 | Record | Identifier | What changed | Current status | Owner | Decision |
 |---|---|---|---|---|---|
-| [hazard log, DPIA, threat model or ADR] | [HAZ-, ADR- or other identifier] | [one sentence] | [status] | [role] | [empty: for the owner] |
+| [hazard log, DPIA, threat model or ADR] | [HAZ-, ADR- or other identifier] ([label from the record]) | [one sentence] | [status] | [role] | [empty: for the owner] |
 
 ## Open hazards
 

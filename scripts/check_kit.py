@@ -35,10 +35,13 @@ PLACEHOLDER = re.compile(r"NNN|YYYY|<|>|\*|\{|\}")
 # a label" in .github/copilot-instructions.md.
 IDENTIFIER = re.compile(
     r"(?<![\w/#&-])"
-    r"((?:Q|DEC|HAZ|R|A|I|D|ADR|TH|UC|IF|RA|AR|FR|NFR|ACT)-\d{2,4}|story-\d{3}|#\d+)"
+    r"((?:Q|DEC|HAZ|R|A|I|D|ADR|TH|UC|IF|RA|AR|FR|NFR|ACT)-\d{2,4}"
+    r"|(?i:story)[- ]\d{3}|#\d{1,5})"
     r"(?![\w-])(?!\.\w)(?!;)"
 )
-MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\([^)]*\)")
+# A label in brackets, or after a colon or a dash, follows the identifier.
+LABEL = re.compile(r"\s*\(|:\s|\s+[—–-]\s")
+MARKDOWN_LINK = re.compile(r"\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])")
 
 # Files that the kit's skills generate in a service repository. They do not exist in the kit.
 GENERATED_PATH_PREFIXES = (
@@ -242,7 +245,7 @@ def check_identifiers(errors: list[str]) -> None:
         for number, line in enumerate(
             prose_lines(path.read_text(encoding="utf-8")), start=1
         ):
-            stripped = line.strip()
+            stripped = line.strip().lstrip("> ")
             if stripped.startswith("|"):
                 continue
             heading = HEADING.match(stripped)
@@ -250,7 +253,7 @@ def check_identifiers(errors: list[str]) -> None:
                 continue
             text = MARKDOWN_LINK.sub("", INLINE_CODE.sub("", line))
             for match in IDENTIFIER.finditer(text):
-                if re.match(r"\s*\(", text[match.end() :]):
+                if LABEL.match(text, match.end()):
                     continue
                 errors.append(
                     f"{rel(path)}:{number}: {match.group(1)} has no label or link. "

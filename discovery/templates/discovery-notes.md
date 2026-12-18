@@ -25,7 +25,7 @@ The discovery notes record the constraints, the riskiest assumptions, the scope 
 - Review the file before the design phase, and after each workshop that changes it. In multi-week delivery, review it each week and before the playback.
 - The design phase starts only when the "Steer" section is `Agreed`.
 - Mark what we know and what we assume. Write `Assumption:` before an assumption.
-- Link items by identifier: `UC-`, `A-`, `R-`, `IF-`, `DEC-`, `Q-`.
+- Link items by identifier and label: `UC-`, `A-`, `R-`, `IF-`, `DEC-`, `Q-`.
 - Do not delete a row. Change its status to `Closed` and give the reason in the row.
 - Never add real patient data, secrets or internal network details.
 

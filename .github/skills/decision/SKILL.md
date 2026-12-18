@@ -39,7 +39,7 @@ Use collate mode when the user asks to collate, collect or list the open questio
 
 1. Read `discovery/open-questions.md`. If it does not exist, copy `discovery/templates/open-questions.md` to `discovery/open-questions.md` first. Delete the example row.
 1. Read the sources:
-   - The "Open Questions" section of `discovery/scenarios/scenario.md` and of each file in `discovery/user_journeys/data/`. These sections hold only `Q-` identifiers. Make sure that each identifier is in `discovery/open-questions.md`.
+   - The "Open Questions" section of `discovery/scenarios/scenario.md` and of each file in `discovery/user_journeys/data/`. These sections hold only `Q-` identifiers and their labels. Make sure that each identifier is in `discovery/open-questions.md`.
    - `discovery/raid-log.md`: the assumptions and the open items.
    - `discovery/decision-log.md`: the open decisions.
    - `discovery/workshops/`.

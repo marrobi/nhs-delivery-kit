@@ -10,7 +10,7 @@ Closes #
 
 ## Follow-ups
 
-<!-- One line for each follow-up, with its ID, a short label and a link to its entry, for example `[R-004](discovery/raid-log.md) (NHS login sandbox access is late)`. Write "None" if there are none. See "Record each follow-up where it is owned" in .github/copilot-instructions.md. -->
+<!-- One line for each follow-up, with its ID, a short label and a link to its entry, for example "R-004 (NHS login sandbox access is late) in `discovery/raid-log.md`". Write "None" if there are none. See "Record each follow-up where it is owned" in .github/copilot-instructions.md. -->
 
 ## Checks
 

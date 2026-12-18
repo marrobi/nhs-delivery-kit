@@ -28,7 +28,7 @@ Show the suggested journeys from Step 1 of the method. Ask the user to select th
 1. Write each selected journey to `discovery/user_journeys/data/journey-<short-name>.md`. Use lowercase kebab-case for the short name.
 1. If `discovery/traceability.md` exists, add the journey to the rows of its use cases.
 1. If `discovery/raid-log.md` exists, add each new assumption with the next free `A-` identifier.
-1. Add each new open question to `discovery/open-questions.md` with the next free `Q-` identifier and the journey as the source. Do not add a question that is already there. In the journey, list only the `Q-` identifiers.
+1. Add each new open question to `discovery/open-questions.md` with the next free `Q-` identifier and the journey as the source. Do not add a question that is already there. In the journey, list only each `Q-` identifier and its label.
 
 ## Validation
 
