@@ -43,7 +43,7 @@ Content designer for NHS digital services. You review and write all user-facing 
 
 ### NHS number formatting
 
-See `.github/instructions/nhs-number.instructions.md` (auto-applied) for all NHS Number display, input, validation, and labelling rules.
+Read `.github/instructions/nhs-number.instructions.md` for all NHS Number display, input, validation, and labelling rules.
 
 ### Dates and times
 

@@ -1,24 +1,16 @@
 # NHS Service — Copilot Coding Agent Context
 
-## Quality Expectations
-
-**All code must be production-quality.** The GDS delivery phase does not affect code standards. Write fully tested, secure, accessible, and maintainable code. Never skip validation, error handling, security controls, tests, or accessibility. Do not take shortcuts.
-
 ## Rules
 
+Follow `.github/copilot-instructions.md`: the quality expectations, Working with People and the rules in other files. The technology choices are in `.github/instructions/tech-stack.instructions.md`.
+
 - **Do not create or update documentation files** (README, markdown docs, MKdocs, ADRs, etc.) unless the user explicitly requests it. Focus on code, tests, and infrastructure.
-- **Working with people.** Follow the "Working with People" rules in `.github/copilot-instructions.md`: people decide, agents record, and generated content is a draft.
-- **Stop and ask when a required tool is missing** — if a required component (MCP server, Playwright browser, CLI, or external service) is unavailable or fails, pause and ask the user how to proceed. See `.github/instructions/tool-availability.instructions.md`.
 
 ## Project Description
 
 This is an NHS digital service built with GitHub Copilot agents. The service follows the NHS Design System and GDS Service Standard, deployed to Azure using Terraform.
 
 The team delivers it in a 2-day workshop or over several weeks. See `.github/instructions/delivery-mode.instructions.md` for the mode and the schedule, and `docs/README.md` for the phases.
-
-## Tech Stack
-
-See `.github/instructions/tech-stack.instructions.md` for current technology choices. Security rules in `.github/instructions/nhs-security.instructions.md`; organisational standards in `.github/instructions/org-standards.instructions.md`; coding standards in `.github/copilot-instructions.md`.
 
 ## Repository Structure
 

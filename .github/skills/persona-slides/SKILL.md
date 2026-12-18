@@ -1,6 +1,6 @@
 ---
 name: persona-slides
-description: 'Use when you need a Marp slide deck of the personas in discovery/personas/persona-report.md, for persona checks with users and for the playback. Triggers: persona slides, persona deck, persona JSON, /persona-slides. Writes discovery/personas/data/*.json and discovery/personas/generated/personas-deck.md.'
+description: 'Use when you need a Marp slide deck of the personas in discovery/personas/persona-report.md, for persona checks and the playback. Triggers: persona slides, persona deck, persona JSON, /persona-slides. Writes the persona JSON and the deck.'
 ---
 
 # Persona Slides

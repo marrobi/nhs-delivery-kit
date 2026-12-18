@@ -1,6 +1,6 @@
 ---
 name: threat-model
-description: 'Use when you create or update the STRIDE threat model for an NHS service in docs/architecture/threat-model.md. Create mode: from the high-level design. Update mode: for one slice or one new ADR (alpha readiness issue S03, or a change of track). Triggers: threat model, STRIDE, trust boundary, TH- threats.'
+description: 'Use to create or update the STRIDE threat model (TH- threats) in docs/architecture/threat-model.md. Create mode: from the high-level design. Update mode: for one slice or one new ADR (readiness issue S03, or a change of track). Triggers: threat model, STRIDE, trust boundary.'
 ---
 
 # Threat Model

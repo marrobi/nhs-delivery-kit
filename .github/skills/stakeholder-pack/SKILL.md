@@ -1,6 +1,6 @@
 ---
 name: stakeholder-pack
-description: 'Use when you need a pack for stakeholders: the discovery playback and sign-off, a show and tell after a slice or sprint, a milestone pack (end of workshop, end of alpha, before an assessment), or a governance review pack for the offline review by the owners of the records. Written in Simplified Technical English with no repository details. Triggers: playback, sign-off, show and tell, milestone, governance review, stakeholder pack, end of discovery, end of alpha, /stakeholder-pack. Writes docs/packs/YYYY-MM-DD-<type>.md and a team notes file.'
+description: 'Use for a stakeholder pack: discovery playback and sign-off, show and tell, milestone (end of discovery, end of alpha, before an assessment) or the offline governance review pack. Simplified Technical English, no repository details. Writes docs/packs/ and team notes. /stakeholder-pack.'
 ---
 
 # Stakeholder Pack

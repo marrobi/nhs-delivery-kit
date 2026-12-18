@@ -1,6 +1,6 @@
 ---
 name: engineering-review
-description: 'Use when a hard design question needs a decision (Decide mode), or when a built slice (its pull request) needs an independent review (Review mode). The slice is the unit of review. Runs 2 or 3 read-only NHS Engineer subagents on different models that the user chooses (asks if none are given), then combines their results.'
+description: 'Use when a hard design question needs a decision (Decide mode), or a built slice''s pull request needs an independent review (Review mode). Runs 2 or 3 read-only NHS Engineer subagents on different models that the user chooses, then combines their results.'
 ---
 
 # Engineering Review

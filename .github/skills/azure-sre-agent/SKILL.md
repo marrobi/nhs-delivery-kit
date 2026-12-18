@@ -1,6 +1,6 @@
 ---
 name: azure-sre-agent
-description: 'Use when adding Azure Monitor alerting and an Azure SRE Agent to an NHS service — Terraform for alert rules, action group and the Microsoft.App/agents resource, read-only RBAC, private telemetry access, agent skills/hooks/incident filters as code, an apply-and-verify script, and a controlled fault-injection rehearsal.'
+description: 'Use when adding Azure Monitor alerting and an Azure SRE Agent to an NHS service: Terraform for alert rules, action group and the agent, read-only RBAC, private telemetry, agent configuration as code, an apply-and-verify script and a fault-injection rehearsal.'
 ---
 
 # Azure SRE Agent for NHS Services

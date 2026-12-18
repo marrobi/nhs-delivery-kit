@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: 'Use when reviewing an NHS service for application security, OWASP risks, secrets, dependency vulnerabilities, authorization, logging, or rate limiting. Do not use for Terraform and Azure resource security (use azure-infrastructure-review), the STRIDE threat model (use threat-model), or general code quality (use code-quality-review).'
+description: 'Use when reviewing an NHS service for application security: OWASP risks, secrets, dependency vulnerabilities, authorization, logging or rate limiting. Do not use for Terraform and Azure (azure-infrastructure-review), the threat model (threat-model) or code quality (code-quality-review).'
 ---
 
 # Security Review
@@ -72,6 +72,17 @@ Read these before starting:
 Follow the iterative review workflow from `review-agent-pattern.instructions.md`.
 
 **Report path**: `docs/security-review.md`
+
+**Controls table**: after "Summary", add a table with one row for each control that you check:
+
+```markdown
+| Control | Source | Evidence | Status |
+|---|---|---|---|
+| Rate limiting | ADR-003 | None | ❌ Gap |
+| Security headers | tech-stack.instructions.md | app/main.py:12 | ✅ Implemented |
+```
+
+Fill Source, Evidence and Status as "Traceable Claims" in `review-agent-pattern.instructions.md` says. Evidence is "None" when you find no code, test or configuration that shows the control.
 
 **Severity examples**:
 - **Critical**: Secrets in source, SQL injection, missing auth on sensitive routes

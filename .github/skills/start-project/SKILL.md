@@ -1,6 +1,6 @@
 ---
 name: start-project
-description: 'Use when a team starts a new project from this kit, or changes how the project runs. Sets the delivery mode (2-day workshop or multi-week), discovery length, sprint length, governance review cadence and owners in delivery-mode.instructions.md, then gives the playbook and the first skill to run. Triggers: start project, set up project, delivery mode, multi-week, workshop mode, /start-project.'
+description: 'Use to start or set up a project from this kit, or change how it runs. Sets the delivery mode (workshop mode or multi-week), the lengths, the review cadence and the owners in delivery-mode.instructions.md, then gives the playbook and first skill. /start-project.'
 ---
 
 # Start Project

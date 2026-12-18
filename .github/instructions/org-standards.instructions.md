@@ -1,28 +1,16 @@
 ---
-applyTo: "**"
+applyTo: "app/**,frontend/**,mocks/**,tests/**,infra/**,scripts/**,.github/workflows/**,.github/dependabot.yml,.devcontainer/**,**/*.py,**/*.ts,**/*.tsx,**/*.js,**/*.jsx,**/*.tf,**/*.tfvars,**/Dockerfile*,**/*compose*.yml,**/*compose*.yaml,**/requirements*.txt,**/pyproject.toml,**/package.json,.gitignore,**/.env*,.github/actions/**,**/*.sh,**/*.sql,**/*.mjs,**/*.cjs,docs/adr/**,docs/architecture/**,docs/runbook.md"
 ---
 
 # Organisational Standards
 
 This file defines the **non-negotiable organisational standards** that apply across all services, regardless of tech stack. It is the single source of truth for policies that every agent and instruction must respect.
 
+The architecture principles are in `org-principles.instructions.md`, which applies to all files.
+
 > **This file is optional.** If your team has no specific organisational standards to enforce, delete the content below (keeping only the frontmatter). Agents will then apply only the baseline NHS and GDS standards already defined in the other instruction files.
 
 The default standards below are drawn from the [NHS Architecture Manual](https://architecture.digital.nhs.uk/) and the [NHS Cloud Centre of Excellence Cloud Security Good Practice Guide](https://digital.nhs.uk/services/cloud-centre-of-excellence/cloud-security-good-practice-guide). Replace or extend them with your own organisation's policies.
-
----
-
-## Architecture Principles
-
-*Source: [NHS Architecture Manual](https://architecture.digital.nhs.uk/)*
-
-- **Cloud First** — all services must be hosted on public cloud unless a clear, documented justification exists for an alternative; align with the [UK Government Cloud First policy](https://www.gov.uk/guidance/government-cloud-first-policy)
-- **Open Standards** — use open web standards, open APIs, and open data formats by default; prefer FHIR R4 UK Core when exchanging clinical data
-- **Reuse Before Buy Before Build** — demonstrate that existing NHS or government platforms (e.g. NHS Login, NHS Notify, NHS FHIR API) were evaluated before procuring or building new capability
-- **Interoperability by Default** — expose data via versioned, documented APIs; avoid proprietary formats or protocols that prevent integration
-- **Sustainable Services** — minimise resource consumption (compute, storage, data retention); consider environmental impact at design time
-- **User-Centred Design** — all design decisions must be grounded in user research; services must meet the [GDS Service Standard](https://www.gov.uk/service-manual/service-standard) 14 points
-- **Design for Accessibility** — WCAG 2.2 Level AA is the minimum; follow [NHS accessibility guidance](https://service-manual.nhs.uk/accessibility) and the [NHS Design System](https://service-manual.nhs.uk/design-system)
 
 ---
 
