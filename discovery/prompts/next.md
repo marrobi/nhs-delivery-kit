@@ -19,7 +19,8 @@ Ask me for these inputs if I did not give them:
 
 1. The state record from `docs/delivery-state.md`.
 1. The slice plan from `user_stories/backlog.md`, if it exists.
-1. The list of open GitHub issues and pull requests whose titles start "Slice".
+1. The list of open GitHub issues whose titles start "Slice", and the pull requests for the current build issue in all states, including merged ones.
+1. In the Discovery and Design phases: the playbook for the mode, and the records that show which steps are done and approved.
 
 ## Rules
 
@@ -34,6 +35,7 @@ Ask me for these inputs if I did not give them:
 
 1. Read the state record: the phase, the current slice, the checkpoint, the next step and its owner.
 1. Compare it with the backlog and the issues. If they do not agree, report each difference. The next action is then to correct the record.
+1. If the phase is Discovery or Design, find the first playbook step that is not done. A step is done only when its output exists and each review, agreement or sign-off that the playbook needs for it is recorded with a name and a date. That step is the next action. Go to the output.
 1. Find the first open gate for the current slice, in this order:
    1. More than one slice build issue is open, and no exception in the rules applies.
    1. A story in the slice is `Not ready` because of an open question.

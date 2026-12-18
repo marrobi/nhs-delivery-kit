@@ -182,7 +182,7 @@ Create a slice's GitHub issue just in time, not for every slice at the start. A 
 1. Show the issue to the user, marked "new" or "exists". **Wait for confirmation.**
 1. Create the new issue with `gh issue create --title "..." --body-file <file> --label "..."`. Create a label first with `gh label create` if it does not exist. Do **not** use `--assignee`.
 1. Record the issue number of the slice in `user_stories/backlog.md`.
-1. Update `docs/delivery-state.md`: the checkpoint "Issue created" for the slice, the next step and its owner, and a row in "Moves" with who confirmed the slice contents (see "Update the state record" in the `next` skill). At the start, also set the phase to Build.
+1. Update `docs/delivery-state.md`: the checkpoint "Issue created" for the slice, the next step and its owner, and a row in "Moves" with who confirmed the slice contents (see "Update the state record" in the `next` skill). At the start, slice 0 is the current slice. The slice 1 issue does not change it.
 
 Update an issue when a story in it changes status. If a story is **Not ready**, write the blocking `Q-NNN` and its label in the issue. For a slice with no issue, the backlog is the only record.
 

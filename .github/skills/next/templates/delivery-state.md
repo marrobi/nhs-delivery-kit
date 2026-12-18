@@ -5,9 +5,9 @@ This is the one record of where the work is now. Read it before you start work. 
 | Field | Value |
 |---|---|
 | Phase | Discovery / Design / Build / Assessment |
-| Current slice | [Slice N (title)], build issue #[number], or "None" |
+| Current slice | [Slice N (title)], build issue #[number], or "None". Add a line for a parallel slice only when a named person chose it |
 | Slices in readiness | [Slice N (title)], S12 issue #[number], or "None" |
-| Current checkpoint | [one checkpoint from the `next` skill] |
+| Current checkpoint | [one checkpoint from the `next` skill] for each current slice |
 | Next step | [one action] |
 | Next step owner | [role, and a name only if the team chooses] |
 

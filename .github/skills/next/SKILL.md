@@ -30,10 +30,10 @@ A named person decides each phase move: the delivery lead, or the person that th
 |---|---|---|
 | Discovery | The project starts | `start-project` |
 | Design | Discovery is done (in `multi-week` mode, the playback is signed off) | The first pass of the `nhs-architecture-design` skill, before it starts |
-| Build | The backlog is approved | Step 7 of the `nhs-product-backlog` skill, at the start |
+| Build | The design pull request is merged (after the second NHS Architect pass) and slice 0 starts | The slice 0 reference of the NHS Service Builder agent, before it starts |
 | Assessment | The last planned slice is complete, or a named person chooses to prepare the assessment | An agent, when the delivery lead tells it to |
 
-In the Discovery and Design phases, the record holds the phase only. To find the next step, read the playbook for the mode and find the first step whose output file does not exist. Do not report this as a difference in the record.
+In the Discovery and Design phases, the slice checkpoints do not apply yet. Step 7 of the `nhs-product-backlog` skill records the slice 0 and slice 1 issues, and slice 0 is the current slice. To find the next step, read the playbook for the mode and find the first step that is not done. A step is done only when its output exists and each review, agreement or sign-off that the playbook needs for it is recorded with a name and a date. Do not report this as a difference in the record.
 
 ## Slice checkpoints
 
@@ -51,7 +51,7 @@ Each slice moves through these checkpoints in order. Do not skip one. Slice 0 ha
 
 ## Update the state record
 
-Each step in the tables above updates `docs/delivery-state.md` when it moves the work: it changes the phase or the current slice, the checkpoint, the next step and its owner, and adds a row to "Moves" with the date and who decided. At checkpoint 6, the slice moves from "Current slice" to "Slices in readiness". At checkpoint 7, it leaves "Slices in readiness". Slice 0 has no readiness issues: at checkpoint 6 it leaves "Current slice" directly, and slice 1 becomes the current slice at "Issue created". The `start-project` skill adds the first row. Ask who decided. Do not assume that it is the user. If the record does not exist, the step tells the user to run `start-project` first.
+Each step in the tables above updates `docs/delivery-state.md` when it moves the work: it changes the phase or the current slice, the checkpoint, the next step and its owner, and adds a row to "Moves" with the date and who decided. At checkpoint 6, the slice moves from "Current slice" to "Slices in readiness". At checkpoint 7, it leaves "Slices in readiness". Creating an issue for a slice that is not next does not change the current slice: when Step 7 creates the slice 0 and slice 1 issues together, slice 0 stays current. Slice 0 has no readiness issues: at checkpoint 6 it leaves "Current slice" directly, and slice 1 becomes the current slice at "Issue created". When a named person chooses a parallel slice, add it to "Current slice" with its own checkpoint. Do not replace the slice that is already there. The `start-project` skill adds the first row. Ask who decided. Do not assume that it is the user. If the record does not exist, the step tells the user to run `start-project` first.
 
 ## One slice at a time
 
@@ -59,7 +59,7 @@ Only one slice build issue is open at a time. A slice build issue has the title 
 
 **In scope** for the always-on rule "Work on the current slice only" in `.github/copilot-instructions.md`:
 
-- the current slice
+- each current slice (more than one only when a named person chose a parallel slice)
 - the readiness issues (S01–S12) of each slice in "Slices in readiness"
 - the foundation issues (F01–F04) of the `alpha-readiness-issues` skill
 - in the Discovery and Design phases, the next playbook step
@@ -78,7 +78,7 @@ Only one slice build issue is open at a time. A slice build issue has the title 
 1. Read `docs/delivery-state.md`. If it does not exist, the next action is `start-project` (owner: the delivery lead). Stop.
 1. Read `.github/instructions/delivery-mode.instructions.md` for the mode and the playbook.
 1. Read `user_stories/backlog.md` if it exists.
-1. If `gh` is available and signed in, list the open issues and pull requests for the slices: `gh issue list --state open --search "Slice in:title"` and `gh pr list --state open`. If `gh` is not available, say so and use only the files.
+1. If `gh` is available and signed in, list the open issues and pull requests for the slices: `gh issue list --state open --search "Slice in:title"` and `gh pr list --state open`. For each current build issue, also read the pull requests that link to it, in all states, including merged and closed ones: the `cross-referenced` events in `gh api repos/{owner}/{repo}/issues/N/timeline`. If `gh` is not available, say so and use only the files.
 
 ### Step 2 — Check the record against the facts
 
@@ -86,7 +86,9 @@ Compare the state record with the backlog, the issues and the pull requests. If 
 
 ### Step 3 — Find the open gate
 
-Find the first gate that is not passed for the current slice, in this order:
+In the Discovery and Design phases, use the playbook steps instead (see "Phases"), then go to Step 4.
+
+Find the first gate that is not passed for the current slice, in this order. If there is more than one current slice, check each one in backlog order, give the action for the first, and name the others and their checkpoints.
 
 1. More than one slice build issue is open, and no exception in "One slice at a time" applies.
 1. A story in the slice is `Not ready` because of an open question.
