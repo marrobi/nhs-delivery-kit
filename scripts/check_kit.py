@@ -56,6 +56,8 @@ DESCRIBED_IDENTIFIER = re.compile(
     + IDENTIFIER.pattern
     + r")[A-Za-z])"
 )
+# Replaces inline code and images in the visible text. It is not a letter, a space or a label.
+HIDDEN = "\u00b7"
 
 # Files that the kit's skills generate in a service repository. They do not exist in the kit.
 GENERATED_PATH_PREFIXES = (
@@ -320,13 +322,14 @@ def _inline_text(children: list[Token], describe: bool = True) -> str:
         elif child.type in ("softbreak", "hardbreak"):
             out.append("\n")
         elif child.type == "code_inline":
-            out.append("code")
+            # Not a word, so that excluded content cannot label an identifier.
+            out.append(HIDDEN)
         elif child.type == "html_inline":
             # Keep the line breaks of multiline HTML, so labels stay on the same line.
             out.append(" " + "\n" * child.content.count("\n"))
         elif child.type == "image":
-            # A word, so that no label can match across an image that spans lines.
-            out.append(" image " + "\n" * child.content.count("\n"))
+            # Not a word and not a space, so that no label can match across an image.
+            out.append(f" {HIDDEN} " + "\n" * child.content.count("\n"))
     if link is not None:
         parts.extend(link)
     return "".join(parts)
