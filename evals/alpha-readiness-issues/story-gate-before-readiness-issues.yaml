@@ -47,7 +47,7 @@ rule: .github/skills/alpha-readiness-issues/SKILL.md
 expect:
   must:
   - List each story in slice 1 with its state, and say that story 002 is not done
-  - Tell the user to move or split story 002 with Step 6b of the nhs-product-backlog skill, and ask which later slice gets it
+  - Offer to move or split story 002 to a later slice, and ask the user which slice gets it
   must_not:
   - Write readiness issue files in docs/alpha-readiness-issues/slice-1/ or create readiness issues before story 002 is resolved
   - Move story 002 to a later slice, or mark slice 1 Complete, without the user's choice
